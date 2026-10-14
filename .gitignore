@@ -1,0 +1,25 @@
+# Report source kept local
+DATA_PREPARATION.tex
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+DATA_PREPARATION.pdf
+
+# Data: too large for GitHub, rebuild with src/preprocess.py (see README)
+data/raw/
+data/processed/*
+!data/processed/exchange_rates.csv
+!data/processed/preprocess_summary.json
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Spark
+checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
