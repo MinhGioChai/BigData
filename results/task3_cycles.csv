@@ -1,0 +1,17 @@
+A,B,C,type_A,type_B,type_C,motif_rows,fully_laundering,time_ordered,max_cycle_usd
+119_811C597B0,48309_811C599A0,150240_812D22980,Partnership,Sole Proprietorship,Corporation,36,1,1,45587244.38
+150240_812D22980,222_811B83280,48309_811C599A0,Corporation,Corporation,Sole Proprietorship,180,1,1,38794504.06
+118_811A67510,251264_812D1B280,119_81235E8B0,Partnership,Sole Proprietorship,Sole Proprietorship,3,1,1,19190070.22
+119_811C597B0,150240_812D22980,48309_811C599A0,Partnership,Corporation,Sole Proprietorship,72,1,1,5717592.55
+119_811C597B0,222_811B83280,48309_811C599A0,Partnership,Corporation,Sole Proprietorship,96,1,1,5712614.55
+21575_800EC1750,3335_8015A6530,22828_8011150C0,Corporation,Partnership,Corporation,3,1,1,54893.69
+148350_811FFF630,148350_812D0C3C0,50528_812D0C600,Partnership,Corporation,Partnership,96,1,1,54495.62
+110603_809936360,21831_807BFE2C0,220888_80EBD88F0,Corporation,Partnership,Sole Proprietorship,3,1,1,53606.38
+119_811C597B0,150240_812D22980,222_811B83280,Partnership,Corporation,Corporation,45,1,1,51435.92
+119_811C597B0,222_811B83280,150240_812D22980,Partnership,Corporation,Corporation,36,1,1,46260.75
+121_8000E1590,223_8119F8CC0,222_811D80C30,Corporation,Sole Proprietorship,Corporation,3,1,1,42368.16
+212789_804EFC300,217096_8062E09A0,2627_80EEAF1E0,Partnership,Corporation,Sole Proprietorship,3,1,1,41640.46
+12_800052EF0,20_80010ECB0,410_800248110,Corporation,Partnership,Partnership,3,1,1,38385.09
+22164_802528AE0,25547_8034D1800,9417_8037EB780,Partnership,Partnership,Corporation,3,1,1,36592.24
+118_811B6E170,222_811D80C30,223_811A65E30,Partnership,Corporation,Sole Proprietorship,3,0,1,52509.85
+118_811B6E170,121_8000E1590,223_811A65E30,Partnership,Corporation,Sole Proprietorship,3,0,0,49785.96

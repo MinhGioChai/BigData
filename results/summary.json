@@ -1,0 +1,54 @@
+{
+  "run": {
+    "spark / java": "3.5.9 / 1.8.0_351",
+    "task 2 seconds": 89,
+    "task 3 seconds": 23,
+    "task 4 seconds": 332,
+    "total seconds": 476
+  },
+  "task1": {
+    "vertices": 422734,
+    "edges (transfers)": 4487124,
+    "edges_agg (account pairs)": 647939,
+    "integrity check": "passed (counts match preprocess_summary.json, no dangling edges)",
+    "base rate of laundering accounts": 0.015
+  },
+  "task2": {
+    "hub accounts (outDegree > 1000)": 15,
+    "share of all transfers sent by hubs": 0.1003,
+    "laundering-account rate in PageRank top 10": "10.00% (6.6x base rate)",
+    "laundering-account rate in PageRank top 100": "10.00% (6.6x base rate)"
+  },
+  "task3": {
+    "transfers > 10,000 USD": 786124,
+    "motif rows returned by find() (rotations x parallel transfers)": 588,
+    "distinct 3-cycles": 16,
+    "3-cycles where every hop is laundering": "14 (87.5%)",
+    "3-cycles with a time-ordered path A->B->C->A": 15,
+    "documented CYCLE attempts (all lengths)": 54,
+    "documented 3-hop cycles / with every hop over threshold / found by the motif": "9 / 6 / 7",
+    "extension - distinct 2-cycles A->B->A": 23,
+    "extension - 2-cycles where both hops are laundering": "16 (69.6%)",
+    "extension - documented 2-hop cycles / found": "14 / 11"
+  },
+  "task4": {
+    "connected components": 21785,
+    "giant component: accounts / share": "372089 / 88.0%",
+    "laundering accounts inside the giant component": "6342 of 6357 (99.8%)",
+    "rings (SCCs with >= 2 accounts)": 34,
+    "accounts in rings / largest ring": "148 / 11",
+    "laundering-account rate in rings": "90.5% (60x base rate)",
+    "laundering share of transfers inside rings": "225 of 284 (79.2%)",
+    "rings made only of laundering accounts": 27,
+    "documented CYCLE attempts recovered by SCC": "31 of 54",
+    "feeder accounts (send into a ring)": 109,
+    "transfers into rings / laundering": "473 / 18 (3.8%)",
+    "transfers out of rings / laundering": "634 / 16 (2.5%)",
+    "hub accounts removed before LPA": 15,
+    "LPA communities (incl. single accounts) / with >= 3 accounts": "129656 / 36917",
+    "largest LPA community": 166,
+    "suspicious communities (3-50 accounts, >= 50% laundering accounts)": 144,
+    "accounts / laundering accounts in suspicious communities": "846 / 616 (9.7% of all laundering accounts)",
+    "SCC rings that fall entirely inside one suspicious LPA community": "2 of 34"
+  }
+}

@@ -1,0 +1,20 @@
+# Python 3.10-3.12 (PySpark 3.5 does not support 3.13). Java 8, 11 or 17 must be installed.
+#
+#   py -3.12 -m venv .venv
+#   .venv/Scripts/python -m pip install -r requirements.txt
+#   .venv/Scripts/python -m pip install --no-deps graphframes-py==0.9.3
+#
+# graphframes-py is installed with --no-deps because it pins an obsolete test
+# dependency (nose) that does not install on Python 3.12.
+
+# EDA + preprocessing
+pandas==2.2.3
+numpy<2.1
+pyarrow==17.0.0
+scipy
+matplotlib
+networkx
+
+# Spark / GraphFrames (graph_analysis.py)
+pyspark==3.5.9
+setuptools          # provides distutils, which pyspark.ml still imports, on Python 3.12

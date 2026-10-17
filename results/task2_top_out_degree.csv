@@ -1,0 +1,11 @@
+id,account_type,bank_name,outDegree,outCounterparties,inDegree
+70_100428660,Sole Proprietorship,Oasis Thrift,168672,14230,1084
+70_1004286A8,Partnership,Oasis Thrift,103018,8846,653
+70_100428978,Sole Proprietorship,Oasis Thrift,20497,1776,150
+70_1004286F0,Partnership,Oasis Thrift,18663,1575,108
+70_100428780,Sole Proprietorship,Oasis Thrift,17264,1421,117
+70_1004289C0,Sole Proprietorship,Oasis Thrift,16794,1432,132
+70_100428810,Sole Proprietorship,Oasis Thrift,16426,1394,114
+70_1004287C8,Corporation,Oasis Thrift,14174,1182,103
+70_100428738,Corporation,Oasis Thrift,13756,1136,98
+70_100428A51,Country,Oasis Thrift,13073,1147,28

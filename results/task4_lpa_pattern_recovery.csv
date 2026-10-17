@@ -1,0 +1,9 @@
+pattern_type,attempts,recovered,recovered_pct
+RANDOM,41,8,19.5
+FAN-IN,40,7,17.5
+GATHER-SCATTER,51,8,15.7
+FAN-OUT,48,6,12.5
+STACK,43,4,9.3
+BIPARTITE,49,4,8.2
+CYCLE,54,4,7.4
+SCATTER-GATHER,44,3,6.8
