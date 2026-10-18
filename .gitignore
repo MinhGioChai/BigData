@@ -14,7 +14,6 @@ data/processed/*
 !data/processed/preprocess_summary.json
 
 # Python / Jupyter
-.venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

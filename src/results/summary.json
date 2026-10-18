@@ -1,0 +1,68 @@
+{
+  "run": {
+    "spark / java": "4.2.0 / 17.0.20",
+    "total seconds": 26
+  },
+  "task1": {
+    "vertices": 422734,
+    "edges (transfers)": 4487124,
+    "edges_agg (account pairs)": 647939,
+    "pattern transactions": 3209,
+    "vertices schema": [
+      "id:string",
+      "account_type:string",
+      "balance:double",
+      "total_received:double",
+      "total_sent:double",
+      "in_tx:bigint",
+      "out_tx:bigint",
+      "laundering_tx:bigint",
+      "is_laundering_account:tinyint",
+      "pattern_types:string",
+      "bank_id:string",
+      "bank_name:string",
+      "entity_id:string",
+      "entity_name:string"
+    ],
+    "edges schema (one row per transfer; amount in USD)": [
+      "src:string",
+      "dst:string",
+      "amount:double",
+      "timestamp:timestamp_ntz",
+      "amount_paid:double",
+      "payment_currency:string",
+      "amount_received:double",
+      "receiving_currency:string",
+      "payment_format:string",
+      "is_laundering:tinyint",
+      "pattern_id:int",
+      "pattern_type:string"
+    ],
+    "edges_agg schema (one row per directed account pair)": [
+      "src:string",
+      "dst:string",
+      "tx_count:bigint",
+      "amount:double",
+      "max_amount:double",
+      "first_ts:timestamp_ntz",
+      "last_ts:timestamp_ntz",
+      "laundering_count:tinyint",
+      "is_laundering:tinyint"
+    ],
+    "amount unit": "USD, converted using daily currency rates",
+    "balance meaning": "derived net USD flow (total_received - total_sent), not a source balance",
+    "raw transactions": 5078345,
+    "exact duplicates dropped": 9,
+    "self-loops stored separately, excluded from graph": 591212,
+    "laundering self-loops stored separately": 11,
+    "laundering transactions before self-loop exclusion": 5177,
+    "laundering transactions retained in graph edges": 5166,
+    "pattern transactions matched before self-loop exclusion": 3209,
+    "pattern transactions retained in graph edges": 3198,
+    "pattern transactions stored in self-loops": 11,
+    "integrity check": "passed (counts match preprocess_summary.json, no dangling edges)",
+    "GraphFrame per transfer": "created",
+    "GraphFrame per account pair": "created",
+    "base rate of laundering accounts": 0.015
+  }
+}

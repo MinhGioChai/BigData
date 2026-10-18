@@ -12,7 +12,7 @@ Outputs (data/processed, Parquet, Spark-compatible microsecond timestamps):
     edges_agg.parquet      src, dst, tx_count, amount, ... (one row per account pair)
     self_loops.parquet     transfers where src == dst (removed from the graph)
     patterns.parquet       ground-truth laundering pattern transactions
-    exchange_rates.csv     implied currency -> USD rates used for `amount`
+    exchange_rates.csv     daily currency -> USD rates used for `amount`
     preprocess_summary.json
 
 Usage:
@@ -109,29 +109,53 @@ def load_patterns(raw: Path) -> pd.DataFrame:
 # --------------------------------------------------------------------------- #
 # Cleaning / feature engineering
 # --------------------------------------------------------------------------- #
-def implied_usd_rates(tx: pd.DataFrame) -> pd.Series:
-    """15 currencies appear. The dataset has no rate table, but 72k
-    cross-currency transfers carry both sides of the conversion, so the
-    median implied rate against USD is used (std is tiny, see the notebook)."""
-    cross = tx[tx["receiving_currency"] != tx["payment_currency"]]
+def implied_usd_rates(tx: pd.DataFrame) -> pd.DataFrame:
+    """Estimate one USD conversion rate per currency and calendar day.
+
+    Cross-currency transfers involving USD provide implied daily rates. The
+    daily arithmetic mean is used when there are multiple observations; gaps
+    are linearly interpolated by date, with endpoint gaps filled from the
+    nearest observed day.
+    """
+    cross = tx[
+        tx["receiving_currency"].astype(str) != tx["payment_currency"].astype(str)
+    ]
     pay_usd = cross[cross["payment_currency"] == "US Dollar"]
     rec_usd = cross[cross["receiving_currency"] == "US Dollar"]
     obs = pd.concat([
-        pd.DataFrame({"currency": pay_usd["receiving_currency"].astype(str),
+        pd.DataFrame({"date": pay_usd["timestamp"].dt.normalize(),
+                      "currency": pay_usd["receiving_currency"].astype(str),
                       "usd_rate": pay_usd["amount_paid"] / pay_usd["amount_received"]}),
-        pd.DataFrame({"currency": rec_usd["payment_currency"].astype(str),
+        pd.DataFrame({"date": rec_usd["timestamp"].dt.normalize(),
+                      "currency": rec_usd["payment_currency"].astype(str),
                       "usd_rate": rec_usd["amount_received"] / rec_usd["amount_paid"]}),
     ])
     obs = obs.replace([np.inf, -np.inf], np.nan).dropna()
-    rates = obs.groupby("currency")["usd_rate"].median()
-    rates["US Dollar"] = 1.0
-    missing = set(tx["payment_currency"].astype(str)) - set(rates.index)
-    if missing:
-        raise ValueError(f"No implied USD rate for currencies: {missing}")
-    return rates.sort_index()
+    observed = obs.groupby(["date", "currency"], observed=True).agg(
+        usd_rate=("usd_rate", "mean"), observation_count=("usd_rate", "size")
+    )
+
+    dates = pd.date_range(
+        tx["timestamp"].min().normalize(), tx["timestamp"].max().normalize(), freq="D"
+    )
+    currencies = sorted(tx["payment_currency"].astype(str).unique())
+    rates = pd.MultiIndex.from_product(
+        [dates, currencies], names=["date", "currency"]
+    ).to_frame(index=False)
+    rates = rates.merge(observed.reset_index(), on=["date", "currency"], how="left", validate="one_to_one")
+    rates["observation_count"] = rates["observation_count"].fillna(0).astype("int64")
+    rates.loc[rates["currency"] == "US Dollar", "usd_rate"] = 1.0
+    rates = rates.sort_values(["currency", "date"])
+    rates["usd_rate"] = rates.groupby("currency", observed=True)["usd_rate"].transform(
+        lambda values: values.interpolate(method="linear", limit_direction="both")
+    )
+    if rates["usd_rate"].isna().any():
+        missing = rates.loc[rates["usd_rate"].isna(), "currency"].unique().tolist()
+        raise ValueError(f"No USD conversion observations for currencies: {missing}")
+    return rates.sort_values(["date", "currency"]).reset_index(drop=True)
 
 
-def build_edges(tx: pd.DataFrame, rates: pd.Series, patterns: pd.DataFrame):
+def build_edges(tx: pd.DataFrame, rates: pd.DataFrame, patterns: pd.DataFrame):
     """Return (edges, self_loops, stats). One edge per transfer, amount in USD."""
     stats = {"raw_transactions": len(tx)}
 
@@ -141,7 +165,18 @@ def build_edges(tx: pd.DataFrame, rates: pd.Series, patterns: pd.DataFrame):
 
     tx["src"] = node_id(tx["from_bank"], tx["from_account"])
     tx["dst"] = node_id(tx["to_bank"], tx["to_account"])
-    tx["amount"] = tx["amount_paid"] * tx["payment_currency"].astype(str).map(rates).astype(float)
+    tx["date"] = tx["timestamp"].dt.normalize()
+    tx["currency"] = tx["payment_currency"].astype(str)
+    tx = tx.merge(
+        rates[["date", "currency", "usd_rate"]],
+        on=["date", "currency"],
+        how="left",
+        validate="many_to_one",
+    )
+    if tx["usd_rate"].isna().any():
+        raise ValueError("A transaction has no daily USD conversion rate")
+    tx["amount"] = tx["amount_paid"] * tx["usd_rate"]
+    tx = tx.drop(columns=["date", "currency", "usd_rate"])
 
     # Attach ground-truth pattern membership (every pattern row matches exactly one transfer)
     tx = tx.merge(
@@ -150,6 +185,7 @@ def build_edges(tx: pd.DataFrame, rates: pd.Series, patterns: pd.DataFrame):
     )
     tx["pattern_id"] = tx["pattern_id"].astype("Int32")
     stats["pattern_transactions_matched"] = int(tx["pattern_id"].notna().sum())
+    stats["laundering_transactions"] = int(tx["is_laundering"].sum())
 
     loop = tx["src"] == tx["dst"]
     stats["self_loops_removed"] = int(loop.sum())
@@ -162,6 +198,8 @@ def build_edges(tx: pd.DataFrame, rates: pd.Series, patterns: pd.DataFrame):
     self_loops = tx.loc[loop, cols].reset_index(drop=True)
     stats["edges"] = len(edges)
     stats["laundering_edges"] = int(edges["is_laundering"].sum())
+    stats["pattern_transactions_in_graph"] = int(edges["pattern_id"].notna().sum())
+    stats["pattern_transactions_in_self_loops"] = int(self_loops["pattern_id"].notna().sum())
     return edges, self_loops, stats
 
 
@@ -222,8 +260,8 @@ def build_vertices(accounts: pd.DataFrame, edges: pd.DataFrame) -> pd.DataFrame:
 # Output
 # --------------------------------------------------------------------------- #
 def to_spark_parquet(df: pd.DataFrame, path: Path) -> None:
-    """Spark 3.x cannot read Parquet TIMESTAMP(NANOS); write microseconds and
-    plain strings instead of pandas categoricals."""
+    """Write microsecond timestamps and strings instead of pandas categoricals
+    for stable Spark Parquet interoperability."""
     df = df.copy()
     for c in df.columns:
         if pd.api.types.is_datetime64_any_dtype(df[c]):
@@ -241,6 +279,17 @@ def run(raw: Path, out: Path) -> dict:
 
     rates = implied_usd_rates(tx)
     edges, self_loops, stats = build_edges(tx, rates, patterns)
+    if stats["edges"] + stats["self_loops_removed"] != len(tx) - stats["exact_duplicates_dropped"]:
+        raise ValueError("Retained edges and self-loops do not reconcile with deduplicated transactions")
+    if stats["laundering_edges"] + stats["self_loop_laundering"] != stats["laundering_transactions"]:
+        raise ValueError("Laundering labels do not reconcile across graph edges and self-loops")
+    if stats["pattern_transactions_in_graph"] + stats["pattern_transactions_in_self_loops"] != stats["pattern_transactions_matched"]:
+        raise ValueError("Pattern matches do not reconcile across graph edges and self-loops")
+    if stats["pattern_transactions_matched"] != len(patterns):
+        raise ValueError(
+            f"Matched {stats['pattern_transactions_matched']} pattern transfers, "
+            f"but patterns.parquet contains {len(patterns)} rows"
+        )
     edges_agg = aggregate_edges(edges)
     vertices = build_vertices(accounts, edges)
 
@@ -254,7 +303,7 @@ def run(raw: Path, out: Path) -> dict:
     to_spark_parquet(edges_agg, out / "edges_agg.parquet")
     to_spark_parquet(self_loops, out / "self_loops.parquet")
     to_spark_parquet(patterns, out / "patterns.parquet")
-    rates.rename("usd_rate").to_csv(out / "exchange_rates.csv")
+    rates.to_csv(out / "exchange_rates.csv", index=False)
 
     stats.update({
         "accounts_in_file": len(accounts),

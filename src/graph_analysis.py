@@ -1,7 +1,7 @@
 """
 Distributed graph analytics on the IBM AML "HI-Small" graph with Spark GraphFrames.
 
-Implements Part B of the assignment on the tables written by src/preprocess.py:
+Implements Part B of the assignment on the tables written by preprocess.py:
     Task 1  Graph construction           vertices (id, account_type, balance), edges (src, dst, amount, timestamp)
     Task 2  Structural network metrics   in/out degree, degree distribution, PageRank top 10
     Task 3  Motif finding                3-node cycles A->B->C->A with every hop > 10,000 USD (+ 2-node extension)
@@ -12,16 +12,13 @@ Every result is checked against the ground truth in patterns.parquet.
 Results go to results/ (CSV tables + summary.json); everything is also printed.
 
 Usage (from the project root):
-    .venv/Scripts/python src/graph_analysis.py                 # Windows, all tasks
-    python src/graph_analysis.py --tasks 2,3 --threshold 10000
+    python graph_analysis.py --tasks 1
+    python graph_analysis.py --tasks 2,3 --threshold 10000
 
-Setup: pip install -r requirements.txt  (PySpark 3.5 + graphframes-py 0.9.3, Java 8/11/17).
-The GraphFrames JAR is taken from the local Ivy cache (~/.ivy2/jars) when present and put
-on the driver classpath. In local mode this avoids Spark copying the JAR, which on Windows
-would require Hadoop's winutils.exe. Otherwise it is downloaded via spark.jars.packages.
+Setup: PySpark 4.2 + graphframes-py 0.12.3 and a compatible Java runtime.
+The matching GraphFrames JVM package is resolved through Spark's package configuration.
 """
 import argparse
-import glob
 import json
 import os
 import sys
@@ -34,29 +31,23 @@ os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
 from pyspark.sql import DataFrame, SparkSession  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
-GF_PACKAGE = "io.graphframes:graphframes-spark3_2.12:0.9.3"
+ROOT = Path(__file__).resolve().parent
+GF_PACKAGE = "io.graphframes:graphframes-spark4_2.13:0.12.3"
+GF_REPOSITORY = "https://repos.spark-packages.org"
 
 
 # --------------------------------------------------------------------------- #
 # Spark session and result helpers
 # --------------------------------------------------------------------------- #
-def local_graphframes_jar():
-    hits = sorted(glob.glob(str(Path.home() / ".ivy2" / "jars" / "io.graphframes_graphframes-spark3_2.12-*.jar")))
-    return hits[-1] if hits else None
-
-
-def make_spark(jar, memory, partitions):
+def make_spark(memory, partitions):
     builder = (SparkSession.builder.master("local[*]").appName("aml-graphframes")
                .config("spark.driver.memory", memory)
                .config("spark.sql.shuffle.partitions", partitions)
                .config("spark.default.parallelism", partitions)
                .config("spark.ui.enabled", "false")
-               .config("spark.ui.showConsoleProgress", "false"))
-    if jar:
-        builder = builder.config("spark.driver.extraClassPath", jar.replace("\\", "/"))
-    else:
-        builder = builder.config("spark.jars.packages", GF_PACKAGE)
+               .config("spark.ui.showConsoleProgress", "false")
+               .config("spark.jars.packages", GF_PACKAGE)
+               .config("spark.jars.repositories", GF_REPOSITORY))
     spark = builder.getOrCreate()
     spark.sparkContext.setLogLevel("ERROR")
     return spark
@@ -108,6 +99,23 @@ def task1_build(spark, data: Path, R: Results):
     edges_agg = spark.read.parquet((data / "edges_agg.parquet").as_posix()).cache()
     patterns = spark.read.parquet((data / "patterns.parquet").as_posix()).cache()
 
+    required_columns = {
+        "vertices": (vertices, {"id", "account_type", "balance", "is_laundering_account", "in_tx", "out_tx"}),
+        "edges": (edges, {"src", "dst", "amount", "timestamp", "is_laundering"}),
+        "edges_agg": (edges_agg, {"src", "dst", "tx_count", "amount", "is_laundering"}),
+        "patterns": (patterns, {"pattern_id", "pattern_type", "src", "dst"}),
+    }
+    for table_name, (table, required) in required_columns.items():
+        missing = required.difference(table.columns)
+        if missing:
+            raise ValueError(f"{table_name}.parquet is missing columns: {', '.join(sorted(missing))}")
+
+    vertex_id_type = vertices.schema["id"].dataType
+    for table_name, table in (("edges", edges), ("edges_agg", edges_agg)):
+        for endpoint in ("src", "dst"):
+            if table.schema[endpoint].dataType != vertex_id_type:
+                raise TypeError(f"{table_name}.{endpoint} type must match vertices.id")
+
     g = GraphFrame(vertices, edges)            # one edge per transfer: motifs need per-transfer amount & time
     g_agg = GraphFrame(vertices, edges_agg)    # one edge per account pair: PageRank / CC / LPA
 
@@ -115,17 +123,51 @@ def task1_build(spark, data: Path, R: Results):
     R.put("task1", "vertices", nv)
     R.put("task1", "edges (transfers)", ne)
     R.put("task1", "edges_agg (account pairs)", na)
-    print("\n  vertex schema: " + ", ".join(f"{f.name}:{f.dataType.simpleString()}" for f in vertices.schema.fields[:6]) + ", ...")
-    print("  edge schema:   " + ", ".join(f"{f.name}:{f.dataType.simpleString()}" for f in edges.schema.fields[:5]) + ", ...")
+    R.put("task1", "pattern transactions", patterns.count())
+    vertex_schema = [f"{field.name}:{field.dataType.simpleString()}" for field in vertices.schema.fields]
+    edge_schema = [f"{field.name}:{field.dataType.simpleString()}" for field in edges.schema.fields]
+    aggregate_schema = [f"{field.name}:{field.dataType.simpleString()}" for field in edges_agg.schema.fields]
+    R.put("task1", "vertices schema", vertex_schema)
+    R.put("task1", "edges schema (one row per transfer; amount in USD)", edge_schema)
+    R.put("task1", "edges_agg schema (one row per directed account pair)", aggregate_schema)
+    R.put("task1", "amount unit", "USD, converted using daily currency rates")
+    R.put("task1", "balance meaning", "derived net USD flow (total_received - total_sent), not a source balance")
 
     # Consistency with the preprocessing run and referential integrity
     expected = json.loads((data / "preprocess_summary.json").read_text())
-    assert (nv, ne, na) == (expected["vertices"], expected["edges"], expected["aggregated_edges"]), \
-        "row counts differ from preprocess_summary.json - re-run src/preprocess.py"
-    dangling = (edges.join(vertices.select(F.col("id").alias("src")), "src", "left_anti").count()
-                + edges.join(vertices.select(F.col("id").alias("dst")), "dst", "left_anti").count())
-    assert dangling == 0, f"{dangling} edges point to unknown vertices"
+    handoff_fields = {
+        "raw_transactions": "raw transactions",
+        "exact_duplicates_dropped": "exact duplicates dropped",
+        "self_loops_removed": "self-loops stored separately, excluded from graph",
+        "self_loop_laundering": "laundering self-loops stored separately",
+        "laundering_transactions": "laundering transactions before self-loop exclusion",
+        "laundering_edges": "laundering transactions retained in graph edges",
+        "pattern_transactions_matched": "pattern transactions matched before self-loop exclusion",
+        "pattern_transactions_in_graph": "pattern transactions retained in graph edges",
+        "pattern_transactions_in_self_loops": "pattern transactions stored in self-loops",
+    }
+    for field, label in handoff_fields.items():
+        if field in expected:
+            R.put("task1", label, expected[field])
+    expected_counts = (expected["vertices"], expected["edges"], expected["aggregated_edges"])
+    if (nv, ne, na) != expected_counts:
+        raise ValueError(
+            "row counts differ from preprocess_summary.json; "
+            "re-run `python preprocess.py` before Task 1"
+        )
+    vertex_ids = vertices.select("id")
+    dangling = sum(
+        edges_to_check.select(F.col(endpoint).alias("endpoint"))
+        .join(vertex_ids.select(F.col("id").alias("endpoint")), "endpoint", "left_anti")
+        .limit(1).count()
+        for edges_to_check in (edges, edges_agg)
+        for endpoint in ("src", "dst")
+    )
+    if dangling:
+        raise ValueError(f"{dangling} endpoint checks found edges pointing to unknown vertices")
     R.put("task1", "integrity check", "passed (counts match preprocess_summary.json, no dangling edges)")
+    R.put("task1", "GraphFrame per transfer", "created")
+    R.put("task1", "GraphFrame per account pair", "created")
 
     base = vertices.agg(F.avg("is_laundering_account")).first()[0]
     R.put("task1", "base rate of laundering accounts", round(base, 4))
@@ -392,23 +434,27 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", type=Path, default=ROOT / "data" / "processed", help="output folder of preprocess.py")
     ap.add_argument("--out", type=Path, default=ROOT / "results", help="where CSV tables and summary.json are written")
-    ap.add_argument("--tasks", default="1,2,3,4", help="comma-separated subset of 2,3,4 (task 1 always runs)")
+    ap.add_argument("--tasks", default="1", help="comma-separated task selection (Task 1 always runs; default: 1)")
     ap.add_argument("--threshold", type=float, default=10_000, help="USD threshold of the motif / SCC graph")
     ap.add_argument("--top", type=int, default=10, help="size of the top-k tables")
     ap.add_argument("--hub-threshold", type=int, default=1000, help="out-degree above which an account counts as a hub")
     ap.add_argument("--scc-iter", type=int, default=10)
     ap.add_argument("--lpa-iter", type=int, default=5)
-    ap.add_argument("--max-community", type=int, default=50, help="largest community size considered a 'ring'")
+    ap.add_argument("--max-community", type=int, default=50, help="largest LPA community size considered a candidate ring")
     ap.add_argument("--memory", default="8g", help="Spark driver memory")
     ap.add_argument("--partitions", type=int, default=32, help="shuffle partitions")
-    ap.add_argument("--jar", default=None, help="path to the GraphFrames JAR (default: ~/.ivy2/jars, else download)")
     args = ap.parse_args()
-    tasks = {int(t) for t in args.tasks.split(",")}
+    tasks = {int(t.strip()) for t in args.tasks.split(",") if t.strip()}
+    if not tasks.issubset({1, 2, 3, 4}):
+        ap.error("--tasks may contain only 1, 2, 3, and 4")
+    if args.top < 1 or args.threshold < 0 or args.partitions < 1:
+        ap.error("--top and --partitions must be positive; --threshold cannot be negative")
     sys.stdout.reconfigure(line_buffering=True)          # show progress immediately when output is redirected
 
     t0 = time.time()
-    spark = make_spark(args.jar or local_graphframes_jar(), args.memory, args.partitions)
+    spark = make_spark(args.memory, args.partitions)
     R = Results(args.out)
+    spark.sparkContext.setCheckpointDir((args.out / "_checkpoints").resolve().as_uri())
     R.put("run", "spark / java", f"{spark.version} / {spark.sparkContext._jvm.System.getProperty('java.version')}")
     try:
         vertices, edges, edges_agg, patterns, g, g_agg, base = task1_build(spark, args.data, R)
@@ -428,7 +474,7 @@ def main():
     finally:
         R.save()
         spark.stop()
-    print(f"\nDone. Tables and summary.json in {args.out}")
+    print(f"\nTask 1 completed. Results: {args.out}")
 
 
 if __name__ == "__main__":
