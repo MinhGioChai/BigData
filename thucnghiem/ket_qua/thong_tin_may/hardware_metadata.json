@@ -1,0 +1,18 @@
+{
+  "CapturedAtUtc": "2026-10-22T15:01:05.1156444Z",
+  "CPU": {
+    "Name": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "Manufacturer": "GenuineIntel",
+    "NumberOfCores": 14,
+    "NumberOfLogicalProcessors": 20,
+    "MaxClockSpeed": 2300
+  },
+  "Memory": {
+    "TotalPhysicalMemory": 16849293312
+  },
+  "OS": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.26200",
+    "BuildNumber": "26200"
+  }
+}

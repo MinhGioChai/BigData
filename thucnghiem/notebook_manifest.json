@@ -1,0 +1,58 @@
+[
+  {
+    "file": "00_Shared_Input_Mapping_Loader.ipynb",
+    "title": "Input mapping và adapters",
+    "cells": 9,
+    "code_cells": 3,
+    "execution": "NOT_EXECUTED",
+    "sha256": "19ef7066b98fcffd3dd018d86040c39395fda91f71201bce2c6deba402e88aa5"
+  },
+  {
+    "file": "01_Degree_InDegree_OutDegree.ipynb",
+    "title": "Degree In-degree và Out-degree",
+    "cells": 13,
+    "code_cells": 4,
+    "execution": "NOT_EXECUTED",
+    "sha256": "7c7fd25d15a1cca05fd0bf1842242491c9c0617b9064b7881e509d9e4c124ebf"
+  },
+  {
+    "file": "02_PageRank.ipynb",
+    "title": "Built-in PageRank",
+    "cells": 13,
+    "code_cells": 4,
+    "execution": "NOT_EXECUTED",
+    "sha256": "9e0da07db88418103145b87ae92ae8a8c4b234fdd4e61a672557ba55fdcc511e"
+  },
+  {
+    "file": "03_Connected_Components.ipynb",
+    "title": "Weak Connected Components",
+    "cells": 13,
+    "code_cells": 4,
+    "execution": "NOT_EXECUTED",
+    "sha256": "22f2ae94810776b967927e200971d0358b989794fe1f2fe7d2b826902287712c"
+  },
+  {
+    "file": "04_Motif_3_Cycle.ipynb",
+    "title": "Directed 3-cycle motif",
+    "cells": 13,
+    "code_cells": 4,
+    "execution": "NOT_EXECUTED",
+    "sha256": "2ec51a4deb2e9828947bfd96a6197cbd2cfd94b633d6613532f2409c629352a7"
+  },
+  {
+    "file": "05_Label_Propagation.ipynb",
+    "title": "LPA bổ sung",
+    "cells": 13,
+    "code_cells": 4,
+    "execution": "NOT_EXECUTED",
+    "sha256": "4a7c23de76b96edfda4936559444e725d9cab22cbf62cb2eb9c6620636560729"
+  },
+  {
+    "file": "06_Correctness_Scalability_API_Audit.ipynb",
+    "title": "Correctness scalability và API audit",
+    "cells": 13,
+    "code_cells": 4,
+    "execution": "NOT_EXECUTED",
+    "sha256": "277f35ad80c6886f12a12c7d5e1849c5281799452c221493c41054b4d2637bcf"
+  }
+]

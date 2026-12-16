@@ -1,0 +1,5 @@
+InMemoryTableScan [a#243465L, b#243466L, c#243467L, transaction_triplets#243468L]
+   +- InMemoryRelation [a#243465L, b#243466L, c#243467L, transaction_triplets#243468L], StorageLevel(disk, memory, deserialized, 1 replicas)
+         +- *(1) Project [_1#243452L AS a#243465L, _2#243453L AS b#243466L, _3#243454L AS c#243467L, _4#243455L AS transaction_triplets#243468L]
+            +- *(1) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple4, true]))._1()) AS _1#243452L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple4, true]))._2()) AS _2#243453L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple4, true]))._3()) AS _3#243454L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple4, true]))._4()) AS _4#243455L]
+               +- Scan[obj#243447]

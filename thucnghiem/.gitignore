@@ -1,0 +1,4 @@
+# Keep the archived evidence logs that belong to this experiment.
+!/scala_compile_check.log
+!/nguon_tham_khao/scala_typecheck.log
+!/ket_qua/benchmark-main-v1.log

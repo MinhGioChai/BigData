@@ -1,0 +1,12 @@
+{
+  "interpretation": "LPA heuristic; equality is reported, not required",
+  "status": "PASS",
+  "edges": 647939,
+  "graphx_communities": 112518,
+  "vertices": 422734,
+  "task": "lpa",
+  "graphframes_communities": 107672,
+  "scale_percent": 100,
+  "graphframes_backend": "GraphFrames_bundled_GraphX_0.12.3",
+  "canonical_membership_difference_rows": 531770
+}

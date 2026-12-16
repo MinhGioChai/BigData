@@ -1,0 +1,7 @@
+{
+  "GraphFrames_canonical_membership_difference_rows": 0,
+  "reason": "Fresh JVM control following a nonfatal asynchronous RDD-cleanup diagnostic in main run; timings remain separate",
+  "same_input_fingerprints_and_resource_configuration": true,
+  "status": "PASS",
+  "GraphX_canonical_membership_difference_rows": 0
+}

@@ -1,0 +1,12 @@
+{
+  "graphframes_backend": "GraphFrames_DataFrame",
+  "distinct_directed_cycles": 16,
+  "edges": 4487124,
+  "raw_triplets_all_three_rotations": 588,
+  "transaction_triplets_rotations_merged": 196,
+  "vertices": 422734,
+  "task": "motif",
+  "scale_percent": 100,
+  "difference_rows": 0,
+  "status": "PASS"
+}

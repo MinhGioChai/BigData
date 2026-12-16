@@ -1,0 +1,2891 @@
+{
+  "analyzed_on": "2026-10-27",
+  "new_spark_jobs": 0,
+  "new_benchmarks": 0,
+  "source_runs_date": "2026-10-22",
+  "timed_trial_summary_recomputed": "PASS",
+  "statistics": "median of 3 timed trials after 1 warmup; ratios computed from unrounded medians",
+  "studies": {
+    "benchmark_main_v1": {
+      "metadata": {
+        "timing_scope": "warm canonical cached DataFrames -> fresh framework representation -> built-in/custom algorithm -> normalized persisted output and checksums; PageRank also weighted edges; startup/read/hash/sampling/audit/export/cleanup excluded",
+        "logical_processors_visible": 20,
+        "seed": 20261022,
+        "functional_only": false,
+        "aqe": "false",
+        "os": "Windows 11",
+        "java": "17.0.20.1",
+        "scales_percent": [
+          10,
+          25,
+          50,
+          75,
+          100
+        ],
+        "spark": "4.2.0",
+        "status": "PASS",
+        "scala": "2.13.18",
+        "vertex_policy": "all 422734 original vertices retained at every scale",
+        "master": "local[2]",
+        "os_version": "10.0",
+        "filesystem": "common.WindowsLocalFileSystem",
+        "timed_repetitions_per_framework_workload_scale": 3,
+        "graphframes": "0.12.3",
+        "timezone": "UTC",
+        "graphframes_graphx": "0.12.3 (separate namespace from Spark GraphX)",
+        "updated_at_utc": "2026-10-22T15:15:17.497664800Z",
+        "motif": "3 distinct vertices, all 3 transfer amounts strictly >10000 USD; rotations merged, reverse orientations retained; transaction multiplicity retained",
+        "lpa_iterations": 5,
+        "tasks": [
+          "in_degree",
+          "out_degree",
+          "degree",
+          "pagerank",
+          "cc",
+          "motif"
+        ],
+        "max_heap_bytes": 4294967296,
+        "timeout_seconds_per_trial": 300,
+        "partitions": 4,
+        "sampling": "nested pmod(xxhash64(seed, full transfer row),1000000)<scale*10000; aggregate pairs use seed,src,dst independently",
+        "started_at_utc": "2026-10-22T14:48:36.814371Z",
+        "pagerank": {
+          "iterations": 10,
+          "reset_probability": 0.15,
+          "weighted": false,
+          "rank_sum_normalized_to": "vertex count"
+        },
+        "warmups_per_framework_workload_scale": 1,
+        "source_code_sha256": {
+          "src\\main\\scala\\evaluation\\ResearchIO.scala": "2e9bc2b4d2af75cbefb5256a0c3b40d7847f1ec4f57cf5150844b73f52f0a1dc",
+          "src\\main\\scala\\evaluation\\StudyExports.scala": "6dc83b79a888b34fcb0aca1d4b7852d9e43d87bb552b0f7f98d960a71764cd68",
+          "src\\main\\scala\\evaluation\\PipelineChecks.scala": "1e6a1c5050e4324f89d2af70f006b1ffd60be25d4e3365a7fac7af769b99bd96",
+          "src\\main\\scala\\common\\IdMapping.scala": "7dce04aa157a906b540bd22f28699d6b644c6da2f61b9405da7f083edadc33a5",
+          "src\\main\\scala\\common\\GraphLoader.scala": "52f84330dd8c98d328c5c9e614e50a92c4b0f116715db7dc0c9a7121e6118e43",
+          "src\\main\\scala\\evaluation\\PrepareGraph.scala": "96af4f4373d620b48af0ddf51bb891319c51a3a0ef1e3bd740a1488414eb2a79",
+          "src\\main\\scala\\SetupCheck.scala": "397403cb4162e91a5ad711d9a725d5200c188d3edc4e787bf2690315daa70ec5",
+          "src\\main\\scala\\evaluation\\DegreeCorrectness.scala": "b185948628fcc488fb272a0578e325ee2e0e58f2ce0de5de1f5e59319d68cbf2",
+          "src\\main\\scala\\evaluation\\BenchmarkStudy.scala": "362a49071643babf389c7d9b50236cd1407c1a7746f6a024d91bf6d27d02571c",
+          "src\\main\\scala\\algorithms\\DegreeAlgorithms.scala": "339c743ed91798bb7b667b0eb37f490cde1ceacc83a5f7e1b4910addadd7af52",
+          "src\\main\\scala\\common\\RunConfig.scala": "327ea6d76336f1c9766296e9bf446321255a55b2612a97da737ebe05183e5764",
+          "src\\main\\scala\\evaluation\\AlgorithmChecks.scala": "d80b3fa55ff0edb22513a1578566f2669658838d0042a3926eefc9ab65ddcbac",
+          "src\\main\\scala\\algorithms\\GraphXWorkloads.scala": "9f2087c38c366cc92753d401bad968f535aa91f2b99f352e59e058e2739005ff",
+          "src\\main\\scala\\evaluation\\AdvancedFixtures.scala": "0e1b970ca350a883f63cde958e396d4e2614d94123cb82c02388284451cce941",
+          "src\\main\\scala\\DataCheck.scala": "baff11a50844bce38c0082610678b047a2326e0fc15eadb4eb9240548069108e",
+          "src\\main\\scala\\evaluation\\StudyReport.scala": "4c3deb3173665db26023f9bc19dd4fbbb1f401a292dac210795c4038dee23b7f",
+          "src\\main\\scala\\common\\WindowsLocalFileSystem.scala": "445d06955509c1e6f10ff7c84ce07d8b8de2720f000dbeda32c12e85b7cefcd0",
+          "src\\main\\scala\\evaluation\\DegreeChecks.scala": "f068887f682ef060a35114fdec1bd43a3bf1e12a729647359b39122f0693bb41",
+          "src\\main\\scala\\algorithms\\GraphFramesWorkloads.scala": "638ad115d27e86480c2702a93b8ca29a4252696c20292696055f3ec08804c523",
+          "src\\main\\scala\\common\\GraphProvenance.scala": "87794c35c75c1171d3f2b4930cd820c02cce9cf0694dc41164085fd98d646e9b",
+          "src\\main\\scala\\algorithms\\WorkloadOutput.scala": "68c33287a59ab3ef3e3a8c62694e5ebe3e98ff741647e27a626f4d3ce6985422"
+        }
+      },
+      "phases": {
+        "warmup": 60,
+        "timed": 180
+      },
+      "source_hash_audit": {
+        "src/main/scala/evaluation/ResearchIO.scala": {
+          "recorded": "2e9bc2b4d2af75cbefb5256a0c3b40d7847f1ec4f57cf5150844b73f52f0a1dc",
+          "current": "2e9bc2b4d2af75cbefb5256a0c3b40d7847f1ec4f57cf5150844b73f52f0a1dc",
+          "matches": true
+        },
+        "src/main/scala/evaluation/StudyExports.scala": {
+          "recorded": "6dc83b79a888b34fcb0aca1d4b7852d9e43d87bb552b0f7f98d960a71764cd68",
+          "current": "6dc83b79a888b34fcb0aca1d4b7852d9e43d87bb552b0f7f98d960a71764cd68",
+          "matches": true
+        },
+        "src/main/scala/evaluation/PipelineChecks.scala": {
+          "recorded": "1e6a1c5050e4324f89d2af70f006b1ffd60be25d4e3365a7fac7af769b99bd96",
+          "current": "1e6a1c5050e4324f89d2af70f006b1ffd60be25d4e3365a7fac7af769b99bd96",
+          "matches": true
+        },
+        "src/main/scala/common/IdMapping.scala": {
+          "recorded": "7dce04aa157a906b540bd22f28699d6b644c6da2f61b9405da7f083edadc33a5",
+          "current": "7dce04aa157a906b540bd22f28699d6b644c6da2f61b9405da7f083edadc33a5",
+          "matches": true
+        },
+        "src/main/scala/common/GraphLoader.scala": {
+          "recorded": "52f84330dd8c98d328c5c9e614e50a92c4b0f116715db7dc0c9a7121e6118e43",
+          "current": "52f84330dd8c98d328c5c9e614e50a92c4b0f116715db7dc0c9a7121e6118e43",
+          "matches": true
+        },
+        "src/main/scala/evaluation/PrepareGraph.scala": {
+          "recorded": "96af4f4373d620b48af0ddf51bb891319c51a3a0ef1e3bd740a1488414eb2a79",
+          "current": "96af4f4373d620b48af0ddf51bb891319c51a3a0ef1e3bd740a1488414eb2a79",
+          "matches": true
+        },
+        "src/main/scala/SetupCheck.scala": {
+          "recorded": "397403cb4162e91a5ad711d9a725d5200c188d3edc4e787bf2690315daa70ec5",
+          "current": "397403cb4162e91a5ad711d9a725d5200c188d3edc4e787bf2690315daa70ec5",
+          "matches": true
+        },
+        "src/main/scala/evaluation/DegreeCorrectness.scala": {
+          "recorded": "b185948628fcc488fb272a0578e325ee2e0e58f2ce0de5de1f5e59319d68cbf2",
+          "current": "b185948628fcc488fb272a0578e325ee2e0e58f2ce0de5de1f5e59319d68cbf2",
+          "matches": true
+        },
+        "src/main/scala/evaluation/BenchmarkStudy.scala": {
+          "recorded": "362a49071643babf389c7d9b50236cd1407c1a7746f6a024d91bf6d27d02571c",
+          "current": "362a49071643babf389c7d9b50236cd1407c1a7746f6a024d91bf6d27d02571c",
+          "matches": true
+        },
+        "src/main/scala/algorithms/DegreeAlgorithms.scala": {
+          "recorded": "339c743ed91798bb7b667b0eb37f490cde1ceacc83a5f7e1b4910addadd7af52",
+          "current": "339c743ed91798bb7b667b0eb37f490cde1ceacc83a5f7e1b4910addadd7af52",
+          "matches": true
+        },
+        "src/main/scala/common/RunConfig.scala": {
+          "recorded": "327ea6d76336f1c9766296e9bf446321255a55b2612a97da737ebe05183e5764",
+          "current": "327ea6d76336f1c9766296e9bf446321255a55b2612a97da737ebe05183e5764",
+          "matches": true
+        },
+        "src/main/scala/evaluation/AlgorithmChecks.scala": {
+          "recorded": "d80b3fa55ff0edb22513a1578566f2669658838d0042a3926eefc9ab65ddcbac",
+          "current": "d80b3fa55ff0edb22513a1578566f2669658838d0042a3926eefc9ab65ddcbac",
+          "matches": true
+        },
+        "src/main/scala/algorithms/GraphXWorkloads.scala": {
+          "recorded": "9f2087c38c366cc92753d401bad968f535aa91f2b99f352e59e058e2739005ff",
+          "current": "9f2087c38c366cc92753d401bad968f535aa91f2b99f352e59e058e2739005ff",
+          "matches": true
+        },
+        "src/main/scala/evaluation/AdvancedFixtures.scala": {
+          "recorded": "0e1b970ca350a883f63cde958e396d4e2614d94123cb82c02388284451cce941",
+          "current": "0e1b970ca350a883f63cde958e396d4e2614d94123cb82c02388284451cce941",
+          "matches": true
+        },
+        "src/main/scala/DataCheck.scala": {
+          "recorded": "baff11a50844bce38c0082610678b047a2326e0fc15eadb4eb9240548069108e",
+          "current": "baff11a50844bce38c0082610678b047a2326e0fc15eadb4eb9240548069108e",
+          "matches": true
+        },
+        "src/main/scala/evaluation/StudyReport.scala": {
+          "recorded": "4c3deb3173665db26023f9bc19dd4fbbb1f401a292dac210795c4038dee23b7f",
+          "current": "f9982f850212fcdec45d4721b881f5ce3a720ba319ec10172b647f2bd0fa5520",
+          "matches": false
+        },
+        "src/main/scala/common/WindowsLocalFileSystem.scala": {
+          "recorded": "445d06955509c1e6f10ff7c84ce07d8b8de2720f000dbeda32c12e85b7cefcd0",
+          "current": "445d06955509c1e6f10ff7c84ce07d8b8de2720f000dbeda32c12e85b7cefcd0",
+          "matches": true
+        },
+        "src/main/scala/evaluation/DegreeChecks.scala": {
+          "recorded": "f068887f682ef060a35114fdec1bd43a3bf1e12a729647359b39122f0693bb41",
+          "current": "f068887f682ef060a35114fdec1bd43a3bf1e12a729647359b39122f0693bb41",
+          "matches": true
+        },
+        "src/main/scala/algorithms/GraphFramesWorkloads.scala": {
+          "recorded": "638ad115d27e86480c2702a93b8ca29a4252696c20292696055f3ec08804c523",
+          "current": "638ad115d27e86480c2702a93b8ca29a4252696c20292696055f3ec08804c523",
+          "matches": true
+        },
+        "src/main/scala/common/GraphProvenance.scala": {
+          "recorded": "87794c35c75c1171d3f2b4930cd820c02cce9cf0694dc41164085fd98d646e9b",
+          "current": "87794c35c75c1171d3f2b4930cd820c02cce9cf0694dc41164085fd98d646e9b",
+          "matches": true
+        },
+        "src/main/scala/algorithms/WorkloadOutput.scala": {
+          "recorded": "68c33287a59ab3ef3e3a8c62694e5ebe3e98ff741647e27a626f4d3ce6985422",
+          "current": "68c33287a59ab3ef3e3a8c62694e5ebe3e98ff741647e27a626f4d3ce6985422",
+          "matches": true
+        }
+      },
+      "critical_timing_sources_match": true
+    },
+    "benchmark_lpa_v1": {
+      "metadata": {
+        "timing_scope": "warm canonical cached DataFrames -> fresh framework representation -> built-in/custom algorithm -> normalized persisted output and checksums; PageRank also weighted edges; startup/read/hash/sampling/audit/export/cleanup excluded",
+        "logical_processors_visible": 20,
+        "seed": 20261022,
+        "functional_only": false,
+        "aqe": "false",
+        "os": "Windows 11",
+        "java": "17.0.20.1",
+        "scales_percent": [
+          100
+        ],
+        "spark": "4.2.0",
+        "status": "PASS",
+        "scala": "2.13.18",
+        "vertex_policy": "all 422734 original vertices retained at every scale",
+        "master": "local[2]",
+        "os_version": "10.0",
+        "filesystem": "common.WindowsLocalFileSystem",
+        "timed_repetitions_per_framework_workload_scale": 3,
+        "graphframes": "0.12.3",
+        "timezone": "UTC",
+        "graphframes_graphx": "0.12.3 (separate namespace from Spark GraphX)",
+        "updated_at_utc": "2026-10-22T15:24:05.238684500Z",
+        "motif": "3 distinct vertices, all 3 transfer amounts strictly >10000 USD; rotations merged, reverse orientations retained; transaction multiplicity retained",
+        "lpa_iterations": 5,
+        "tasks": [
+          "lpa"
+        ],
+        "max_heap_bytes": 4294967296,
+        "timeout_seconds_per_trial": 300,
+        "partitions": 4,
+        "sampling": "nested pmod(xxhash64(seed, full transfer row),1000000)<scale*10000; aggregate pairs use seed,src,dst independently",
+        "started_at_utc": "2026-10-22T15:20:23.361115700Z",
+        "pagerank": {
+          "iterations": 10,
+          "reset_probability": 0.15,
+          "weighted": false,
+          "rank_sum_normalized_to": "vertex count"
+        },
+        "warmups_per_framework_workload_scale": 1,
+        "source_code_sha256": {
+          "src\\main\\scala\\evaluation\\ResearchIO.scala": "2e9bc2b4d2af75cbefb5256a0c3b40d7847f1ec4f57cf5150844b73f52f0a1dc",
+          "src\\main\\scala\\evaluation\\StudyExports.scala": "6dc83b79a888b34fcb0aca1d4b7852d9e43d87bb552b0f7f98d960a71764cd68",
+          "src\\main\\scala\\evaluation\\PipelineChecks.scala": "1e6a1c5050e4324f89d2af70f006b1ffd60be25d4e3365a7fac7af769b99bd96",
+          "src\\main\\scala\\common\\IdMapping.scala": "7dce04aa157a906b540bd22f28699d6b644c6da2f61b9405da7f083edadc33a5",
+          "src\\main\\scala\\common\\GraphLoader.scala": "52f84330dd8c98d328c5c9e614e50a92c4b0f116715db7dc0c9a7121e6118e43",
+          "src\\main\\scala\\evaluation\\PrepareGraph.scala": "96af4f4373d620b48af0ddf51bb891319c51a3a0ef1e3bd740a1488414eb2a79",
+          "src\\main\\scala\\SetupCheck.scala": "397403cb4162e91a5ad711d9a725d5200c188d3edc4e787bf2690315daa70ec5",
+          "src\\main\\scala\\evaluation\\DegreeCorrectness.scala": "b185948628fcc488fb272a0578e325ee2e0e58f2ce0de5de1f5e59319d68cbf2",
+          "src\\main\\scala\\evaluation\\BenchmarkStudy.scala": "362a49071643babf389c7d9b50236cd1407c1a7746f6a024d91bf6d27d02571c",
+          "src\\main\\scala\\algorithms\\DegreeAlgorithms.scala": "339c743ed91798bb7b667b0eb37f490cde1ceacc83a5f7e1b4910addadd7af52",
+          "src\\main\\scala\\common\\RunConfig.scala": "327ea6d76336f1c9766296e9bf446321255a55b2612a97da737ebe05183e5764",
+          "src\\main\\scala\\evaluation\\AlgorithmChecks.scala": "d80b3fa55ff0edb22513a1578566f2669658838d0042a3926eefc9ab65ddcbac",
+          "src\\main\\scala\\algorithms\\GraphXWorkloads.scala": "9f2087c38c366cc92753d401bad968f535aa91f2b99f352e59e058e2739005ff",
+          "src\\main\\scala\\evaluation\\AdvancedFixtures.scala": "0e1b970ca350a883f63cde958e396d4e2614d94123cb82c02388284451cce941",
+          "src\\main\\scala\\DataCheck.scala": "baff11a50844bce38c0082610678b047a2326e0fc15eadb4eb9240548069108e",
+          "src\\main\\scala\\evaluation\\StudyReport.scala": "cfc83fe455dd1bf29327ea36441de70229d820528390ab44d614108aab28592e",
+          "src\\main\\scala\\common\\WindowsLocalFileSystem.scala": "445d06955509c1e6f10ff7c84ce07d8b8de2720f000dbeda32c12e85b7cefcd0",
+          "src\\main\\scala\\evaluation\\DegreeChecks.scala": "f068887f682ef060a35114fdec1bd43a3bf1e12a729647359b39122f0693bb41",
+          "src\\main\\scala\\evaluation\\IndependentAudit.scala": "96a01401c6033f836c5a8a77ba2fdbe2a34e1e3038a09c1033813d1698fd0c6d",
+          "src\\main\\scala\\algorithms\\GraphFramesWorkloads.scala": "638ad115d27e86480c2702a93b8ca29a4252696c20292696055f3ec08804c523",
+          "src\\main\\scala\\common\\GraphProvenance.scala": "87794c35c75c1171d3f2b4930cd820c02cce9cf0694dc41164085fd98d646e9b",
+          "src\\main\\scala\\algorithms\\WorkloadOutput.scala": "68c33287a59ab3ef3e3a8c62694e5ebe3e98ff741647e27a626f4d3ce6985422"
+        }
+      },
+      "phases": {
+        "warmup": 2,
+        "timed": 6
+      },
+      "source_hash_audit": {
+        "src/main/scala/evaluation/ResearchIO.scala": {
+          "recorded": "2e9bc2b4d2af75cbefb5256a0c3b40d7847f1ec4f57cf5150844b73f52f0a1dc",
+          "current": "2e9bc2b4d2af75cbefb5256a0c3b40d7847f1ec4f57cf5150844b73f52f0a1dc",
+          "matches": true
+        },
+        "src/main/scala/evaluation/StudyExports.scala": {
+          "recorded": "6dc83b79a888b34fcb0aca1d4b7852d9e43d87bb552b0f7f98d960a71764cd68",
+          "current": "6dc83b79a888b34fcb0aca1d4b7852d9e43d87bb552b0f7f98d960a71764cd68",
+          "matches": true
+        },
+        "src/main/scala/evaluation/PipelineChecks.scala": {
+          "recorded": "1e6a1c5050e4324f89d2af70f006b1ffd60be25d4e3365a7fac7af769b99bd96",
+          "current": "1e6a1c5050e4324f89d2af70f006b1ffd60be25d4e3365a7fac7af769b99bd96",
+          "matches": true
+        },
+        "src/main/scala/common/IdMapping.scala": {
+          "recorded": "7dce04aa157a906b540bd22f28699d6b644c6da2f61b9405da7f083edadc33a5",
+          "current": "7dce04aa157a906b540bd22f28699d6b644c6da2f61b9405da7f083edadc33a5",
+          "matches": true
+        },
+        "src/main/scala/common/GraphLoader.scala": {
+          "recorded": "52f84330dd8c98d328c5c9e614e50a92c4b0f116715db7dc0c9a7121e6118e43",
+          "current": "52f84330dd8c98d328c5c9e614e50a92c4b0f116715db7dc0c9a7121e6118e43",
+          "matches": true
+        },
+        "src/main/scala/evaluation/PrepareGraph.scala": {
+          "recorded": "96af4f4373d620b48af0ddf51bb891319c51a3a0ef1e3bd740a1488414eb2a79",
+          "current": "96af4f4373d620b48af0ddf51bb891319c51a3a0ef1e3bd740a1488414eb2a79",
+          "matches": true
+        },
+        "src/main/scala/SetupCheck.scala": {
+          "recorded": "397403cb4162e91a5ad711d9a725d5200c188d3edc4e787bf2690315daa70ec5",
+          "current": "397403cb4162e91a5ad711d9a725d5200c188d3edc4e787bf2690315daa70ec5",
+          "matches": true
+        },
+        "src/main/scala/evaluation/DegreeCorrectness.scala": {
+          "recorded": "b185948628fcc488fb272a0578e325ee2e0e58f2ce0de5de1f5e59319d68cbf2",
+          "current": "b185948628fcc488fb272a0578e325ee2e0e58f2ce0de5de1f5e59319d68cbf2",
+          "matches": true
+        },
+        "src/main/scala/evaluation/BenchmarkStudy.scala": {
+          "recorded": "362a49071643babf389c7d9b50236cd1407c1a7746f6a024d91bf6d27d02571c",
+          "current": "362a49071643babf389c7d9b50236cd1407c1a7746f6a024d91bf6d27d02571c",
+          "matches": true
+        },
+        "src/main/scala/algorithms/DegreeAlgorithms.scala": {
+          "recorded": "339c743ed91798bb7b667b0eb37f490cde1ceacc83a5f7e1b4910addadd7af52",
+          "current": "339c743ed91798bb7b667b0eb37f490cde1ceacc83a5f7e1b4910addadd7af52",
+          "matches": true
+        },
+        "src/main/scala/common/RunConfig.scala": {
+          "recorded": "327ea6d76336f1c9766296e9bf446321255a55b2612a97da737ebe05183e5764",
+          "current": "327ea6d76336f1c9766296e9bf446321255a55b2612a97da737ebe05183e5764",
+          "matches": true
+        },
+        "src/main/scala/evaluation/AlgorithmChecks.scala": {
+          "recorded": "d80b3fa55ff0edb22513a1578566f2669658838d0042a3926eefc9ab65ddcbac",
+          "current": "d80b3fa55ff0edb22513a1578566f2669658838d0042a3926eefc9ab65ddcbac",
+          "matches": true
+        },
+        "src/main/scala/algorithms/GraphXWorkloads.scala": {
+          "recorded": "9f2087c38c366cc92753d401bad968f535aa91f2b99f352e59e058e2739005ff",
+          "current": "9f2087c38c366cc92753d401bad968f535aa91f2b99f352e59e058e2739005ff",
+          "matches": true
+        },
+        "src/main/scala/evaluation/AdvancedFixtures.scala": {
+          "recorded": "0e1b970ca350a883f63cde958e396d4e2614d94123cb82c02388284451cce941",
+          "current": "0e1b970ca350a883f63cde958e396d4e2614d94123cb82c02388284451cce941",
+          "matches": true
+        },
+        "src/main/scala/DataCheck.scala": {
+          "recorded": "baff11a50844bce38c0082610678b047a2326e0fc15eadb4eb9240548069108e",
+          "current": "baff11a50844bce38c0082610678b047a2326e0fc15eadb4eb9240548069108e",
+          "matches": true
+        },
+        "src/main/scala/evaluation/StudyReport.scala": {
+          "recorded": "cfc83fe455dd1bf29327ea36441de70229d820528390ab44d614108aab28592e",
+          "current": "f9982f850212fcdec45d4721b881f5ce3a720ba319ec10172b647f2bd0fa5520",
+          "matches": false
+        },
+        "src/main/scala/common/WindowsLocalFileSystem.scala": {
+          "recorded": "445d06955509c1e6f10ff7c84ce07d8b8de2720f000dbeda32c12e85b7cefcd0",
+          "current": "445d06955509c1e6f10ff7c84ce07d8b8de2720f000dbeda32c12e85b7cefcd0",
+          "matches": true
+        },
+        "src/main/scala/evaluation/DegreeChecks.scala": {
+          "recorded": "f068887f682ef060a35114fdec1bd43a3bf1e12a729647359b39122f0693bb41",
+          "current": "f068887f682ef060a35114fdec1bd43a3bf1e12a729647359b39122f0693bb41",
+          "matches": true
+        },
+        "src/main/scala/evaluation/IndependentAudit.scala": {
+          "recorded": "96a01401c6033f836c5a8a77ba2fdbe2a34e1e3038a09c1033813d1698fd0c6d",
+          "current": "96a01401c6033f836c5a8a77ba2fdbe2a34e1e3038a09c1033813d1698fd0c6d",
+          "matches": true
+        },
+        "src/main/scala/algorithms/GraphFramesWorkloads.scala": {
+          "recorded": "638ad115d27e86480c2702a93b8ca29a4252696c20292696055f3ec08804c523",
+          "current": "638ad115d27e86480c2702a93b8ca29a4252696c20292696055f3ec08804c523",
+          "matches": true
+        },
+        "src/main/scala/common/GraphProvenance.scala": {
+          "recorded": "87794c35c75c1171d3f2b4930cd820c02cce9cf0694dc41164085fd98d646e9b",
+          "current": "87794c35c75c1171d3f2b4930cd820c02cce9cf0694dc41164085fd98d646e9b",
+          "matches": true
+        },
+        "src/main/scala/algorithms/WorkloadOutput.scala": {
+          "recorded": "68c33287a59ab3ef3e3a8c62694e5ebe3e98ff741647e27a626f4d3ce6985422",
+          "current": "68c33287a59ab3ef3e3a8c62694e5ebe3e98ff741647e27a626f4d3ce6985422",
+          "matches": true
+        }
+      },
+      "critical_timing_sources_match": true
+    },
+    "benchmark_cc_control_v1": {
+      "metadata": {
+        "timing_scope": "warm canonical cached DataFrames -> fresh framework representation -> built-in/custom algorithm -> normalized persisted output and checksums; PageRank also weighted edges; startup/read/hash/sampling/audit/export/cleanup excluded",
+        "logical_processors_visible": 20,
+        "seed": 20261022,
+        "functional_only": false,
+        "aqe": "false",
+        "os": "Windows 11",
+        "java": "17.0.20.1",
+        "scales_percent": [
+          100
+        ],
+        "spark": "4.2.0",
+        "status": "PASS",
+        "scala": "2.13.18",
+        "vertex_policy": "all 422734 original vertices retained at every scale",
+        "master": "local[2]",
+        "os_version": "10.0",
+        "filesystem": "common.WindowsLocalFileSystem",
+        "timed_repetitions_per_framework_workload_scale": 3,
+        "graphframes": "0.12.3",
+        "timezone": "UTC",
+        "graphframes_graphx": "0.12.3 (separate namespace from Spark GraphX)",
+        "updated_at_utc": "2026-10-22T15:30:47.816322500Z",
+        "motif": "3 distinct vertices, all 3 transfer amounts strictly >10000 USD; rotations merged, reverse orientations retained; transaction multiplicity retained",
+        "lpa_iterations": 5,
+        "tasks": [
+          "cc"
+        ],
+        "max_heap_bytes": 4294967296,
+        "timeout_seconds_per_trial": 300,
+        "partitions": 4,
+        "sampling": "nested pmod(xxhash64(seed, full transfer row),1000000)<scale*10000; aggregate pairs use seed,src,dst independently",
+        "started_at_utc": "2026-10-22T15:26:17.473127900Z",
+        "pagerank": {
+          "iterations": 10,
+          "reset_probability": 0.15,
+          "weighted": false,
+          "rank_sum_normalized_to": "vertex count"
+        },
+        "warmups_per_framework_workload_scale": 1,
+        "source_code_sha256": {
+          "src\\main\\scala\\evaluation\\ResearchIO.scala": "2e9bc2b4d2af75cbefb5256a0c3b40d7847f1ec4f57cf5150844b73f52f0a1dc",
+          "src\\main\\scala\\evaluation\\StudyExports.scala": "6dc83b79a888b34fcb0aca1d4b7852d9e43d87bb552b0f7f98d960a71764cd68",
+          "src\\main\\scala\\evaluation\\PipelineChecks.scala": "1e6a1c5050e4324f89d2af70f006b1ffd60be25d4e3365a7fac7af769b99bd96",
+          "src\\main\\scala\\common\\IdMapping.scala": "7dce04aa157a906b540bd22f28699d6b644c6da2f61b9405da7f083edadc33a5",
+          "src\\main\\scala\\common\\GraphLoader.scala": "52f84330dd8c98d328c5c9e614e50a92c4b0f116715db7dc0c9a7121e6118e43",
+          "src\\main\\scala\\SetupCheck.scala": "397403cb4162e91a5ad711d9a725d5200c188d3edc4e787bf2690315daa70ec5",
+          "src\\main\\scala\\evaluation\\DegreeCorrectness.scala": "b185948628fcc488fb272a0578e325ee2e0e58f2ce0de5de1f5e59319d68cbf2",
+          "src\\main\\scala\\evaluation\\BenchmarkStudy.scala": "362a49071643babf389c7d9b50236cd1407c1a7746f6a024d91bf6d27d02571c",
+          "src\\main\\scala\\algorithms\\DegreeAlgorithms.scala": "339c743ed91798bb7b667b0eb37f490cde1ceacc83a5f7e1b4910addadd7af52",
+          "src\\main\\scala\\common\\RunConfig.scala": "327ea6d76336f1c9766296e9bf446321255a55b2612a97da737ebe05183e5764",
+          "src\\main\\scala\\evaluation\\AlgorithmChecks.scala": "d80b3fa55ff0edb22513a1578566f2669658838d0042a3926eefc9ab65ddcbac",
+          "src\\main\\scala\\algorithms\\GraphXWorkloads.scala": "9f2087c38c366cc92753d401bad968f535aa91f2b99f352e59e058e2739005ff",
+          "src\\main\\scala\\evaluation\\AdvancedFixtures.scala": "0e1b970ca350a883f63cde958e396d4e2614d94123cb82c02388284451cce941",
+          "src\\main\\scala\\DataCheck.scala": "baff11a50844bce38c0082610678b047a2326e0fc15eadb4eb9240548069108e",
+          "src\\main\\scala\\evaluation\\StudyReport.scala": "cfc83fe455dd1bf29327ea36441de70229d820528390ab44d614108aab28592e",
+          "src\\main\\scala\\common\\WindowsLocalFileSystem.scala": "445d06955509c1e6f10ff7c84ce07d8b8de2720f000dbeda32c12e85b7cefcd0",
+          "src\\main\\scala\\evaluation\\DegreeChecks.scala": "f068887f682ef060a35114fdec1bd43a3bf1e12a729647359b39122f0693bb41",
+          "src\\main\\scala\\evaluation\\IndependentAudit.scala": "96a01401c6033f836c5a8a77ba2fdbe2a34e1e3038a09c1033813d1698fd0c6d",
+          "src\\main\\scala\\algorithms\\GraphFramesWorkloads.scala": "638ad115d27e86480c2702a93b8ca29a4252696c20292696055f3ec08804c523",
+          "src\\main\\scala\\common\\GraphProvenance.scala": "87794c35c75c1171d3f2b4930cd820c02cce9cf0694dc41164085fd98d646e9b",
+          "src\\main\\scala\\algorithms\\WorkloadOutput.scala": "68c33287a59ab3ef3e3a8c62694e5ebe3e98ff741647e27a626f4d3ce6985422",
+          "src\\main\\scala\\evaluation\\PrepareGraph.scala": "96af4f4373d620b48af0ddf51bb891319c51a3a0ef1e3bd740a1488414eb2a79",
+          "src\\main\\scala\\evaluation\\CompareCCControl.scala": "1c0b288a6aa314c0609f3f02f8929407cdbbf3f39839da7d4e955252f1df06df"
+        }
+      },
+      "phases": {
+        "warmup": 2,
+        "timed": 6
+      },
+      "source_hash_audit": {
+        "src/main/scala/evaluation/ResearchIO.scala": {
+          "recorded": "2e9bc2b4d2af75cbefb5256a0c3b40d7847f1ec4f57cf5150844b73f52f0a1dc",
+          "current": "2e9bc2b4d2af75cbefb5256a0c3b40d7847f1ec4f57cf5150844b73f52f0a1dc",
+          "matches": true
+        },
+        "src/main/scala/evaluation/StudyExports.scala": {
+          "recorded": "6dc83b79a888b34fcb0aca1d4b7852d9e43d87bb552b0f7f98d960a71764cd68",
+          "current": "6dc83b79a888b34fcb0aca1d4b7852d9e43d87bb552b0f7f98d960a71764cd68",
+          "matches": true
+        },
+        "src/main/scala/evaluation/PipelineChecks.scala": {
+          "recorded": "1e6a1c5050e4324f89d2af70f006b1ffd60be25d4e3365a7fac7af769b99bd96",
+          "current": "1e6a1c5050e4324f89d2af70f006b1ffd60be25d4e3365a7fac7af769b99bd96",
+          "matches": true
+        },
+        "src/main/scala/common/IdMapping.scala": {
+          "recorded": "7dce04aa157a906b540bd22f28699d6b644c6da2f61b9405da7f083edadc33a5",
+          "current": "7dce04aa157a906b540bd22f28699d6b644c6da2f61b9405da7f083edadc33a5",
+          "matches": true
+        },
+        "src/main/scala/common/GraphLoader.scala": {
+          "recorded": "52f84330dd8c98d328c5c9e614e50a92c4b0f116715db7dc0c9a7121e6118e43",
+          "current": "52f84330dd8c98d328c5c9e614e50a92c4b0f116715db7dc0c9a7121e6118e43",
+          "matches": true
+        },
+        "src/main/scala/SetupCheck.scala": {
+          "recorded": "397403cb4162e91a5ad711d9a725d5200c188d3edc4e787bf2690315daa70ec5",
+          "current": "397403cb4162e91a5ad711d9a725d5200c188d3edc4e787bf2690315daa70ec5",
+          "matches": true
+        },
+        "src/main/scala/evaluation/DegreeCorrectness.scala": {
+          "recorded": "b185948628fcc488fb272a0578e325ee2e0e58f2ce0de5de1f5e59319d68cbf2",
+          "current": "b185948628fcc488fb272a0578e325ee2e0e58f2ce0de5de1f5e59319d68cbf2",
+          "matches": true
+        },
+        "src/main/scala/evaluation/BenchmarkStudy.scala": {
+          "recorded": "362a49071643babf389c7d9b50236cd1407c1a7746f6a024d91bf6d27d02571c",
+          "current": "362a49071643babf389c7d9b50236cd1407c1a7746f6a024d91bf6d27d02571c",
+          "matches": true
+        },
+        "src/main/scala/algorithms/DegreeAlgorithms.scala": {
+          "recorded": "339c743ed91798bb7b667b0eb37f490cde1ceacc83a5f7e1b4910addadd7af52",
+          "current": "339c743ed91798bb7b667b0eb37f490cde1ceacc83a5f7e1b4910addadd7af52",
+          "matches": true
+        },
+        "src/main/scala/common/RunConfig.scala": {
+          "recorded": "327ea6d76336f1c9766296e9bf446321255a55b2612a97da737ebe05183e5764",
+          "current": "327ea6d76336f1c9766296e9bf446321255a55b2612a97da737ebe05183e5764",
+          "matches": true
+        },
+        "src/main/scala/evaluation/AlgorithmChecks.scala": {
+          "recorded": "d80b3fa55ff0edb22513a1578566f2669658838d0042a3926eefc9ab65ddcbac",
+          "current": "d80b3fa55ff0edb22513a1578566f2669658838d0042a3926eefc9ab65ddcbac",
+          "matches": true
+        },
+        "src/main/scala/algorithms/GraphXWorkloads.scala": {
+          "recorded": "9f2087c38c366cc92753d401bad968f535aa91f2b99f352e59e058e2739005ff",
+          "current": "9f2087c38c366cc92753d401bad968f535aa91f2b99f352e59e058e2739005ff",
+          "matches": true
+        },
+        "src/main/scala/evaluation/AdvancedFixtures.scala": {
+          "recorded": "0e1b970ca350a883f63cde958e396d4e2614d94123cb82c02388284451cce941",
+          "current": "0e1b970ca350a883f63cde958e396d4e2614d94123cb82c02388284451cce941",
+          "matches": true
+        },
+        "src/main/scala/DataCheck.scala": {
+          "recorded": "baff11a50844bce38c0082610678b047a2326e0fc15eadb4eb9240548069108e",
+          "current": "baff11a50844bce38c0082610678b047a2326e0fc15eadb4eb9240548069108e",
+          "matches": true
+        },
+        "src/main/scala/evaluation/StudyReport.scala": {
+          "recorded": "cfc83fe455dd1bf29327ea36441de70229d820528390ab44d614108aab28592e",
+          "current": "f9982f850212fcdec45d4721b881f5ce3a720ba319ec10172b647f2bd0fa5520",
+          "matches": false
+        },
+        "src/main/scala/common/WindowsLocalFileSystem.scala": {
+          "recorded": "445d06955509c1e6f10ff7c84ce07d8b8de2720f000dbeda32c12e85b7cefcd0",
+          "current": "445d06955509c1e6f10ff7c84ce07d8b8de2720f000dbeda32c12e85b7cefcd0",
+          "matches": true
+        },
+        "src/main/scala/evaluation/DegreeChecks.scala": {
+          "recorded": "f068887f682ef060a35114fdec1bd43a3bf1e12a729647359b39122f0693bb41",
+          "current": "f068887f682ef060a35114fdec1bd43a3bf1e12a729647359b39122f0693bb41",
+          "matches": true
+        },
+        "src/main/scala/evaluation/IndependentAudit.scala": {
+          "recorded": "96a01401c6033f836c5a8a77ba2fdbe2a34e1e3038a09c1033813d1698fd0c6d",
+          "current": "96a01401c6033f836c5a8a77ba2fdbe2a34e1e3038a09c1033813d1698fd0c6d",
+          "matches": true
+        },
+        "src/main/scala/algorithms/GraphFramesWorkloads.scala": {
+          "recorded": "638ad115d27e86480c2702a93b8ca29a4252696c20292696055f3ec08804c523",
+          "current": "638ad115d27e86480c2702a93b8ca29a4252696c20292696055f3ec08804c523",
+          "matches": true
+        },
+        "src/main/scala/common/GraphProvenance.scala": {
+          "recorded": "87794c35c75c1171d3f2b4930cd820c02cce9cf0694dc41164085fd98d646e9b",
+          "current": "87794c35c75c1171d3f2b4930cd820c02cce9cf0694dc41164085fd98d646e9b",
+          "matches": true
+        },
+        "src/main/scala/algorithms/WorkloadOutput.scala": {
+          "recorded": "68c33287a59ab3ef3e3a8c62694e5ebe3e98ff741647e27a626f4d3ce6985422",
+          "current": "68c33287a59ab3ef3e3a8c62694e5ebe3e98ff741647e27a626f4d3ce6985422",
+          "matches": true
+        },
+        "src/main/scala/evaluation/PrepareGraph.scala": {
+          "recorded": "96af4f4373d620b48af0ddf51bb891319c51a3a0ef1e3bd740a1488414eb2a79",
+          "current": "96af4f4373d620b48af0ddf51bb891319c51a3a0ef1e3bd740a1488414eb2a79",
+          "matches": true
+        },
+        "src/main/scala/evaluation/CompareCCControl.scala": {
+          "recorded": "1c0b288a6aa314c0609f3f02f8929407cdbbf3f39839da7d4e955252f1df06df",
+          "current": "01889736cda25210adf9bfe72f945f5e8668840687f2dc83c42920c46d571c91",
+          "matches": false
+        }
+      },
+      "critical_timing_sources_match": true
+    }
+  },
+  "stats": [
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 10,
+      "task": "cc",
+      "framework": "GraphFrames",
+      "median_seconds": 29.0727986,
+      "min_seconds": 28.9941087,
+      "max_seconds": 29.9546277,
+      "median_driver_gc_ms": 129,
+      "driver_gc_ms": [
+        119,
+        151,
+        129
+      ],
+      "timed_seconds": [
+        28.9941087,
+        29.9546277,
+        29.0727986
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 64727,
+      "backend": "GraphFrames_two_phase_local_checkpoints_interval_2_broadcast_1000000"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 10,
+      "task": "cc",
+      "framework": "GraphX",
+      "median_seconds": 2.9746997,
+      "min_seconds": 2.852478,
+      "max_seconds": 3.1144398,
+      "median_driver_gc_ms": 34,
+      "driver_gc_ms": [
+        29,
+        37,
+        34
+      ],
+      "timed_seconds": [
+        2.9746997,
+        2.852478,
+        3.1144398
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 64727,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 10,
+      "task": "degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.5564491,
+      "min_seconds": 0.5078048,
+      "max_seconds": 0.5726608,
+      "median_driver_gc_ms": 0,
+      "driver_gc_ms": [
+        0,
+        10,
+        0
+      ],
+      "timed_seconds": [
+        0.5726608,
+        0.5564491,
+        0.5078048
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 449654,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 10,
+      "task": "degree",
+      "framework": "GraphX",
+      "median_seconds": 1.421937,
+      "min_seconds": 1.3236743,
+      "max_seconds": 1.4286737,
+      "median_driver_gc_ms": 32,
+      "driver_gc_ms": [
+        24,
+        39,
+        32
+      ],
+      "timed_seconds": [
+        1.3236743,
+        1.421937,
+        1.4286737
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 449654,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 10,
+      "task": "in_degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.4465851,
+      "min_seconds": 0.391615,
+      "max_seconds": 0.5483063,
+      "median_driver_gc_ms": 6,
+      "driver_gc_ms": [
+        6,
+        0,
+        15
+      ],
+      "timed_seconds": [
+        0.5483063,
+        0.391615,
+        0.4465851
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 449654,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 10,
+      "task": "in_degree",
+      "framework": "GraphX",
+      "median_seconds": 1.4703032,
+      "min_seconds": 1.4242901,
+      "max_seconds": 1.6912558,
+      "median_driver_gc_ms": 28,
+      "driver_gc_ms": [
+        27,
+        33,
+        28
+      ],
+      "timed_seconds": [
+        1.6912558,
+        1.4703032,
+        1.4242901
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 449654,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 10,
+      "task": "motif",
+      "framework": "GraphFrames",
+      "median_seconds": 0.3812864,
+      "min_seconds": 0.3748752,
+      "max_seconds": 0.3892362,
+      "median_driver_gc_ms": 8,
+      "driver_gc_ms": [
+        14,
+        6,
+        8
+      ],
+      "timed_seconds": [
+        0.3748752,
+        0.3892362,
+        0.3812864
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 449654,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 10,
+      "task": "motif",
+      "framework": "GraphX",
+      "median_seconds": 0.8101382,
+      "min_seconds": 0.7676359,
+      "max_seconds": 0.8332481,
+      "median_driver_gc_ms": 13,
+      "driver_gc_ms": [
+        13,
+        16,
+        10
+      ],
+      "timed_seconds": [
+        0.8101382,
+        0.8332481,
+        0.7676359
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 449654,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 10,
+      "task": "out_degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.3616618,
+      "min_seconds": 0.3469421,
+      "max_seconds": 0.3902438,
+      "median_driver_gc_ms": 9,
+      "driver_gc_ms": [
+        0,
+        12,
+        9
+      ],
+      "timed_seconds": [
+        0.3469421,
+        0.3902438,
+        0.3616618
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 449654,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 10,
+      "task": "out_degree",
+      "framework": "GraphX",
+      "median_seconds": 1.2354908,
+      "min_seconds": 1.2161,
+      "max_seconds": 1.3006675,
+      "median_driver_gc_ms": 23,
+      "driver_gc_ms": [
+        39,
+        23,
+        17
+      ],
+      "timed_seconds": [
+        1.3006675,
+        1.2161,
+        1.2354908
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 449654,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 10,
+      "task": "pagerank",
+      "framework": "GraphFrames",
+      "median_seconds": 4.1136115,
+      "min_seconds": 3.792036,
+      "max_seconds": 4.3021015,
+      "median_driver_gc_ms": 90,
+      "driver_gc_ms": [
+        90,
+        96,
+        81
+      ],
+      "timed_seconds": [
+        4.3021015,
+        4.1136115,
+        3.792036
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 64727,
+      "backend": "GraphFrames_bundled_GraphX_0.12.3"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 10,
+      "task": "pagerank",
+      "framework": "GraphX",
+      "median_seconds": 2.3408387,
+      "min_seconds": 2.3249741,
+      "max_seconds": 2.4452774,
+      "median_driver_gc_ms": 36,
+      "driver_gc_ms": [
+        38,
+        31,
+        36
+      ],
+      "timed_seconds": [
+        2.3408387,
+        2.4452774,
+        2.3249741
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 64727,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 100,
+      "task": "cc",
+      "framework": "GraphFrames",
+      "median_seconds": 44.4917578,
+      "min_seconds": 44.2271592,
+      "max_seconds": 44.9482117,
+      "median_driver_gc_ms": 168,
+      "driver_gc_ms": [
+        168,
+        142,
+        290
+      ],
+      "timed_seconds": [
+        44.9482117,
+        44.4917578,
+        44.2271592
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 647939,
+      "backend": "GraphFrames_two_phase_local_checkpoints_interval_2_broadcast_1000000"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 100,
+      "task": "cc",
+      "framework": "GraphX",
+      "median_seconds": 6.6840961,
+      "min_seconds": 6.5664928,
+      "max_seconds": 6.9273011,
+      "median_driver_gc_ms": 69,
+      "driver_gc_ms": [
+        63,
+        69,
+        84
+      ],
+      "timed_seconds": [
+        6.6840961,
+        6.5664928,
+        6.9273011
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 647939,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 100,
+      "task": "degree",
+      "framework": "GraphFrames",
+      "median_seconds": 1.1645218,
+      "min_seconds": 1.1573977,
+      "max_seconds": 1.173497,
+      "median_driver_gc_ms": 7,
+      "driver_gc_ms": [
+        7,
+        0,
+        7
+      ],
+      "timed_seconds": [
+        1.173497,
+        1.1573977,
+        1.1645218
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 4487124,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 100,
+      "task": "degree",
+      "framework": "GraphX",
+      "median_seconds": 5.9509639,
+      "min_seconds": 5.9263955,
+      "max_seconds": 5.9575435,
+      "median_driver_gc_ms": 327,
+      "driver_gc_ms": [
+        333,
+        327,
+        324
+      ],
+      "timed_seconds": [
+        5.9575435,
+        5.9263955,
+        5.9509639
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 4487124,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 100,
+      "task": "in_degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.7878163,
+      "min_seconds": 0.6836557,
+      "max_seconds": 0.8025956,
+      "median_driver_gc_ms": 0,
+      "driver_gc_ms": [
+        0,
+        20,
+        0
+      ],
+      "timed_seconds": [
+        0.8025956,
+        0.7878163,
+        0.6836557
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 4487124,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 100,
+      "task": "in_degree",
+      "framework": "GraphX",
+      "median_seconds": 5.9325662,
+      "min_seconds": 5.8341196,
+      "max_seconds": 6.1225131,
+      "median_driver_gc_ms": 311,
+      "driver_gc_ms": [
+        311,
+        279,
+        325
+      ],
+      "timed_seconds": [
+        5.8341196,
+        6.1225131,
+        5.9325662
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 4487124,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 100,
+      "task": "motif",
+      "framework": "GraphFrames",
+      "median_seconds": 1.4789408,
+      "min_seconds": 1.4643018,
+      "max_seconds": 1.484093,
+      "median_driver_gc_ms": 11,
+      "driver_gc_ms": [
+        11,
+        0,
+        14
+      ],
+      "timed_seconds": [
+        1.4643018,
+        1.484093,
+        1.4789408
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 4487124,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 100,
+      "task": "motif",
+      "framework": "GraphX",
+      "median_seconds": 6.2807732,
+      "min_seconds": 6.2072354,
+      "max_seconds": 6.2859957,
+      "median_driver_gc_ms": 248,
+      "driver_gc_ms": [
+        290,
+        248,
+        241
+      ],
+      "timed_seconds": [
+        6.2807732,
+        6.2859957,
+        6.2072354
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 4487124,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 100,
+      "task": "out_degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.6942762,
+      "min_seconds": 0.6073568,
+      "max_seconds": 0.7602192,
+      "median_driver_gc_ms": 0,
+      "driver_gc_ms": [
+        0,
+        0,
+        0
+      ],
+      "timed_seconds": [
+        0.7602192,
+        0.6942762,
+        0.6073568
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 4487124,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 100,
+      "task": "out_degree",
+      "framework": "GraphX",
+      "median_seconds": 6.0746729,
+      "min_seconds": 5.6255909,
+      "max_seconds": 6.0942934,
+      "median_driver_gc_ms": 319,
+      "driver_gc_ms": [
+        359,
+        319,
+        301
+      ],
+      "timed_seconds": [
+        6.0746729,
+        6.0942934,
+        5.6255909
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 4487124,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 100,
+      "task": "pagerank",
+      "framework": "GraphFrames",
+      "median_seconds": 7.1827345,
+      "min_seconds": 6.9327083,
+      "max_seconds": 7.6502486,
+      "median_driver_gc_ms": 208,
+      "driver_gc_ms": [
+        217,
+        204,
+        208
+      ],
+      "timed_seconds": [
+        6.9327083,
+        7.1827345,
+        7.6502486
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 647939,
+      "backend": "GraphFrames_bundled_GraphX_0.12.3"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 100,
+      "task": "pagerank",
+      "framework": "GraphX",
+      "median_seconds": 3.9960026,
+      "min_seconds": 3.869652,
+      "max_seconds": 4.2012278,
+      "median_driver_gc_ms": 66,
+      "driver_gc_ms": [
+        67,
+        66,
+        55
+      ],
+      "timed_seconds": [
+        3.869652,
+        4.2012278,
+        3.9960026
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 647939,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 25,
+      "task": "cc",
+      "framework": "GraphFrames",
+      "median_seconds": 37.1619255,
+      "min_seconds": 36.4770573,
+      "max_seconds": 38.0508396,
+      "median_driver_gc_ms": 200,
+      "driver_gc_ms": [
+        200,
+        164,
+        245
+      ],
+      "timed_seconds": [
+        38.0508396,
+        36.4770573,
+        37.1619255
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 161761,
+      "backend": "GraphFrames_two_phase_local_checkpoints_interval_2_broadcast_1000000"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 25,
+      "task": "cc",
+      "framework": "GraphX",
+      "median_seconds": 6.864155,
+      "min_seconds": 6.7486874,
+      "max_seconds": 7.2074874,
+      "median_driver_gc_ms": 69,
+      "driver_gc_ms": [
+        69,
+        77,
+        68
+      ],
+      "timed_seconds": [
+        6.864155,
+        7.2074874,
+        6.7486874
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 161761,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 25,
+      "task": "degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.6333336,
+      "min_seconds": 0.6219867,
+      "max_seconds": 0.6911213,
+      "median_driver_gc_ms": 3,
+      "driver_gc_ms": [
+        17,
+        0,
+        3
+      ],
+      "timed_seconds": [
+        0.6911213,
+        0.6219867,
+        0.6333336
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 1122786,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 25,
+      "task": "degree",
+      "framework": "GraphX",
+      "median_seconds": 2.1257094,
+      "min_seconds": 2.0434302,
+      "max_seconds": 2.1477899,
+      "median_driver_gc_ms": 67,
+      "driver_gc_ms": [
+        64,
+        67,
+        91
+      ],
+      "timed_seconds": [
+        2.1257094,
+        2.1477899,
+        2.0434302
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 1122786,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 25,
+      "task": "in_degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.4970834,
+      "min_seconds": 0.4770051,
+      "max_seconds": 0.4971964,
+      "median_driver_gc_ms": 8,
+      "driver_gc_ms": [
+        0,
+        8,
+        15
+      ],
+      "timed_seconds": [
+        0.4770051,
+        0.4971964,
+        0.4970834
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 1122786,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 25,
+      "task": "in_degree",
+      "framework": "GraphX",
+      "median_seconds": 2.0598759,
+      "min_seconds": 2.0176566,
+      "max_seconds": 2.346347,
+      "median_driver_gc_ms": 75,
+      "driver_gc_ms": [
+        83,
+        75,
+        75
+      ],
+      "timed_seconds": [
+        2.346347,
+        2.0176566,
+        2.0598759
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 1122786,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 25,
+      "task": "motif",
+      "framework": "GraphFrames",
+      "median_seconds": 0.6066782,
+      "min_seconds": 0.524793,
+      "max_seconds": 0.7173642,
+      "median_driver_gc_ms": 0,
+      "driver_gc_ms": [
+        0,
+        5,
+        0
+      ],
+      "timed_seconds": [
+        0.6066782,
+        0.7173642,
+        0.524793
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 1122786,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 25,
+      "task": "motif",
+      "framework": "GraphX",
+      "median_seconds": 1.5953516,
+      "min_seconds": 1.5307327,
+      "max_seconds": 1.6795797,
+      "median_driver_gc_ms": 50,
+      "driver_gc_ms": [
+        50,
+        45,
+        58
+      ],
+      "timed_seconds": [
+        1.6795797,
+        1.5953516,
+        1.5307327
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 1122786,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 25,
+      "task": "out_degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.4297289,
+      "min_seconds": 0.428869,
+      "max_seconds": 0.4768975,
+      "median_driver_gc_ms": 0,
+      "driver_gc_ms": [
+        0,
+        0,
+        0
+      ],
+      "timed_seconds": [
+        0.4768975,
+        0.428869,
+        0.4297289
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 1122786,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 25,
+      "task": "out_degree",
+      "framework": "GraphX",
+      "median_seconds": 2.038081,
+      "min_seconds": 2.0274401,
+      "max_seconds": 2.0392669,
+      "median_driver_gc_ms": 76,
+      "driver_gc_ms": [
+        70,
+        84,
+        76
+      ],
+      "timed_seconds": [
+        2.0274401,
+        2.0392669,
+        2.038081
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 1122786,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 25,
+      "task": "pagerank",
+      "framework": "GraphFrames",
+      "median_seconds": 3.6642665,
+      "min_seconds": 3.5952084,
+      "max_seconds": 3.739693,
+      "median_driver_gc_ms": 93,
+      "driver_gc_ms": [
+        100,
+        81,
+        93
+      ],
+      "timed_seconds": [
+        3.739693,
+        3.5952084,
+        3.6642665
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 161761,
+      "backend": "GraphFrames_bundled_GraphX_0.12.3"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 25,
+      "task": "pagerank",
+      "framework": "GraphX",
+      "median_seconds": 2.08493,
+      "min_seconds": 1.9789329,
+      "max_seconds": 2.2169376,
+      "median_driver_gc_ms": 37,
+      "driver_gc_ms": [
+        37,
+        38,
+        37
+      ],
+      "timed_seconds": [
+        2.2169376,
+        1.9789329,
+        2.08493
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 161761,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 50,
+      "task": "cc",
+      "framework": "GraphFrames",
+      "median_seconds": 42.5381347,
+      "min_seconds": 42.2947069,
+      "max_seconds": 45.3197671,
+      "median_driver_gc_ms": 182,
+      "driver_gc_ms": [
+        186,
+        182,
+        175
+      ],
+      "timed_seconds": [
+        42.5381347,
+        42.2947069,
+        45.3197671
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 323841,
+      "backend": "GraphFrames_two_phase_local_checkpoints_interval_2_broadcast_1000000"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 50,
+      "task": "cc",
+      "framework": "GraphX",
+      "median_seconds": 5.4457884,
+      "min_seconds": 5.3208004,
+      "max_seconds": 6.0611052,
+      "median_driver_gc_ms": 72,
+      "driver_gc_ms": [
+        72,
+        76,
+        65
+      ],
+      "timed_seconds": [
+        5.4457884,
+        5.3208004,
+        6.0611052
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 323841,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 50,
+      "task": "degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.8568248,
+      "min_seconds": 0.7946139,
+      "max_seconds": 0.8731221,
+      "median_driver_gc_ms": 7,
+      "driver_gc_ms": [
+        7,
+        15,
+        0
+      ],
+      "timed_seconds": [
+        0.8568248,
+        0.7946139,
+        0.8731221
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 2245022,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 50,
+      "task": "degree",
+      "framework": "GraphX",
+      "median_seconds": 3.6791209,
+      "min_seconds": 3.6155844,
+      "max_seconds": 3.7799732,
+      "median_driver_gc_ms": 169,
+      "driver_gc_ms": [
+        158,
+        169,
+        169
+      ],
+      "timed_seconds": [
+        3.6155844,
+        3.7799732,
+        3.6791209
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 2245022,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 50,
+      "task": "in_degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.5863492,
+      "min_seconds": 0.5754068,
+      "max_seconds": 0.5875241,
+      "median_driver_gc_ms": 0,
+      "driver_gc_ms": [
+        0,
+        0,
+        9
+      ],
+      "timed_seconds": [
+        0.5863492,
+        0.5754068,
+        0.5875241
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 2245022,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 50,
+      "task": "in_degree",
+      "framework": "GraphX",
+      "median_seconds": 3.7770504,
+      "min_seconds": 3.5090681,
+      "max_seconds": 4.1096646,
+      "median_driver_gc_ms": 174,
+      "driver_gc_ms": [
+        194,
+        174,
+        151
+      ],
+      "timed_seconds": [
+        4.1096646,
+        3.7770504,
+        3.5090681
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 2245022,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 50,
+      "task": "motif",
+      "framework": "GraphFrames",
+      "median_seconds": 0.7833551,
+      "min_seconds": 0.7517055,
+      "max_seconds": 0.7925305,
+      "median_driver_gc_ms": 2,
+      "driver_gc_ms": [
+        9,
+        0,
+        2
+      ],
+      "timed_seconds": [
+        0.7925305,
+        0.7833551,
+        0.7517055
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 2245022,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 50,
+      "task": "motif",
+      "framework": "GraphX",
+      "median_seconds": 2.8432076,
+      "min_seconds": 2.8144522,
+      "max_seconds": 3.0575096,
+      "median_driver_gc_ms": 123,
+      "driver_gc_ms": [
+        123,
+        124,
+        122
+      ],
+      "timed_seconds": [
+        3.0575096,
+        2.8144522,
+        2.8432076
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 2245022,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 50,
+      "task": "out_degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.5281478,
+      "min_seconds": 0.5083842,
+      "max_seconds": 0.6352468,
+      "median_driver_gc_ms": 14,
+      "driver_gc_ms": [
+        36,
+        0,
+        14
+      ],
+      "timed_seconds": [
+        0.6352468,
+        0.5083842,
+        0.5281478
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 2245022,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 50,
+      "task": "out_degree",
+      "framework": "GraphX",
+      "median_seconds": 3.4644529,
+      "min_seconds": 3.4431724,
+      "max_seconds": 3.7107332,
+      "median_driver_gc_ms": 157,
+      "driver_gc_ms": [
+        142,
+        158,
+        157
+      ],
+      "timed_seconds": [
+        3.4431724,
+        3.7107332,
+        3.4644529
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 2245022,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 50,
+      "task": "pagerank",
+      "framework": "GraphFrames",
+      "median_seconds": 4.4129101,
+      "min_seconds": 4.4098596,
+      "max_seconds": 4.4237007,
+      "median_driver_gc_ms": 96,
+      "driver_gc_ms": [
+        88,
+        100,
+        96
+      ],
+      "timed_seconds": [
+        4.4237007,
+        4.4129101,
+        4.4098596
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 323841,
+      "backend": "GraphFrames_bundled_GraphX_0.12.3"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 50,
+      "task": "pagerank",
+      "framework": "GraphX",
+      "median_seconds": 2.5383283,
+      "min_seconds": 2.5241928,
+      "max_seconds": 2.5759668,
+      "median_driver_gc_ms": 33,
+      "driver_gc_ms": [
+        33,
+        44,
+        33
+      ],
+      "timed_seconds": [
+        2.5759668,
+        2.5383283,
+        2.5241928
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 323841,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 75,
+      "task": "cc",
+      "framework": "GraphFrames",
+      "median_seconds": 38.869378,
+      "min_seconds": 38.4146802,
+      "max_seconds": 40.2941775,
+      "median_driver_gc_ms": 155,
+      "driver_gc_ms": [
+        155,
+        146,
+        198
+      ],
+      "timed_seconds": [
+        40.2941775,
+        38.4146802,
+        38.869378
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 486318,
+      "backend": "GraphFrames_two_phase_local_checkpoints_interval_2_broadcast_1000000"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 75,
+      "task": "cc",
+      "framework": "GraphX",
+      "median_seconds": 4.6748848,
+      "min_seconds": 4.3640345,
+      "max_seconds": 4.7025015,
+      "median_driver_gc_ms": 47,
+      "driver_gc_ms": [
+        51,
+        46,
+        47
+      ],
+      "timed_seconds": [
+        4.6748848,
+        4.3640345,
+        4.7025015
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 486318,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 75,
+      "task": "degree",
+      "framework": "GraphFrames",
+      "median_seconds": 1.1513351,
+      "min_seconds": 1.0564568,
+      "max_seconds": 1.2510856,
+      "median_driver_gc_ms": 11,
+      "driver_gc_ms": [
+        0,
+        11,
+        16
+      ],
+      "timed_seconds": [
+        1.1513351,
+        1.2510856,
+        1.0564568
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 3366425,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 75,
+      "task": "degree",
+      "framework": "GraphX",
+      "median_seconds": 4.9461998,
+      "min_seconds": 4.7541694,
+      "max_seconds": 5.4619504,
+      "median_driver_gc_ms": 223,
+      "driver_gc_ms": [
+        238,
+        223,
+        221
+      ],
+      "timed_seconds": [
+        5.4619504,
+        4.9461998,
+        4.7541694
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 3366425,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 75,
+      "task": "in_degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.7390513,
+      "min_seconds": 0.6821973,
+      "max_seconds": 0.7634478,
+      "median_driver_gc_ms": 0,
+      "driver_gc_ms": [
+        0,
+        0,
+        17
+      ],
+      "timed_seconds": [
+        0.7390513,
+        0.6821973,
+        0.7634478
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 3366425,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 75,
+      "task": "in_degree",
+      "framework": "GraphX",
+      "median_seconds": 4.9817041,
+      "min_seconds": 4.7793338,
+      "max_seconds": 4.9910589,
+      "median_driver_gc_ms": 230,
+      "driver_gc_ms": [
+        247,
+        230,
+        215
+      ],
+      "timed_seconds": [
+        4.9817041,
+        4.7793338,
+        4.9910589
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 3366425,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 75,
+      "task": "motif",
+      "framework": "GraphFrames",
+      "median_seconds": 1.0703846,
+      "min_seconds": 0.9884285,
+      "max_seconds": 1.0832904,
+      "median_driver_gc_ms": 2,
+      "driver_gc_ms": [
+        0,
+        2,
+        6
+      ],
+      "timed_seconds": [
+        0.9884285,
+        1.0703846,
+        1.0832904
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 3366425,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 75,
+      "task": "motif",
+      "framework": "GraphX",
+      "median_seconds": 3.9830132,
+      "min_seconds": 3.8981609,
+      "max_seconds": 4.4261243,
+      "median_driver_gc_ms": 171,
+      "driver_gc_ms": [
+        171,
+        172,
+        163
+      ],
+      "timed_seconds": [
+        3.8981609,
+        4.4261243,
+        3.9830132
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 3366425,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 75,
+      "task": "out_degree",
+      "framework": "GraphFrames",
+      "median_seconds": 0.6208689,
+      "min_seconds": 0.6028277,
+      "max_seconds": 0.6950089,
+      "median_driver_gc_ms": 0,
+      "driver_gc_ms": [
+        0,
+        5,
+        0
+      ],
+      "timed_seconds": [
+        0.6028277,
+        0.6950089,
+        0.6208689
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 3366425,
+      "backend": "GraphFrames_DataFrame"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 75,
+      "task": "out_degree",
+      "framework": "GraphX",
+      "median_seconds": 4.9008527,
+      "min_seconds": 4.7355601,
+      "max_seconds": 5.0398319,
+      "median_driver_gc_ms": 236,
+      "driver_gc_ms": [
+        236,
+        240,
+        231
+      ],
+      "timed_seconds": [
+        4.7355601,
+        5.0398319,
+        4.9008527
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 3366425,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 75,
+      "task": "pagerank",
+      "framework": "GraphFrames",
+      "median_seconds": 5.8331102,
+      "min_seconds": 5.8035397,
+      "max_seconds": 6.1345396,
+      "median_driver_gc_ms": 121,
+      "driver_gc_ms": [
+        116,
+        140,
+        121
+      ],
+      "timed_seconds": [
+        6.1345396,
+        5.8035397,
+        5.8331102
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 486318,
+      "backend": "GraphFrames_bundled_GraphX_0.12.3"
+    },
+    {
+      "study": "benchmark_main_v1",
+      "scale_percent": 75,
+      "task": "pagerank",
+      "framework": "GraphX",
+      "median_seconds": 3.4417406,
+      "min_seconds": 3.2660889,
+      "max_seconds": 3.4794866,
+      "median_driver_gc_ms": 54,
+      "driver_gc_ms": [
+        54,
+        41,
+        54
+      ],
+      "timed_seconds": [
+        3.4417406,
+        3.2660889,
+        3.4794866
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 486318,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_lpa_v1",
+      "scale_percent": 100,
+      "task": "lpa",
+      "framework": "GraphFrames",
+      "median_seconds": 15.0417725,
+      "min_seconds": 12.8992487,
+      "max_seconds": 15.7634809,
+      "median_driver_gc_ms": 397,
+      "driver_gc_ms": [
+        397,
+        442,
+        395
+      ],
+      "timed_seconds": [
+        12.8992487,
+        15.0417725,
+        15.7634809
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 647939,
+      "backend": "GraphFrames_bundled_GraphX_0.12.3"
+    },
+    {
+      "study": "benchmark_lpa_v1",
+      "scale_percent": 100,
+      "task": "lpa",
+      "framework": "GraphX",
+      "median_seconds": 34.0358563,
+      "min_seconds": 33.8491939,
+      "max_seconds": 34.2478869,
+      "median_driver_gc_ms": 638,
+      "driver_gc_ms": [
+        580,
+        705,
+        638
+      ],
+      "timed_seconds": [
+        34.2478869,
+        33.8491939,
+        34.0358563
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 647939,
+      "backend": "Spark_GraphX_4.2.0"
+    },
+    {
+      "study": "benchmark_cc_control_v1",
+      "scale_percent": 100,
+      "task": "cc",
+      "framework": "GraphFrames",
+      "median_seconds": 49.4779283,
+      "min_seconds": 47.4467378,
+      "max_seconds": 50.1631945,
+      "median_driver_gc_ms": 165,
+      "driver_gc_ms": [
+        165,
+        141,
+        289
+      ],
+      "timed_seconds": [
+        50.1631945,
+        49.4779283,
+        47.4467378
+      ],
+      "order_position": [
+        0,
+        1,
+        0
+      ],
+      "vertices": 422734,
+      "edges": 647939,
+      "backend": "GraphFrames_two_phase_local_checkpoints_interval_2_broadcast_1000000"
+    },
+    {
+      "study": "benchmark_cc_control_v1",
+      "scale_percent": 100,
+      "task": "cc",
+      "framework": "GraphX",
+      "median_seconds": 6.9751248,
+      "min_seconds": 6.7565614,
+      "max_seconds": 7.0642377,
+      "median_driver_gc_ms": 81,
+      "driver_gc_ms": [
+        77,
+        81,
+        90
+      ],
+      "timed_seconds": [
+        7.0642377,
+        6.7565614,
+        6.9751248
+      ],
+      "order_position": [
+        1,
+        0,
+        1
+      ],
+      "vertices": 422734,
+      "edges": 647939,
+      "backend": "Spark_GraphX_4.2.0"
+    }
+  ],
+  "full_scale_comparison": [
+    {
+      "task": "in_degree",
+      "study": "benchmark_main_v1",
+      "GraphX_median_seconds": 5.9325662,
+      "GraphFrames_median_seconds": 0.7878163,
+      "GraphX_over_GraphFrames": 7.5303928085773295,
+      "faster": "GraphFrames",
+      "slower_over_faster": 7.5303928085773295
+    },
+    {
+      "task": "out_degree",
+      "study": "benchmark_main_v1",
+      "GraphX_median_seconds": 6.0746729,
+      "GraphFrames_median_seconds": 0.6942762,
+      "GraphX_over_GraphFrames": 8.749648770907026,
+      "faster": "GraphFrames",
+      "slower_over_faster": 8.749648770907026
+    },
+    {
+      "task": "degree",
+      "study": "benchmark_main_v1",
+      "GraphX_median_seconds": 5.9509639,
+      "GraphFrames_median_seconds": 1.1645218,
+      "GraphX_over_GraphFrames": 5.110221122524284,
+      "faster": "GraphFrames",
+      "slower_over_faster": 5.110221122524284
+    },
+    {
+      "task": "pagerank",
+      "study": "benchmark_main_v1",
+      "GraphX_median_seconds": 3.9960026,
+      "GraphFrames_median_seconds": 7.1827345,
+      "GraphX_over_GraphFrames": 0.5563344433794679,
+      "faster": "GraphX",
+      "slower_over_faster": 1.7974799365746157
+    },
+    {
+      "task": "cc",
+      "study": "benchmark_main_v1",
+      "GraphX_median_seconds": 6.6840961,
+      "GraphFrames_median_seconds": 44.4917578,
+      "GraphX_over_GraphFrames": 0.15023223245182726,
+      "faster": "GraphX",
+      "slower_over_faster": 6.656361179486932
+    },
+    {
+      "task": "motif",
+      "study": "benchmark_main_v1",
+      "GraphX_median_seconds": 6.2807732,
+      "GraphFrames_median_seconds": 1.4789408,
+      "GraphX_over_GraphFrames": 4.246805010721186,
+      "faster": "GraphFrames",
+      "slower_over_faster": 4.246805010721186
+    },
+    {
+      "task": "lpa",
+      "study": "benchmark_lpa_v1",
+      "GraphX_median_seconds": 34.0358563,
+      "GraphFrames_median_seconds": 15.0417725,
+      "GraphX_over_GraphFrames": 2.262755689198198,
+      "faster": "GraphFrames",
+      "slower_over_faster": 2.262755689198198
+    }
+  ],
+  "plans": [
+    {
+      "study": "benchmark_main_v1",
+      "task": "cc",
+      "framework": "GraphFrames",
+      "source": "results/benchmark_main_v1/scale_100/cc/GraphFrames_plan.txt",
+      "plan_line_count": 202,
+      "text_occurrences": {
+        "HashAggregate": 38,
+        "BroadcastHashJoin": 3,
+        "SortMergeJoin": 9,
+        "SerializeFromObject": 0,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 29,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(40) SortMergeJoin [id#0L], [dst#238147L], LeftOuter",
+        "+- *(38) HashAggregate(keys=[src#238144L, dst#238147L], functions=[], output=[src#238144L, dst#238147L])",
+        "+- *(37) HashAggregate(keys=[src#238144L, dst#238147L], functions=[], output=[src#238144L, dst#238147L])",
+        ":  +- *(7) SortMergeJoin [dst#238145L], [src#238146L], Inner",
+        ":     :     +- *(4) BroadcastHashJoin [id#235817L], [dst#237644L], LeftOuter, BuildRight, false, false",
+        ":     :        :              +- *(5) HashAggregate(keys=[id#235817L], functions=[], output=[id#235817L])",
+        ":     :        :                    +- *(4) HashAggregate(keys=[id#235817L], functions=[], output=[id#235817L])",
+        ":     :        :                                +- *(3) HashAggregate(keys=[dst#235819L], functions=[count(1)], output=[dst#235819L, cnt#235812L])",
+        ":     :        :                                      +- *(2) HashAggregate(keys=[dst#235819L], functions=[partial_count(1)], output=[dst#235819L, count#235861L])",
+        ":     :                          +- *(15) HashAggregate(keys=[src#237859L, dst#237644L], functions=[], output=[src#237859L, dst#237644L])",
+        ":     :                                +- *(14) HashAggregate(keys=[src#237859L, dst#237644L], functions=[], output=[src#237859L, dst#237644L])",
+        ":     :                                      :  +- *(7) BroadcastHashJoin [src#237643L], [src#237857L], Inner, BuildLeft, NOT (min_nbr#237698L = dst#237644L), false, false",
+        ":     :                                      :     :                 +- *(4) HashAggregate(keys=[src#237643L, dst#237644L], functions=[], output=[src#237643L, dst#237644L])",
+        ":     :                                      :     :                       +- *(3) HashAggregate(keys=[src#237643L, dst#237644L], functions=[], output=[src#237643L, dst#237644L])",
+        ":     :                                      :     :                             +- *(3) BroadcastHashJoin [src#237063L], [src#237404L], Inner, BuildLeft, false, false",
+        ":     :                                      :     :                                   +- *(3) HashAggregate(keys=[src#237404L], functions=[min(dst#237405L)], output=[src#237404L, min_nbr#237408L])",
+        ":     :                                      :     :                                         +- *(2) HashAggregate(keys=[src#237404L], functions=[partial_min(dst#237405L)], output=[src#237404L, min#237447L])",
+        ":     :                                      :        +- *(7) HashAggregate(keys=[src#237857L], functions=[min(dst#237858L)], output=[src#237857L, min_nbr#237698L])",
+        ":     :                                      :              +- *(6) HashAggregate(keys=[src#237857L], functions=[partial_min(dst#237858L)], output=[src#237857L, min#237917L])",
+        ":     :                                      :                    +- *(6) SortMergeJoin [src#237847L], [src#237852L], Inner",
+        ":     :                                      :                             +- *(5) HashAggregate(keys=[src#237852L], functions=[min(dst#237853L)], output=[src#237852L, min_nbr#237854L])",
+        ":     :                                      :                                   +- *(4) HashAggregate(keys=[src#237852L], functions=[partial_min(dst#237853L)], output=[src#237852L, min#237919L])",
+        ":     :                                      +- *(13) HashAggregate(keys=[src#237872L], functions=[min(dst#237873L)], output=[src#237860L, dst#237861L])",
+        ":     :                                            +- *(12) HashAggregate(keys=[src#237872L], functions=[partial_min(dst#237873L)], output=[src#237872L, min#237921L])",
+        ":     :                                                  +- *(12) SortMergeJoin [src#237862L], [src#237867L], Inner",
+        ":     :                                                           +- *(11) HashAggregate(keys=[src#237867L], functions=[min(dst#237868L)], output=[src#237867L, min_nbr#237869L])",
+        ":     :                                                                 +- *(10) HashAggregate(keys=[src#237867L], functions=[partial_min(dst#237868L)], output=[src#237867L, min#237923L])",
+        "+- *(36) SortMergeJoin [id#238150L], [dst#238166L], LeftOuter",
+        ":  +- *(12) HashAggregate(keys=[id#238150L], functions=[], output=[id#238150L])",
+        ":        +- *(11) HashAggregate(keys=[id#238150L], functions=[], output=[id#238150L])",
+        ":                    +- *(10) HashAggregate(keys=[dst#238152L], functions=[count(1)], output=[dst#238152L, cnt#238153L])",
+        ":                          +- *(9) HashAggregate(keys=[dst#238152L], functions=[partial_count(1)], output=[dst#238152L, count#235861L])",
+        "+- *(34) HashAggregate(keys=[src#238181L, dst#238166L], functions=[], output=[src#238181L, dst#238166L])",
+        "+- *(33) HashAggregate(keys=[src#238181L, dst#238166L], functions=[], output=[src#238181L, dst#238166L])",
+        ":  +- *(26) SortMergeJoin [src#238165L], [src#238177L], Inner, NOT (min_nbr#238179L = dst#238166L)",
+        ":     :     +- *(18) HashAggregate(keys=[src#238165L, dst#238166L], functions=[], output=[src#238165L, dst#238166L])",
+        ":     :           +- *(17) HashAggregate(keys=[src#238165L, dst#238166L], functions=[], output=[src#238165L, dst#238166L])",
+        ":     :                 +- *(17) SortMergeJoin [src#238155L], [src#238160L], Inner",
+        ":     :                             +- *(16) HashAggregate(keys=[src#238160L], functions=[min(dst#238161L)], output=[src#238160L, min_nbr#238162L])",
+        ":     :                                   +- *(15) HashAggregate(keys=[src#238160L], functions=[partial_min(dst#238161L)], output=[src#238160L, min#238297L])",
+        ":           +- *(25) HashAggregate(keys=[src#238177L], functions=[min(dst#238178L)], output=[src#238177L, min_nbr#238179L])",
+        ":                 +- *(24) HashAggregate(keys=[src#238177L], functions=[partial_min(dst#238178L)], output=[src#238177L, min#238299L])",
+        ":                       +- *(24) SortMergeJoin [src#238167L], [src#238172L], Inner",
+        ":                                +- *(23) HashAggregate(keys=[src#238172L], functions=[min(dst#238173L)], output=[src#238172L, min_nbr#238174L])",
+        ":                                      +- *(22) HashAggregate(keys=[src#238172L], functions=[partial_min(dst#238173L)], output=[src#238172L, min#238301L])",
+        "+- *(32) HashAggregate(keys=[src#238192L], functions=[min(dst#238193L)], output=[src#238196L, dst#238197L])",
+        "+- *(31) HashAggregate(keys=[src#238192L], functions=[partial_min(dst#238193L)], output=[src#238192L, min#238303L])",
+        "+- *(31) SortMergeJoin [src#238182L], [src#238187L], Inner",
+        "+- *(30) HashAggregate(keys=[src#238187L], functions=[min(dst#238188L)], output=[src#238187L, min_nbr#238189L])",
+        "+- *(29) HashAggregate(keys=[src#238187L], functions=[partial_min(dst#238188L)], output=[src#238187L, min#238305L])"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_main_v1",
+      "task": "cc",
+      "framework": "GraphX",
+      "source": "results/benchmark_main_v1/scale_100/cc/GraphX_plan.txt",
+      "plan_line_count": 5,
+      "text_occurrences": {
+        "HashAggregate": 0,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 0,
+        "SerializeFromObject": 1,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 0,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(1) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#238809L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()) AS _2#238810L]",
+        "+- Scan[obj#238806]"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_main_v1",
+      "task": "degree",
+      "framework": "GraphFrames",
+      "source": "results/benchmark_main_v1/scale_100/degree/GraphFrames_plan.txt",
+      "plan_line_count": 27,
+      "text_occurrences": {
+        "HashAggregate": 2,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 1,
+        "SerializeFromObject": 0,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 2,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(4) SortMergeJoin [id#0L], [id#208449L], LeftOuter",
+        "+- *(3) HashAggregate(keys=[id#208449L], functions=[count(1)], output=[id#208449L, degree#208450])",
+        "+- *(2) HashAggregate(keys=[id#208449L], functions=[partial_count(1)], output=[id#208449L, count#208561L])"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_main_v1",
+      "task": "degree",
+      "framework": "GraphX",
+      "source": "results/benchmark_main_v1/scale_100/degree/GraphX_plan.txt",
+      "plan_line_count": 16,
+      "text_occurrences": {
+        "HashAggregate": 0,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 1,
+        "SerializeFromObject": 1,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 2,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(4) SortMergeJoin [id#0L], [id#208979L], LeftOuter",
+        "+- *(2) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#208972L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()) AS _2#208973L]",
+        "+- Scan[obj#208969]"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_main_v1",
+      "task": "in_degree",
+      "framework": "GraphFrames",
+      "source": "results/benchmark_main_v1/scale_100/in_degree/GraphFrames_plan.txt",
+      "plan_line_count": 26,
+      "text_occurrences": {
+        "HashAggregate": 2,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 1,
+        "SerializeFromObject": 0,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 2,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(4) SortMergeJoin [id#0L], [id#201078L], LeftOuter",
+        "+- *(3) HashAggregate(keys=[dst#83L], functions=[count(1)], output=[id#201078L, in_degree#201086])",
+        "+- *(2) HashAggregate(keys=[dst#83L], functions=[partial_count(1)], output=[dst#83L, count#201195L])"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_main_v1",
+      "task": "in_degree",
+      "framework": "GraphX",
+      "source": "results/benchmark_main_v1/scale_100/in_degree/GraphX_plan.txt",
+      "plan_line_count": 16,
+      "text_occurrences": {
+        "HashAggregate": 0,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 1,
+        "SerializeFromObject": 1,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 2,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(4) SortMergeJoin [id#0L], [id#201613L], LeftOuter",
+        "+- *(2) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#201606L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()) AS _2#201607L]",
+        "+- Scan[obj#201603]"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_main_v1",
+      "task": "motif",
+      "framework": "GraphFrames",
+      "source": "results/benchmark_main_v1/scale_100/motif/GraphFrames_plan.txt",
+      "plan_line_count": 68,
+      "text_occurrences": {
+        "HashAggregate": 2,
+        "BroadcastHashJoin": 3,
+        "SortMergeJoin": 2,
+        "SerializeFromObject": 0,
+        "ReusedExchange": 2,
+        "Exchange hashpartitioning": 4,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(12) HashAggregate(keys=[a#243908L, b#243909L, c#243910L], functions=[count(1)], output=[a#243908L, b#243909L, c#243910L, transaction_triplets#243914L])",
+        "+- *(12) HashAggregate(keys=[a#243908L, b#243909L, c#243910L], functions=[partial_count(1)], output=[a#243908L, b#243909L, c#243910L, count#244260L])",
+        "+- *(12) SortMergeJoin [_extract_id#244137L, _extract_id#244143L], [_extract_src#244129L, _extract_dst#244130L], Inner",
+        ":        +- *(8) BroadcastHashJoin [_extract_dst#244145L], [_extract_id#244137L], Inner, BuildRight, ((_extract_id#244143L < _extract_id#244137L) AND NOT (_extract_id#244142L = _extract_id#244137L)), false, false",
+        ":           :  +- *(8) SortMergeJoin [_extract_id#244142L], [_extract_src#244146L], Inner, (_extract_id#244143L < _extract_dst#244145L)",
+        ":           :     :        +- *(3) BroadcastHashJoin [_extract_dst#244150L], [_extract_id#244142L], Inner, BuildRight, (_extract_id#244143L < _extract_id#244142L), false, false",
+        ":           :     :           :  +- *(3) BroadcastHashJoin [_extract_src#244151L], [_extract_id#244143L], Inner, BuildRight, (_extract_id#244143L < _extract_dst#244150L), false, false",
+        ":           :     :           :     :  +- *(3) Filter ((((isnotnull(amount#84) AND isnotnull(src#82L)) AND isnotnull(dst#83L)) AND (amount#84 > 10000.0)) AND NOT (src#82L = dst#83L))",
+        ":           :     :           +- ReusedExchange [_extract_id#244142L], BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=261560]",
+        ":           :              +- *(5) Filter ((((isnotnull(amount#243853) AND isnotnull(src#243851L)) AND isnotnull(dst#243852L)) AND (amount#243853 > 10000.0)) AND NOT (src#243851L = dst#243852L))",
+        ":           +- ReusedExchange [_extract_id#244137L], BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=261560]",
+        "+- *(10) Filter ((((isnotnull(amount#243890) AND isnotnull(src#243888L)) AND isnotnull(dst#243889L)) AND (amount#243890 > 10000.0)) AND NOT (src#243888L = dst#243889L))"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_main_v1",
+      "task": "motif",
+      "framework": "GraphX",
+      "source": "results/benchmark_main_v1/scale_100/motif/GraphX_plan.txt",
+      "plan_line_count": 5,
+      "text_occurrences": {
+        "HashAggregate": 0,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 0,
+        "SerializeFromObject": 1,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 0,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(1) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple4, true]))._1()) AS _1#243452L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple4, true]))._2()) AS _2#243453L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple4, true]))._3()) AS _3#243454L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple4, true]))._4()) AS _4#243455L]",
+        "+- Scan[obj#243447]"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_main_v1",
+      "task": "out_degree",
+      "framework": "GraphFrames",
+      "source": "results/benchmark_main_v1/scale_100/out_degree/GraphFrames_plan.txt",
+      "plan_line_count": 26,
+      "text_occurrences": {
+        "HashAggregate": 2,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 1,
+        "SerializeFromObject": 0,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 2,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(4) SortMergeJoin [id#0L], [id#205170L], LeftOuter",
+        "+- *(3) HashAggregate(keys=[src#82L], functions=[count(1)], output=[id#205170L, out_degree#205178])",
+        "+- *(2) HashAggregate(keys=[src#82L], functions=[partial_count(1)], output=[src#82L, count#205287L])"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_main_v1",
+      "task": "out_degree",
+      "framework": "GraphX",
+      "source": "results/benchmark_main_v1/scale_100/out_degree/GraphX_plan.txt",
+      "plan_line_count": 16,
+      "text_occurrences": {
+        "HashAggregate": 0,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 1,
+        "SerializeFromObject": 1,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 2,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(4) SortMergeJoin [id#0L], [id#204935L], LeftOuter",
+        "+- *(2) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#204928L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()) AS _2#204929L]",
+        "+- Scan[obj#204925]"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_main_v1",
+      "task": "pagerank",
+      "framework": "GraphFrames",
+      "source": "results/benchmark_main_v1/scale_100/pagerank/GraphFrames_plan.txt",
+      "plan_line_count": 21,
+      "text_occurrences": {
+        "HashAggregate": 0,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 1,
+        "SerializeFromObject": 1,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 2,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(5) SortMergeJoin [new_id#214532L], [new_id#214510L], Inner",
+        "+- *(3) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#214508L, if (isnull(invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()))) null else named_struct(_1, invoke(knownnotnull(invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()))._1())) AS _2#214509]",
+        "+- Scan[obj#214505]"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_main_v1",
+      "task": "pagerank",
+      "framework": "GraphX",
+      "source": "results/benchmark_main_v1/scale_100/pagerank/GraphX_plan.txt",
+      "plan_line_count": 5,
+      "text_occurrences": {
+        "HashAggregate": 0,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 0,
+        "SerializeFromObject": 1,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 0,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(1) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#214028L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()) AS _2#214029]",
+        "+- Scan[obj#214025]"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_lpa_v1",
+      "task": "lpa",
+      "framework": "GraphFrames",
+      "source": "results/benchmark_lpa_v1/scale_100/lpa/GraphFrames_plan.txt",
+      "plan_line_count": 21,
+      "text_occurrences": {
+        "HashAggregate": 0,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 1,
+        "SerializeFromObject": 1,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 2,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(5) SortMergeJoin [new_id#4010L], [new_id#3995L], Inner",
+        "+- *(3) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#3993L, if (isnull(invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()))) null else named_struct(_1, invoke(knownnotnull(invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()))._1())) AS _2#3994]",
+        "+- Scan[obj#3990]"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_lpa_v1",
+      "task": "lpa",
+      "framework": "GraphX",
+      "source": "results/benchmark_lpa_v1/scale_100/lpa/GraphX_plan.txt",
+      "plan_line_count": 5,
+      "text_occurrences": {
+        "HashAggregate": 0,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 0,
+        "SerializeFromObject": 1,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 0,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(1) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#4516L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()) AS _2#4517L]",
+        "+- Scan[obj#4513]"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_cc_control_v1",
+      "task": "cc",
+      "framework": "GraphFrames",
+      "source": "results/benchmark_cc_control_v1/scale_100/cc/GraphFrames_plan.txt",
+      "plan_line_count": 202,
+      "text_occurrences": {
+        "HashAggregate": 38,
+        "BroadcastHashJoin": 3,
+        "SortMergeJoin": 9,
+        "SerializeFromObject": 0,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 29,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(40) SortMergeJoin [id#0L], [dst#23994L], LeftOuter",
+        "+- *(38) HashAggregate(keys=[src#23991L, dst#23994L], functions=[], output=[src#23991L, dst#23994L])",
+        "+- *(37) HashAggregate(keys=[src#23991L, dst#23994L], functions=[], output=[src#23991L, dst#23994L])",
+        ":  +- *(7) SortMergeJoin [dst#23992L], [src#23993L], Inner",
+        ":     :     +- *(4) BroadcastHashJoin [id#21664L], [dst#23491L], LeftOuter, BuildRight, false, false",
+        ":     :        :              +- *(5) HashAggregate(keys=[id#21664L], functions=[], output=[id#21664L])",
+        ":     :        :                    +- *(4) HashAggregate(keys=[id#21664L], functions=[], output=[id#21664L])",
+        ":     :        :                                +- *(3) HashAggregate(keys=[dst#21666L], functions=[count(1)], output=[dst#21666L, cnt#21659L])",
+        ":     :        :                                      +- *(2) HashAggregate(keys=[dst#21666L], functions=[partial_count(1)], output=[dst#21666L, count#21708L])",
+        ":     :                          +- *(15) HashAggregate(keys=[src#23706L, dst#23491L], functions=[], output=[src#23706L, dst#23491L])",
+        ":     :                                +- *(14) HashAggregate(keys=[src#23706L, dst#23491L], functions=[], output=[src#23706L, dst#23491L])",
+        ":     :                                      :  +- *(7) BroadcastHashJoin [src#23490L], [src#23704L], Inner, BuildLeft, NOT (min_nbr#23545L = dst#23491L), false, false",
+        ":     :                                      :     :                 +- *(4) HashAggregate(keys=[src#23490L, dst#23491L], functions=[], output=[src#23490L, dst#23491L])",
+        ":     :                                      :     :                       +- *(3) HashAggregate(keys=[src#23490L, dst#23491L], functions=[], output=[src#23490L, dst#23491L])",
+        ":     :                                      :     :                             +- *(3) BroadcastHashJoin [src#22910L], [src#23251L], Inner, BuildLeft, false, false",
+        ":     :                                      :     :                                   +- *(3) HashAggregate(keys=[src#23251L], functions=[min(dst#23252L)], output=[src#23251L, min_nbr#23255L])",
+        ":     :                                      :     :                                         +- *(2) HashAggregate(keys=[src#23251L], functions=[partial_min(dst#23252L)], output=[src#23251L, min#23294L])",
+        ":     :                                      :        +- *(7) HashAggregate(keys=[src#23704L], functions=[min(dst#23705L)], output=[src#23704L, min_nbr#23545L])",
+        ":     :                                      :              +- *(6) HashAggregate(keys=[src#23704L], functions=[partial_min(dst#23705L)], output=[src#23704L, min#23764L])",
+        ":     :                                      :                    +- *(6) SortMergeJoin [src#23694L], [src#23699L], Inner",
+        ":     :                                      :                             +- *(5) HashAggregate(keys=[src#23699L], functions=[min(dst#23700L)], output=[src#23699L, min_nbr#23701L])",
+        ":     :                                      :                                   +- *(4) HashAggregate(keys=[src#23699L], functions=[partial_min(dst#23700L)], output=[src#23699L, min#23766L])",
+        ":     :                                      +- *(13) HashAggregate(keys=[src#23719L], functions=[min(dst#23720L)], output=[src#23707L, dst#23708L])",
+        ":     :                                            +- *(12) HashAggregate(keys=[src#23719L], functions=[partial_min(dst#23720L)], output=[src#23719L, min#23768L])",
+        ":     :                                                  +- *(12) SortMergeJoin [src#23709L], [src#23714L], Inner",
+        ":     :                                                           +- *(11) HashAggregate(keys=[src#23714L], functions=[min(dst#23715L)], output=[src#23714L, min_nbr#23716L])",
+        ":     :                                                                 +- *(10) HashAggregate(keys=[src#23714L], functions=[partial_min(dst#23715L)], output=[src#23714L, min#23770L])",
+        "+- *(36) SortMergeJoin [id#23997L], [dst#24013L], LeftOuter",
+        ":  +- *(12) HashAggregate(keys=[id#23997L], functions=[], output=[id#23997L])",
+        ":        +- *(11) HashAggregate(keys=[id#23997L], functions=[], output=[id#23997L])",
+        ":                    +- *(10) HashAggregate(keys=[dst#23999L], functions=[count(1)], output=[dst#23999L, cnt#24000L])",
+        ":                          +- *(9) HashAggregate(keys=[dst#23999L], functions=[partial_count(1)], output=[dst#23999L, count#21708L])",
+        "+- *(34) HashAggregate(keys=[src#24028L, dst#24013L], functions=[], output=[src#24028L, dst#24013L])",
+        "+- *(33) HashAggregate(keys=[src#24028L, dst#24013L], functions=[], output=[src#24028L, dst#24013L])",
+        ":  +- *(26) SortMergeJoin [src#24012L], [src#24024L], Inner, NOT (min_nbr#24026L = dst#24013L)",
+        ":     :     +- *(18) HashAggregate(keys=[src#24012L, dst#24013L], functions=[], output=[src#24012L, dst#24013L])",
+        ":     :           +- *(17) HashAggregate(keys=[src#24012L, dst#24013L], functions=[], output=[src#24012L, dst#24013L])",
+        ":     :                 +- *(17) SortMergeJoin [src#24002L], [src#24007L], Inner",
+        ":     :                             +- *(16) HashAggregate(keys=[src#24007L], functions=[min(dst#24008L)], output=[src#24007L, min_nbr#24009L])",
+        ":     :                                   +- *(15) HashAggregate(keys=[src#24007L], functions=[partial_min(dst#24008L)], output=[src#24007L, min#24144L])",
+        ":           +- *(25) HashAggregate(keys=[src#24024L], functions=[min(dst#24025L)], output=[src#24024L, min_nbr#24026L])",
+        ":                 +- *(24) HashAggregate(keys=[src#24024L], functions=[partial_min(dst#24025L)], output=[src#24024L, min#24146L])",
+        ":                       +- *(24) SortMergeJoin [src#24014L], [src#24019L], Inner",
+        ":                                +- *(23) HashAggregate(keys=[src#24019L], functions=[min(dst#24020L)], output=[src#24019L, min_nbr#24021L])",
+        ":                                      +- *(22) HashAggregate(keys=[src#24019L], functions=[partial_min(dst#24020L)], output=[src#24019L, min#24148L])",
+        "+- *(32) HashAggregate(keys=[src#24039L], functions=[min(dst#24040L)], output=[src#24043L, dst#24044L])",
+        "+- *(31) HashAggregate(keys=[src#24039L], functions=[partial_min(dst#24040L)], output=[src#24039L, min#24150L])",
+        "+- *(31) SortMergeJoin [src#24029L], [src#24034L], Inner",
+        "+- *(30) HashAggregate(keys=[src#24034L], functions=[min(dst#24035L)], output=[src#24034L, min_nbr#24036L])",
+        "+- *(29) HashAggregate(keys=[src#24034L], functions=[partial_min(dst#24035L)], output=[src#24034L, min#24152L])"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    },
+    {
+      "study": "benchmark_cc_control_v1",
+      "task": "cc",
+      "framework": "GraphX",
+      "source": "results/benchmark_cc_control_v1/scale_100/cc/GraphX_plan.txt",
+      "plan_line_count": 5,
+      "text_occurrences": {
+        "HashAggregate": 0,
+        "BroadcastHashJoin": 0,
+        "SortMergeJoin": 0,
+        "SerializeFromObject": 1,
+        "ReusedExchange": 0,
+        "Exchange hashpartitioning": 0,
+        "AdaptiveSparkPlan": 0
+      },
+      "snippets": [
+        "+- *(1) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#24656L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()) AS _2#24657L]",
+        "+- Scan[obj#24653]"
+      ],
+      "limitation": "Last timed output plan; textual nodes are not stage counts, task metrics or the complete RDD execution."
+    }
+  ],
+  "ui_configuration": "spark.ui.enabled=false in matching RunConfig source",
+  "event_logging": "No eventLog configuration or event log artifact in the inspected benchmark package; not a complete global Spark configuration capture.",
+  "limits": [
+    "No per-stage shuffle bytes, spill bytes, task time or allocation profile available.",
+    "driver_gc_ms is cumulative JVM GC collection-time delta, not an additive wall-time breakdown.",
+    "Plans saved for output table after timing/export; cached parent plans may contain historical file scans.",
+    "No causal percentage can be assigned to conversion, optimizer, GC, shuffle or checkpoint.",
+    "StudyReport.scala and control CompareCCControl.scala hashes differ; timed execution sources match recorded hashes."
+  ]
+}

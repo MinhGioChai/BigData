@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "notebooks": 7,
+  "source_blocks_verified": 10,
+  "checks": [
+    {
+      "framework": "GraphX",
+      "task": "degree",
+      "original_code_equal": true,
+      "metrics_equal": true
+    },
+    {
+      "framework": "GraphFrames",
+      "task": "degree",
+      "original_code_equal": true,
+      "metrics_equal": true
+    },
+    {
+      "framework": "GraphX",
+      "task": "pagerank",
+      "original_code_equal": true,
+      "metrics_equal": true
+    },
+    {
+      "framework": "GraphFrames",
+      "task": "pagerank",
+      "original_code_equal": true,
+      "metrics_equal": true
+    },
+    {
+      "framework": "GraphX",
+      "task": "cc",
+      "original_code_equal": true,
+      "metrics_equal": true
+    },
+    {
+      "framework": "GraphFrames",
+      "task": "cc",
+      "original_code_equal": true,
+      "metrics_equal": true
+    },
+    {
+      "framework": "GraphX",
+      "task": "motif",
+      "original_code_equal": true,
+      "metrics_equal": true
+    },
+    {
+      "framework": "GraphFrames",
+      "task": "motif",
+      "original_code_equal": true,
+      "metrics_equal": true
+    },
+    {
+      "framework": "GraphX",
+      "task": "lpa",
+      "original_code_equal": true,
+      "metrics_equal": true
+    },
+    {
+      "framework": "GraphFrames",
+      "task": "lpa",
+      "original_code_equal": true,
+      "metrics_equal": true
+    }
+  ],
+  "kernel_execution": "NOT_EXECUTED",
+  "scala_compilation_of_annotated_cells": "PASS",
+  "scope": "Structural nbformat4 JSON checks plus original Scala block equivalence and measured metric equality; not full external JSON-schema validation.",
+  "scala_compiler": "2.13.18 (existing Coursier cache)",
+  "compile_only_wrapper_count": 7,
+  "compiled_notebook_sha256": {
+    "00_Shared_Input_Mapping_Loader.ipynb": "19ef7066b98fcffd3dd018d86040c39395fda91f71201bce2c6deba402e88aa5",
+    "01_Degree_InDegree_OutDegree.ipynb": "7c7fd25d15a1cca05fd0bf1842242491c9c0617b9064b7881e509d9e4c124ebf",
+    "02_PageRank.ipynb": "9e0da07db88418103145b87ae92ae8a8c4b234fdd4e61a672557ba55fdcc511e",
+    "03_Connected_Components.ipynb": "22f2ae94810776b967927e200971d0358b989794fe1f2fe7d2b826902287712c",
+    "04_Motif_3_Cycle.ipynb": "2ec51a4deb2e9828947bfd96a6197cbd2cfd94b633d6613532f2409c629352a7",
+    "05_Label_Propagation.ipynb": "4a7c23de76b96edfda4936559444e725d9cab22cbf62cb2eb9c6620636560729",
+    "06_Correctness_Scalability_API_Audit.ipynb": "277f35ad80c6886f12a12c7d5e1849c5281799452c221493c41054b4d2637bcf"
+  }
+}

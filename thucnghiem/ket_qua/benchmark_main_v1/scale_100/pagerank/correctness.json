@@ -1,0 +1,15 @@
+{
+  "graphframes_backend": "GraphFrames_bundled_GraphX_0.12.3",
+  "vector_mismatches": 0,
+  "status": "PASS",
+  "max_abs_error": 0.0,
+  "edges": 647939,
+  "vertices": 422734,
+  "task": "pagerank",
+  "absolute_tolerance": 1e-09,
+  "scale_percent": 100,
+  "spearman_average_ties_rounded_12dp": 1.0,
+  "top100_overlap": 1.0,
+  "top10_overlap": 1.0,
+  "relative_tolerance": 1e-08
+}

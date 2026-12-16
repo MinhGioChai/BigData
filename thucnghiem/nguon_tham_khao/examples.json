@@ -1,0 +1,1127 @@
+[
+  {
+    "key": "construction",
+    "topic": "00_Khoi_tao_va_kien_truc",
+    "title": "Khởi tạo graph từ cùng dữ liệu",
+    "goal": "Biểu diễn vertex có name age và edge có amount trong cùng một graph đồ chơi.",
+    "gx": "// GraphX: thuộc tính có kiểu Scala; ID là Long.\n def gxCreate(spark: SparkSession): GX = {\n   val vs = spark.sparkContext.parallelize(\n     Seq((1L,(\"An\",34)), (2L,(\"Binh\",29)), (3L,(\"Chi\",41))))\n   val es = spark.sparkContext.parallelize(\n     Seq(Edge(1L,2L,12000.0), Edge(2L,3L,13000.0)))\n   Graph(vs,es,(\"unknown\",0))\n }\n",
+    "gf": "// GraphFrames: thuộc tính là cột DataFrame với schema.\n def gfCreate(spark: SparkSession): GraphFrame = {\n   import spark.implicits._\n   val vs = Seq((1L,\"An\",34),(2L,\"Binh\",29),(3L,\"Chi\",41))\n     .toDF(\"id\",\"name\",\"age\")\n   val es = Seq((1L,2L,12000.0),(2L,3L,13000.0))\n     .toDF(\"src\",\"dst\",\"amount\")\n   GraphFrame(vs,es)\n }\n",
+    "gx_status": "API trực tiếp",
+    "gf_status": "API trực tiếp",
+    "contract": "Cùng ba vertices, hai directed edges và thuộc tính tương ứng; cách lưu thuộc tính khác nhau.",
+    "notes": "GraphX là property multigraph bất biến trên VertexRDD/EdgeRDD; GraphFrames giữ hai DataFrame. Định nghĩa schema không tự chứng minh engine nào nhanh hơn. Giữ isolate bằng cách cung cấp vertices riêng.",
+    "sources": [
+      "S01",
+      "S02",
+      "S04",
+      "S05"
+    ],
+    "gx_metrics": {
+      "sloc": 7,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 2,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 8,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 2,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "string_ids",
+    "topic": "00_Khoi_tao_va_kien_truc",
+    "title": "String ID và mapping Long",
+    "goal": "Khởi tạo cùng account IDs A B C khi dữ liệu gốc dùng String.",
+    "gx": "// GraphX: phải gán Long; giữ String ID trong vertex attribute.\n def gxStringIds(sc: SparkContext): Graph[String,Double] = {\n   val accounts = Seq(\"A\",\"B\",\"C\")\n   val mapping = accounts.sorted.zipWithIndex.map {\n     case (account,i) => account -> (i.toLong + 1L) }.toMap\n   val vs = sc.parallelize(accounts.map(a => (mapping(a),a)))\n   val es = sc.parallelize(Seq((\"A\",\"B\"),(\"B\",\"C\")))\n     .map { case (s,d) => Edge(mapping(s),mapping(d),1.0) }\n   Graph(vs,es,\"\")\n }\n",
+    "gf": "// GraphFrames: String IDs hợp lệ, endpoints cùng kiểu.\n def gfStringIds(spark: SparkSession): GraphFrame = {\n   import spark.implicits._\n   val vertices = Seq(\"A\",\"B\",\"C\").toDF(\"id\")\n   val edges = Seq((\"A\",\"B\"),(\"B\",\"C\")).toDF(\"src\",\"dst\")\n   GraphFrame(vertices,edges)\n }\n",
+    "gx_status": "Cần mapping trước khi gọi GraphX",
+    "gf_status": "API trực tiếp với String ID",
+    "contract": "Đối chiếu quan hệ tài khoản gốc sau reverse mapping, không so trực tiếp String với Long.",
+    "notes": "Map cục bộ này chỉ cho toy data. Dữ liệu lớn cần distributed mapping và joins, không collect mọi ID về driver. Khi so runtime công bằng phải công khai mapping/conversion tính trong timer hay chuẩn bị ngoài.",
+    "sources": [
+      "S01",
+      "S04",
+      "S05",
+      "S18"
+    ],
+    "gx_metrics": {
+      "sloc": 9,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 4,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 6,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 2,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "degree",
+    "topic": "01_Degree_Thuoc_tinh_Triplets",
+    "title": "Degree đầy đủ kể cả số 0",
+    "goal": "Chọn in_degree out_degree hoặc degree và trả bảng id metric cho toàn bộ vertices.",
+    "gx": "// GraphX: VertexRDD[Int] -> bảng; fill 0 cho ID thiếu.\n def gxDegree(g: GX, spark: SparkSession, metric: String): DataFrame = {\n   import spark.implicits._\n   val values = metric match {\n     case \"in_degree\" => g.inDegrees\n     case \"out_degree\" => g.outDegrees\n     case \"degree\" => g.degrees\n   }\n   val partial = values.map { case (id,d) => (id,d.toLong) }\n     .toDF(\"id\",metric)\n   val ids = g.vertices.map(_._1).toDF(\"id\")\n   ids.join(partial,Seq(\"id\"),\"left\").na.fill(0L,Seq(metric))\n }\n",
+    "gf": "// GraphFrames: cùng output contract, thêm zero bằng left join.\n def gfDegree(g: GraphFrame, metric: String): DataFrame = {\n   val partial = metric match {\n     case \"in_degree\" => g.inDegrees.withColumnRenamed(\"inDegree\",metric)\n     case \"out_degree\" => g.outDegrees.withColumnRenamed(\"outDegree\",metric)\n     case \"degree\" => g.degrees\n   }\n   g.vertices.select(\"id\").join(partial,Seq(\"id\"),\"left\")\n     .select(col(\"id\"),coalesce(col(metric).cast(\"long\"),lit(0L)).as(metric))\n }\n",
+    "gx_status": "API trực tiếp + chuẩn hóa",
+    "gf_status": "API trực tiếp + chuẩn hóa",
+    "contract": "Mỗi vertex có đúng một dòng; in là cạnh vào, out là cạnh ra, total=in+out. Parallel edges đếm riêng.",
+    "notes": "Cả hai degree API có thể bỏ ID zero-degree tương ứng. Kiểu Long ở output không loại nguy cơ overflow của builtin Int ở graph cực lớn. So từng ID, không chỉ tổng. Ví dụ toy không tạo số runtime.",
+    "sources": [
+      "S01",
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "gx_metrics": {
+      "sloc": 12,
+      "explicit_join_calls": 1,
+      "named_val_bindings": 3,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 9,
+      "explicit_join_calls": 1,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "map_vertices",
+    "topic": "01_Degree_Thuoc_tinh_Triplets",
+    "title": "Cập nhật thuộc tính vertex",
+    "goal": "Tăng age của mọi vertex lên một và giữ cấu trúc graph.",
+    "gx": "// GraphX: phép biến đổi typed vertex property.\n def gxAge(g: GX): GX =\n   g.mapVertices { case (_, (name,age)) => (name,age + 1) }\n",
+    "gf": "// GraphFrames: thay cột rồi dựng graph mới.\n def gfAge(g: GraphFrame): GraphFrame = {\n   val updated = g.vertices.withColumn(\"age\",col(\"age\") + 1)\n   GraphFrame(updated,g.edges)\n }\n",
+    "gx_status": "mapVertices trực tiếp",
+    "gf_status": "DataFrame withColumn thay chức năng",
+    "contract": "Tên, ID và edges giữ nguyên, chỉ tăng age.",
+    "notes": "Không có tên mapVertices tương ứng ở GraphFrame không có nghĩa không cập nhật được vertex. GraphX kiểm typed properties; biểu thức SQL phải đúng tên cột và schema.",
+    "sources": [
+      "S02",
+      "S04",
+      "S06"
+    ],
+    "gx_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 4,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "map_edges",
+    "topic": "01_Degree_Thuoc_tinh_Triplets",
+    "title": "Cập nhật thuộc tính edge",
+    "goal": "Nhân amount của từng giao dịch với một hệ số.",
+    "gx": "// GraphX: callback xử lý Edge[Double].\n def gxScaleAmount(g: GX, factor: Double): GX =\n   g.mapEdges(e => e.attr * factor)\n",
+    "gf": "// GraphFrames: biểu thức cột SQL.\n def gfScaleAmount(g: GraphFrame, factor: Double): GraphFrame =\n   GraphFrame(g.vertices,g.edges.withColumn(\"amount\",col(\"amount\") * factor))\n",
+    "gx_status": "mapEdges trực tiếp",
+    "gf_status": "DataFrame withColumn thay chức năng",
+    "contract": "Mỗi edge và endpoints giữ nguyên, amount được scale.",
+    "notes": "Lệnh ngắn chưa nói lên shuffle hoặc runtime. Không dùng Python UDF; cả hai đoạn Scala và GF dùng Column expression.",
+    "sources": [
+      "S02",
+      "S04"
+    ],
+    "gx_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "triplets",
+    "topic": "01_Degree_Thuoc_tinh_Triplets",
+    "title": "Triplets và mapTriplets",
+    "goal": "Lấy age ở hai đầu để tính amount mới cho mỗi edge.",
+    "gx": "// GraphX: srcAttr/dstAttr có kiểu tuple Scala.\n def gxTripletAmount(g: GX): GX =\n   g.mapTriplets(t => t.attr + t.srcAttr._2 + t.dstAttr._2)\n",
+    "gf": "// GraphFrames có triplets; không cần tự join ba bảng ở đây.\n def gfTripletAmount(g: GraphFrame): GraphFrame = {\n   val edges = g.triplets.select(col(\"edge.src\").as(\"src\"),\n     col(\"edge.dst\").as(\"dst\"),\n     (col(\"edge.amount\") + col(\"src.age\") + col(\"dst.age\")).as(\"amount\"))\n   GraphFrame(g.vertices,edges)\n }\n",
+    "gx_status": "triplets và mapTriplets trực tiếp",
+    "gf_status": "triplets trực tiếp + select thay mapTriplets",
+    "contract": "Cùng một derived edge amount từ thuộc tính nguồn, cạnh và đích.",
+    "notes": "Hai bên đều có triplet view. Sự khác biệt là API cập nhật typed graph và API thao tác struct columns. Đừng ghi GraphFrames thiếu triplets.",
+    "sources": [
+      "S01",
+      "S02",
+      "S04"
+    ],
+    "gx_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 6,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "neighbors",
+    "topic": "01_Degree_Thuoc_tinh_Triplets",
+    "title": "Lấy hàng xóm có thuộc tính",
+    "goal": "Lấy danh sách out-neighbors và thuộc tính của chúng cho từng nguồn.",
+    "gx": "// GraphX: giữ Array[(VertexId, vertexAttr)].\n def gxNeighbors(g: GX) =\n   g.collectNeighbors(EdgeDirection.Out)\n",
+    "gf": "// GraphFrames: thay collectNeighbors bằng join và aggregation.\n def gfNeighbors(g: GraphFrame): DataFrame =\n   g.edges.alias(\"e\").join(g.vertices.alias(\"v\"),\n     col(\"e.dst\") === col(\"v.id\"))\n     .groupBy(col(\"e.src\").as(\"id\"))\n     .agg(collect_list(struct(col(\"v.id\"),col(\"v.name\"),col(\"v.age\")))\n       .as(\"neighbors\"))\n",
+    "gx_status": "collectNeighbors trực tiếp",
+    "gf_status": "Viết lại bằng DataFrame join/groupBy",
+    "contract": "Các hàng có out-neighbors tương ứng; array ordering không được coi là bảo đảm.",
+    "notes": "Ví dụ so trên simple graph. Nếu cần mọi ID, thêm left join và empty arrays cùng quy ước ở hai phía. Không thay collect_list bằng collect_set khi muốn giữ multiplicity.",
+    "sources": [
+      "S03",
+      "S04"
+    ],
+    "gx_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 6,
+      "explicit_join_calls": 1,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "subgraph",
+    "topic": "02_Cau_truc_va_ham_thieu_ten",
+    "title": "Lọc subgraph",
+    "goal": "Giữ người từ 30 tuổi và cạnh amount lớn hơn 10000 giữa các người còn lại.",
+    "gx": "// GraphX: hai predicate trong một subgraph call.\n def gxSubgraph(g: GX): GX =\n   g.subgraph(epred = e => e.attr > 10000.0,\n     vpred = (_, person) => person._2 >= 30)\n",
+    "gf": "// GraphFrames: filterVertices cũng loại edges chạm vertex bị bỏ.\n def gfSubgraph(g: GraphFrame): GraphFrame =\n   g.filterVertices(\"age >= 30\").filterEdges(\"amount > 10000\")\n",
+    "gx_status": "subgraph trực tiếp",
+    "gf_status": "filterVertices và filterEdges trực tiếp",
+    "contract": "Giữ vertices thỏa predicate, kể cả isolate còn lại sau lọc; chỉ giữ edges có hai đầu hợp lệ.",
+    "notes": "Không thêm dropIsolatedVertices chỉ một bên vì làm thay đổi vertex universe. Có thể gọi dropIsolatedVertices khi đó là contract mong muốn của cả hai.",
+    "sources": [
+      "S02",
+      "S04",
+      "S06"
+    ],
+    "gx_metrics": {
+      "sloc": 3,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "reverse",
+    "topic": "02_Cau_truc_va_ham_thieu_ten",
+    "title": "Đảo chiều graph",
+    "goal": "Đổi src và dst, giữ vertex và edge attributes.",
+    "gx": "// GraphX có reverse.\n def gxReverse(g: GX): GX = g.reverse\n",
+    "gf": "// GraphFrames v0.12.3 có asReversed, không phải thiếu chức năng.\n def gfReverse(g: GraphFrame): GraphFrame = g.asReversed()\n",
+    "gx_status": "reverse trực tiếp",
+    "gf_status": "asReversed trực tiếp",
+    "contract": "Mỗi edge u->v trở thành v->u, amount giữ nguyên.",
+    "notes": "Nếu gặp phiên bản cũ không có asReversed, có thể select dst as src, src as dst và các thuộc tính còn lại. Không gọi bản select là cách bắt buộc ở v0.12.3.",
+    "sources": [
+      "S02",
+      "S04",
+      "S19"
+    ],
+    "gx_metrics": {
+      "sloc": 1,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 1,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "group_edges",
+    "topic": "02_Cau_truc_va_ham_thieu_ten",
+    "title": "Gộp cạnh song song",
+    "goal": "Gộp amount theo directed pair src dst và giữ toàn bộ vertices.",
+    "gx": "// GraphX: partition trước để parallel edges cùng edge partition.\n def gxGroupEdges(g: GX): GX =\n   g.partitionBy(PartitionStrategy.EdgePartition2D).groupEdges(_ + _)\n",
+    "gf": "// GraphFrames không có method groupEdges cùng tên; SQL là thay thế.\n def gfGroupEdges(g: GraphFrame): GraphFrame = {\n   val grouped = g.edges.groupBy(\"src\",\"dst\")\n     .agg(sum(\"amount\").as(\"amount\"))\n   GraphFrame(g.vertices,grouped)\n }\n",
+    "gx_status": "groupEdges trực tiếp sau partitionBy",
+    "gf_status": "Viết lại bằng groupBy/agg",
+    "contract": "Một cạnh mỗi directed pair với tổng amount; các thuộc tính edge khác chưa thuộc contract.",
+    "notes": "Nếu edge còn timestamp/currency, phải quy định hàm gộp từng thuộc tính. Phép gộp của GX cần associative/commutative; sum Double có sai số thứ tự.",
+    "sources": [
+      "S02",
+      "S04"
+    ],
+    "gx_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 5,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "mask",
+    "topic": "02_Cau_truc_va_ham_thieu_ten",
+    "title": "Giao cấu trúc graph bằng mask",
+    "goal": "Giữ graph bên trái tại vertex và edge keys cũng có trong graph bên phải.",
+    "gx": "// GraphX: attributes lấy từ graph bên trái.\n def gxMask(left: GX, right: GX): GX = left.mask(right)\n",
+    "gf": "// GraphFrames: viết lại bằng semi joins trên simple graphs.\n def gfMask(left: GraphFrame, right: GraphFrame): GraphFrame = {\n   val v = left.vertices.join(right.vertices.select(\"id\"),Seq(\"id\"),\"left_semi\")\n   val keys = right.edges.select(\"src\",\"dst\").distinct()\n   val edges = left.edges.join(keys,Seq(\"src\",\"dst\"),\"left_semi\")\n     .join(v.select(col(\"id\").as(\"src\")),Seq(\"src\"),\"left_semi\")\n     .join(v.select(col(\"id\").as(\"dst\")),Seq(\"dst\"),\"left_semi\")\n   GraphFrame(v,edges)\n }\n",
+    "gx_status": "mask trực tiếp",
+    "gf_status": "Viết lại bằng DataFrame semi joins",
+    "contract": "Ví dụ quy định vertex IDs và directed pair keys là identity, input simple graph và hợp lệ.",
+    "notes": "Không khẳng định semi-join này tái hiện mọi chi tiết EdgeRDD.mask với parallel edges. Với multigraph cần edge ID và quy tắc multiplicity cụ thể.",
+    "sources": [
+      "S02",
+      "S04"
+    ],
+    "gx_metrics": {
+      "sloc": 1,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 8,
+      "explicit_join_calls": 4,
+      "named_val_bindings": 3,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "join_vertices",
+    "topic": "02_Cau_truc_va_ham_thieu_ten",
+    "title": "Join bảng bổ sung vào vertex",
+    "goal": "Cộng một delta age theo ID; ID không có delta giữ nguyên.",
+    "gx": "// GraphX: joinVertices giữ cấu trúc và vertex chưa có bản ghi mới.\n def gxJoinAge(g: GX, delta: RDD[(VertexId,Int)]): GX =\n   g.joinVertices(delta) { case (_, (name,age),extra) => (name,age+extra) }\n",
+    "gf": "// GraphFrames: left join bảng thuộc tính rồi dựng graph mới.\n def gfJoinAge(g: GraphFrame, delta: DataFrame): GraphFrame = {\n   val updated = g.vertices.join(delta,Seq(\"id\"),\"left\")\n     .select(col(\"id\"),col(\"name\"),\n       (col(\"age\") + coalesce(col(\"delta\"),lit(0))).as(\"age\"))\n   GraphFrame(updated,g.edges)\n }\n",
+    "gx_status": "joinVertices trực tiếp",
+    "gf_status": "DataFrame join thay chức năng",
+    "contract": "delta có tối đa một dòng mỗi ID; GraphX dùng RDD[(Long,Int)], GF dùng cột id delta.",
+    "notes": "Bảng delta trùng ID có thể làm join SQL nhân dòng. Kiểm tra uniqueness trước; không coi output nhân bản vertices là graph hợp lệ.",
+    "sources": [
+      "S02",
+      "S04",
+      "S08"
+    ],
+    "gx_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 6,
+      "explicit_join_calls": 1,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "aggregate",
+    "topic": "03_AggregateMessages",
+    "title": "Tổng amount vào mỗi vertex",
+    "goal": "Gửi amount từ cạnh đến dst và cộng theo vertex nhận.",
+    "gx": "// GraphX: message có kiểu Double; callback gọi sendToDst.\n def gxIncomingAmount(g: GX) =\n   g.aggregateMessages[Double](ctx => ctx.sendToDst(ctx.attr), _ + _)\n",
+    "gf": "// GraphFrames có aggregateMessages native DataFrame.\n def gfIncomingAmount(g: GraphFrame): DataFrame = {\n   val AM = org.graphframes.lib.AggregateMessages\n   g.aggregateMessages.sendToDst(AM.edge(\"amount\"))\n     .agg(sum(AM.msg).as(\"incoming_amount\"))\n }\n",
+    "gx_status": "aggregateMessages trực tiếp",
+    "gf_status": "aggregateMessages trực tiếp",
+    "contract": "Kết quả chỉ các vertex nhận message; cần left join nếu contract yêu cầu zero cho mọi ID.",
+    "notes": "Cả hai đều có primitive này. GX biểu đạt bằng hàm Scala và EdgeContext; GF bằng Column expressions. DF kết quả GF persisted cần unpersist khi dùng xong; ví dụ chỉ định nghĩa hàm.",
+    "sources": [
+      "S01",
+      "S02",
+      "S08"
+    ],
+    "gx_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 5,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "pregel",
+    "topic": "04_Pregel_va_lap",
+    "title": "Pregel tìm weighted shortest distance",
+    "goal": "SSSP trên edges weight không âm; source distance=0 và merge=min.",
+    "gx": "// GraphX: state Double, message Double, active edges theo Out.\n def gxSSSP(g: GX, source: VertexId, maxRounds: Int) = {\n   val initial = g.mapVertices((id,_) =>\n     if (id == source) 0.0 else Double.PositiveInfinity)\n   org.apache.spark.graphx.Pregel(initial,Double.PositiveInfinity,\n     maxRounds,EdgeDirection.Out)(\n     (_,distance,message) => math.min(distance,message),\n     e => if (e.srcAttr + e.attr < e.dstAttr)\n       Iterator((e.dstId,e.srcAttr + e.attr)) else Iterator.empty,\n     (a,b) => math.min(a,b))\n }\n",
+    "gf": "// GraphFrames: state và messages là SQL columns.\n def gfSSSP(g: GraphFrame, source: Long, maxRounds: Int): DataFrame = {\n   val P = org.graphframes.lib.Pregel\n   g.pregel.withVertexColumn(\"distance\",\n     when(col(\"id\") === source,0.0).otherwise(Double.PositiveInfinity),\n     least(col(\"distance\"),coalesce(P.msg,lit(Double.PositiveInfinity))))\n     .sendMsgToDst(when(P.src(\"distance\") + P.edge(\"amount\") < P.dst(\"distance\"),\n       P.src(\"distance\") + P.edge(\"amount\")))\n     .aggMsgs(min(P.msg)).requiredSrcColumns(\"distance\")\n     .requiredDstColumns(\"distance\").requiredEdgeColumns(\"amount\")\n     .setMaxIter(maxRounds).setCheckpointInterval(2)\n     .setUseLocalCheckpoints(true).run()\n }\n",
+    "gx_status": "Pregel callback API",
+    "gf_status": "Pregel relational Column API",
+    "contract": "So kết quả distance khi số vòng đủ hoặc hội tụ; unreachable giữ infinity. Không trả paths.",
+    "notes": "Không nói GraphFrames thiếu Pregel. Từ v0.12, phải requiredEdgeColumns khi message dùng edge amount. Termination/active-set giữa implementation khác nhau; cùng maxRounds không chứng minh cùng lịch thực thi. Ví dụ không xử lý negative cycles.",
+    "sources": [
+      "S01",
+      "S09",
+      "S10",
+      "S30"
+    ],
+    "gx_metrics": {
+      "sloc": 10,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 12,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "pagerank",
+    "topic": "05_Thuat_toan_builtin",
+    "title": "Built-in PageRank",
+    "goal": "Dùng fixed iteration PageRank unweighted với reset 0.15.",
+    "gx": "// GraphX: có staticPageRank trực tiếp.\n def gxPageRank(g: GX) = g.staticPageRank(10,0.15)\n",
+    "gf": "// GraphFrames API có PageRank; backend v0.12.3 là bundled GraphX.\n def gfPageRank(g: GraphFrame): GraphFrame =\n   g.pageRank.maxIter(10).resetProbability(0.15).run()\n",
+    "gx_status": "API builtin Spark GraphX",
+    "gf_status": "API builtin wrapper bundled GraphX",
+    "contract": "Graph kết quả chứa vertex rank và edge transition weight; amount gốc không tự là trọng số PageRank.",
+    "notes": "Có API không đồng nghĩa native DataFrame implementation. Không lấy số dòng hoặc một kết quả runtime của hai wrapper để kết luận nguyên nhân RDD/DataFrame.",
+    "sources": [
+      "S03",
+      "S12"
+    ],
+    "gx_metrics": {
+      "sloc": 1,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "cc",
+    "topic": "05_Thuat_toan_builtin",
+    "title": "Connected Components",
+    "goal": "Weak connectivity; graph directed được xét quan hệ liên thông yếu.",
+    "gx": "// GraphX: builtin CC; ID component theo min label.\n def gxCC(g: GX) = g.connectedComponents()\n",
+    "gf": "// GraphFrames: chọn rõ thuật toán native two_phase.\n def gfCC(g: GraphFrame): DataFrame =\n   g.connectedComponents.setAlgorithm(\"two_phase\")\n     .setUseLocalCheckpoints(true).run()\n",
+    "gx_status": "Builtin GraphX",
+    "gf_status": "Builtin native hoặc chọn graphx backend",
+    "contract": "So partition sau canonicalization, không đòi raw component label trùng mặc định.",
+    "notes": "GraphFrames còn backend randomized_contraction trong tag đã chọn. Cùng bài toán chưa chắc cùng algorithm; checkpoint là phần cần công khai.",
+    "sources": [
+      "S03",
+      "S13"
+    ],
+    "gx_metrics": {
+      "sloc": 1,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 3,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "scc",
+    "topic": "05_Thuat_toan_builtin",
+    "title": "Strongly Connected Components",
+    "goal": "Nhóm vertices mà mọi cặp đều đi tới nhau theo hướng cạnh.",
+    "gx": "// GraphX: SCC với giới hạn số iteration.\n def gxSCC(g: GX) = g.stronglyConnectedComponents(20)\n",
+    "gf": "// GraphFrames CÓ SCC public API, qua bundled GraphX.\n def gfSCC(g: GraphFrame): DataFrame =\n   g.stronglyConnectedComponents.maxIter(20).run()\n",
+    "gx_status": "Builtin GraphX",
+    "gf_status": "Builtin wrapper bundled GraphX",
+    "contract": "Component partition có hướng; số vòng quá ít có thể chưa hoàn tất.",
+    "notes": "Không dùng bảng native-backend feature comparison để ghi GraphFrames không có SCC. Weak CC và SCC là hai bài toán khác nhau.",
+    "sources": [
+      "S03",
+      "S17"
+    ],
+    "gx_metrics": {
+      "sloc": 1,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "lpa",
+    "topic": "05_Thuat_toan_builtin",
+    "title": "Label Propagation",
+    "goal": "Community labels sau 5 rounds.",
+    "gx": "// GraphX: dùng module lib thay vì giả định GraphOps có .labelPropagation.\n def gxLPA(g: GX) =\n   org.apache.spark.graphx.lib.LabelPropagation.run(g,5)\n",
+    "gf": "// GraphFrames: công khai backend graphx; fork có tie-break riêng.\n def gfLPA(g: GraphFrame): DataFrame =\n   g.labelPropagation.setAlgorithm(\"graphx\").maxIter(5).run()\n",
+    "gx_status": "Builtin GraphX lib",
+    "gf_status": "Builtin native hoặc bundled graphx",
+    "contract": "Output là heuristic labels; chỉ so sau khi chốt backend, hướng và tie-break.",
+    "notes": "Không coi LPA là CC hoặc ground truth. Chọn cùng chữ graphx vẫn không bảo đảm cùng binary hoặc tie rule với Spark GraphX.",
+    "sources": [
+      "S03",
+      "S14"
+    ],
+    "gx_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "triangles",
+    "topic": "05_Thuat_toan_builtin",
+    "title": "Triangle count khác directed motif",
+    "goal": "Đếm tam giác đơn vô hướng theo topology.",
+    "gx": "// GraphX: canonicalize loại self-loop/parallel edges trong đường builtin.\n def gxTriangles(g: GX) =\n   org.apache.spark.graphx.lib.TriangleCount.run(g)\n",
+    "gf": "// GraphFrames: explicit exact counting trên graph vô hướng đơn.\n def gfTriangles(g: GraphFrame): DataFrame =\n   g.triangleCount.setAlgorithm(\"exact\").run()\n",
+    "gx_status": "Builtin GraphX",
+    "gf_status": "Builtin native exact hoặc approximate theo version",
+    "contract": "Chuẩn hóa cùng undirected simple topology trước; không dùng để đếm transfer triplets.",
+    "notes": "Không thay A->B->C->A bằng triangleCount. Một tam giác có thể không có directed cycle; song song và rotations có semantics khác.",
+    "sources": [
+      "S01",
+      "S16"
+    ],
+    "gx_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "landmarks",
+    "topic": "05_Thuat_toan_builtin",
+    "title": "Khoảng cách tới landmarks",
+    "goal": "Đếm số hop từ mỗi vertex tới một tập landmarks theo hướng cạnh.",
+    "gx": "// GraphX: khoảng cách TO landmarks, không là array đường đi.\n def gxDistances(g: GX) =\n   org.apache.spark.graphx.lib.ShortestPaths.run(g,Seq(3L,5L))\n",
+    "gf": "// GraphFrames: ép graphx backend để công khai lựa chọn.\n def gfDistances(g: GraphFrame): DataFrame =\n   g.shortestPaths.landmarks(Seq(3L,5L)).setAlgorithm(\"graphx\").run()\n",
+    "gx_status": "Builtin ShortestPaths",
+    "gf_status": "Builtin có backend lựa chọn",
+    "contract": "Output vertex -> map landmark -> hop distance; không trả mọi shortest path rows.",
+    "notes": "Không dùng shortestPaths như code thay thế hoàn toàn bfs. Cần kiểm hướng, landmark types và output normalization khi đổi backend.",
+    "sources": [
+      "S03",
+      "S15"
+    ],
+    "gx_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "motif",
+    "topic": "06_Motif_DSL_va_RDD_Joins",
+    "title": "Motif ba node",
+    "goal": "Directed 3-cycle với ba vertex khác nhau và mỗi edge amount >10000.",
+    "gx": "// GraphX không có find DSL: viết pattern bằng keyed edge-RDD joins.\n def gxMotif(g: GX): RDD[((Long,Long,Long),Long)] = {\n   val e = g.edges.filter(_.attr > 10000.0)\n   val incoming = e.map(x => (x.dstId,x.srcId))\n   val outgoing = e.map(x => (x.srcId,x.dstId))\n   val paths = incoming.join(outgoing)\n     .map { case (b,(a,c)) => (a,b,c) }\n     .filter { case (a,b,c) => a < b && a < c && b != c }\n   val closing = e.map(x => ((x.srcId,x.dstId),1L))\n   paths.map { case (a,b,c) => ((c,a),(a,b,c)) }.join(closing)\n     .map { case (_, (cycle,_)) => (cycle,1L) }.reduceByKey(_ + _)\n }\n",
+    "gf": "// GraphFrames: builtin motif DSL, joins ẩn trong physical plan.\n def gfMotif(g: GraphFrame): DataFrame = {\n   val filtered = GraphFrame(g.vertices,g.edges.filter(\"amount > 10000\"))\n   filtered.find(\"(a)-[ab]->(b); (b)-[bc]->(c); (c)-[ca]->(a)\")\n     .filter(\"a.id < b.id AND a.id < c.id AND b.id != c.id\")\n     .select(col(\"a.id\").as(\"a\"),col(\"b.id\").as(\"b\"),col(\"c.id\").as(\"c\"))\n     .groupBy(\"a\",\"b\",\"c\").agg(count(lit(1)).as(\"triplets\"))\n }\n",
+    "gx_status": "Không có motif DSL; RDD implementation",
+    "gf_status": "find DSL trực tiếp",
+    "contract": "Gộp 3 rotations bằng min ID, giữ reverse orientation và multiplicity; so tuple counts sau đổi schema.",
+    "notes": "Tên a b c khác nhau không tự buộc distinct; filter là bắt buộc. DSL ngắn hơn ở ví dụ này, nhưng zero .join trong code GF không có nghĩa zero physical join.",
+    "sources": [
+      "S02",
+      "S07"
+    ],
+    "gx_metrics": {
+      "sloc": 11,
+      "explicit_join_calls": 2,
+      "named_val_bindings": 5,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 7,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "bfs",
+    "topic": "07_BFS_va_duong_di",
+    "title": "Mọi đường ngắn nhất giữa hai ID",
+    "goal": "Source 1 target 5; trả mọi vertex-ID path ở depth nhỏ nhất, max 4 hops.",
+    "gx": "// GraphX không có public bfs builder như GraphFrames.\n // RDD BFS dưới đây dùng edge view GraphX; chỉ cho simple directed graph.\n def gxBFS(g: GX, source: Long, target: Long,\n     maxDepth: Int): RDD[Vector[Long]] = {\n   val sc = g.vertices.sparkContext\n   if (source == target) return sc.parallelize(Seq(Vector(source)))\n   val edges = g.edges.map(e => (e.srcId,e.dstId)).distinct()\n   var frontier = sc.parallelize(Seq(Vector(source)))\n   var answer = sc.emptyRDD[Vector[Long]]\n   var depth = 0\n   while (depth < maxDepth && answer.isEmpty() && !frontier.isEmpty()) {\n     val next = frontier.map(p => (p.last,p)).join(edges)\n       .filter { case (_, (p,dst)) => !p.contains(dst) }\n       .map { case (_, (p,dst)) => p :+ dst }.cache()\n     answer = next.filter(_.last == target)\n     if (answer.isEmpty()) frontier = next else frontier = sc.emptyRDD\n     depth += 1\n   }\n   answer\n }\n",
+    "gf": "// GraphFrames: BFS builder trả columns from,e0,v1,...,to.\n def gfBFS(g: GraphFrame): DataFrame =\n   g.bfs.fromExpr(\"id = 1\").toExpr(\"id = 5\")\n     .maxPathLength(4).run()\n",
+    "gx_status": "Custom BFS bằng edge RDD",
+    "gf_status": "bfs trực tiếp",
+    "contract": "So vertex path sequences trên simple graph, single source/target có trong graph. Toy có hai path depth 2.",
+    "notes": "Code GX minh họa chưa quản lý cache cho production và không mang edge attributes. GF BFS hỗ trợ predicate nhiều nguồn/đích: dừng ở global depth đầu có match, không riêng từng cặp. ShortestPaths distance map không thay path rows. Không khẳng định code GX là bản tối ưu.",
+    "sources": [
+      "S03",
+      "S11"
+    ],
+    "gx_metrics": {
+      "sloc": 18,
+      "explicit_join_calls": 1,
+      "named_val_bindings": 3,
+      "named_var_bindings": 3
+    },
+    "gf_metrics": {
+      "sloc": 3,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "partition",
+    "topic": "08_Phan_vung_Cache_Execution",
+    "title": "Phân vùng representation",
+    "goal": "Thể hiện knobs phân vùng có và không tương ứng giữa hai framework.",
+    "gx": "// GraphX: chiến lược edge partition, liên quan vertex replication/routing.\n def gxPartition(g: GX): GX =\n   g.partitionBy(PartitionStrategy.EdgePartition2D,4)\n",
+    "gf": "// GraphFrames: phân vùng hai DataFrame theo columns.\n // Đây KHÔNG phải EdgePartition2D tương đương.\n def gfPartition(g: GraphFrame): GraphFrame =\n   GraphFrame(g.vertices.repartition(4,col(\"id\")),\n     g.edges.repartition(4,col(\"src\")))\n",
+    "gx_status": "PartitionStrategy trực tiếp",
+    "gf_status": "DataFrame repartition thay knob, không cùng layout",
+    "contract": "Nội dung graph giữ nguyên; physical partition layouts và routing không được xem là bằng nhau.",
+    "notes": "GX có RandomVertexCut, EdgePartition1D, EdgePartition2D, CanonicalRandomVertexCut. GF có SQL repartition/AQE và query optimizer; không có knob PartitionStrategy cùng semantics. Chọn 4 ở cả hai không chứng minh partition-load giống nhau.",
+    "sources": [
+      "S01",
+      "S02",
+      "S29"
+    ],
+    "gx_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 3,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "cache",
+    "topic": "08_Phan_vung_Cache_Execution",
+    "title": "Cache và materialization",
+    "goal": "Phân biệt khai báo cache, action và unpersist.",
+    "gx": "// GraphX: RDD graph, cache chỉ đánh dấu khi chưa có action.\n def gxCacheExample(g: GX): Unit = {\n   g.cache()\n   g.vertices.count(); g.edges.count()\n   g.unpersist(blocking = true)\n }\n",
+    "gf": "// GraphFrames: cache hai DataFrame; action mới buộc tính.\n def gfCacheExample(g: GraphFrame): Unit = {\n   g.cache()\n   g.vertices.count(); g.edges.count()\n   g.unpersist(blocking = true)\n }\n",
+    "gx_status": "cache/persist/unpersist trực tiếp",
+    "gf_status": "cache/persist/unpersist trực tiếp",
+    "contract": "Ví dụ chỉ materialize input graph. Không dùng count-only như timing đầy đủ một kết quả thuật toán.",
+    "notes": "Các iterative algorithms có persisted output riêng cần cleanup đúng. AQE/Catalyst không biến mọi thuật toán GF thành một backend; profile thực tế mới xác lập shuffle/GC/stages.",
+    "sources": [
+      "S02",
+      "S04",
+      "S08",
+      "S09"
+    ],
+    "gx_metrics": {
+      "sloc": 5,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 5,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "plans",
+    "topic": "08_Phan_vung_Cache_Execution",
+    "title": "Xem lineage và physical plan",
+    "goal": "Quan sát cách công việc được mô tả ở hai representation.",
+    "gx": "// GraphX: lineage RDD; Spark UI cung cấp stages/tasks.\n def gxLineage(g: GX): String =\n   g.vertices.toDebugString + \"\\n\" + g.edges.toDebugString\n",
+    "gf": "// GraphFrames: explain SQL plan cho DataFrame cụ thể.\n def gfPlan(g: GraphFrame): Unit =\n   g.edges.groupBy(\"dst\").count().explain(\"formatted\")\n",
+    "gx_status": "RDD lineage + Spark UI",
+    "gf_status": "DataFrame explain + Spark UI",
+    "contract": "Hai cách quan sát không cùng schema output và không phải phép đo runtime.",
+    "notes": "GraphX map functions chủ yếu do người dùng mô tả; Catalyst thấy quan hệ/cột/joins ở pipeline SQL. Optimizer visibility là khác biệt kiến trúc, không là lời bảo đảm GF nhanh hơn.",
+    "sources": [
+      "S01",
+      "S04",
+      "S28"
+    ],
+    "gx_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "conversion",
+    "topic": "09_ID_Conversion_va_namespace",
+    "title": "Chuyển đổi và namespace fork",
+    "goal": "Không gán GraphFrame.toGraphX vào sai kiểu Spark GraphX ở v0.12.3.",
+    "gx": "// Spark GraphX thật: dựng từ RDD rõ ràng để tránh fork-type mismatch.\n def gfToSparkGX(g: GraphFrame): Graph[Row,Row] = {\n   val vs = g.vertices.rdd.map(r => (r.getAs[Long](\"id\"),r))\n   val es = g.edges.rdd.map(r =>\n     Edge(r.getAs[Long](\"src\"),r.getAs[Long](\"dst\"),r))\n   Graph(vs,es,null.asInstanceOf[Row])\n }\n",
+    "gf": "// GraphFrames v0.12.3: toGraphX trả type trong bundled fork.\n def gfToBundledGX(g: GraphFrame) = g.toGraphX\n // Inferred type: org.apache.spark.graphframes.graphx.Graph[Row,Row]\n // Không gán vào org.apache.spark.graphx.Graph[Row,Row].\n",
+    "gx_status": "Adapter explicit sang Spark GraphX",
+    "gf_status": "Conversion trực tiếp sang bundled GraphX",
+    "contract": "Adapter trái yêu cầu id/src/dst Long và input đã được kiểm endpoints. Conversion phải materialize/được tính chi phí khi benchmark.",
+    "notes": "Đây là version caveat quan trọng. Trang conversion còn ví dụ import namespace Spark GraphX cũ; pinned source là căn cứ. Từ Spark GX sang GF có thể map vertex/edge RDD thành DataFrame rồi gọi constructor, không ép hai Graph class là cùng kiểu.",
+    "sources": [
+      "S04",
+      "S18"
+    ],
+    "gx_metrics": {
+      "sloc": 6,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 2,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 1,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "all_paths",
+    "topic": "07_BFS_va_duong_di",
+    "title": "Mọi simple path có giới hạn",
+    "goal": "Liệt kê simple directed vertex paths từ 1 tới 5 với tối đa 4 edges, không chỉ shortest.",
+    "gx": "// GraphX: mở frontier theo depth, thu matches ở mọi depth.\n def gxAllPaths(g: GX): RDD[Vector[Long]] = {\n   val sc = g.vertices.sparkContext\n   val edges = g.edges.map(e => (e.srcId,e.dstId)).distinct()\n   var frontier = g.vertices.filter(_._1 == 1L).map(x => Vector(x._1))\n   var result = sc.emptyRDD[Vector[Long]]\n   for (_ <- 1 to 4) {\n     val next = frontier.map(p => (p.last,p)).join(edges)\n       .filter { case (_, (p,d)) => !p.contains(d) }\n       .map { case (_, (p,d)) => p :+ d }\n     result = result.union(next.filter(_.last == 5L))\n     frontier = next.filter(_.last != 5L)\n   }\n   result\n }\n",
+    "gf": "// GraphFrames có allPaths riêng ngoài BFS.\n def gfAllPaths(g: GraphFrame): DataFrame =\n   g.allPaths.fromExpr(\"id = 1\").toExpr(\"id = 5\")\n     .maxPathLength(4).setIsDirected(true)\n     .setUseLocalCheckpoints(true).run()\n",
+    "gx_status": "Custom bounded path enumeration",
+    "gf_status": "allPaths trực tiếp",
+    "contract": "Simple graph, source khác target; paths không lặp vertex, giới hạn 4 hops. Output cần đổi schema trước khi so.",
+    "notes": "BFS chỉ trả global minimum-depth matches; allPaths trả cả các path dài hơn trong giới hạn. Số simple paths có thể tăng bùng nổ; không gọi đây là implementation production tối ưu.",
+    "sources": [
+      "S04",
+      "S19"
+    ],
+    "gx_metrics": {
+      "sloc": 14,
+      "explicit_join_calls": 1,
+      "named_val_bindings": 3,
+      "named_var_bindings": 2
+    },
+    "gf_metrics": {
+      "sloc": 4,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "kcore",
+    "topic": "10_Thuat_toan_nang_cao",
+    "title": "K-core khi một bên thiếu builtin",
+    "goal": "Tìm tập vertex thuộc k-core cố định trên undirected simple graph.",
+    "gx": "// GraphX: tự viết iterative peeling, không có g.kCore builtin.\n def gxFixedKCore(g: GX, k: Int) = {\n   require(k >= 0)\n   val pairs = g.edges.filter(e => e.srcId != e.dstId)\n     .map(e => (math.min(e.srcId,e.dstId),math.max(e.srcId,e.dstId)))\n     .distinct().map { case (a,b) => Edge(a,b,1) }\n   var current = Graph(g.vertices,pairs,(\"unknown\",0))\n   var changed = true\n   while (changed) {\n     val n = current.vertices.count()\n     val tagged = current.outerJoinVertices(current.degrees) {\n       case (_,person,d) => (person,d.getOrElse(0)) }\n     val next = tagged.subgraph(vpred = (_,p) => p._2 >= k)\n       .mapVertices((_,p) => p._1)\n     changed = next.vertices.count() != n\n     current = next\n   }\n   current.vertices.map(_._1)\n }\n",
+    "gf": "// GraphFrames: native decomposition, rồi lọc fixed k.\n def gfFixedKCore(g: GraphFrame, k: Int): DataFrame = {\n   val e = g.edges.filter(col(\"src\") =!= col(\"dst\"))\n     .select(least(col(\"src\"),col(\"dst\")).as(\"src\"),\n       greatest(col(\"src\"),col(\"dst\")).as(\"dst\")).distinct()\n   GraphFrame(g.vertices,e).kCore.setUseLocalCheckpoints(true).run()\n     .filter(col(\"kcore\") >= k).select(\"id\")\n }\n",
+    "gx_status": "Custom degree peeling cho fixed k",
+    "gf_status": "Native kCore decomposition rồi filter",
+    "contract": "Cùng tập ID thuộc fixed k-core; không coi code GX là full core-number decomposition.",
+    "notes": "Input được chuẩn hóa một edge cho mỗi unordered pair. GF tự symmetrize bên trong, không đưa sẵn cả hai chiều rồi nhân degree. Vòng lặp GX chưa tuning cache/checkpoint, chỉ minh họa chi phí viết thêm.",
+    "sources": [
+      "S02",
+      "S20"
+    ],
+    "gx_metrics": {
+      "sloc": 18,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 4,
+      "named_var_bindings": 2
+    },
+    "gf_metrics": {
+      "sloc": 7,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "mis",
+    "topic": "10_Thuat_toan_nang_cao",
+    "title": "Maximal Independent Set",
+    "goal": "Chọn tập vertex không kề nhau và không thể thêm vertex khác.",
+    "gx": "// GraphX thiếu named MIS builtin. Greedy DRIVER reference cho toy graph.\n // Không phải thuật toán distributed tương đương về hiệu năng.\n def gxGreedyMIS(g: GX): Set[Long] = {\n   require(g.vertices.count() <= 1000L, \"Toy reference only\")\n   val ids = g.vertices.map(_._1).collect().sorted\n   val neighbors = g.edges.filter(e => e.srcId != e.dstId)\n     .flatMap(e => Seq((e.srcId,e.dstId),(e.dstId,e.srcId)))\n     .groupByKey().mapValues(_.toSet).collect().toMap\n   var selected = Set.empty[Long]\n   ids.foreach { id =>\n     if (neighbors.getOrElse(id,Set.empty[Long]).intersect(selected).isEmpty)\n       selected += id\n   }\n   selected\n }\n",
+    "gf": "// GraphFrames: randomized distributed MIS, output v0.12.3 là các id chọn.\n def gfMIS(g: GraphFrame): DataFrame =\n   g.maximalIndependentSet.setUseLocalCheckpoints(true).run(42L)\n",
+    "gx_status": "Custom greedy local reference, chỉ toy graph",
+    "gf_status": "Native randomized MIS",
+    "contract": "Cùng bài toán maximal, không phải maximum cardinality. Không đòi tập vertex được chọn giống nhau.",
+    "notes": "Native GF và greedy GX có thể trả hai nghiệm đều đúng. Không so LOC hay tốc độ hai code như hai implementation distributed cùng algorithm. Seed không bảo đảm mọi yếu tố execution deterministic.",
+    "sources": [
+      "S21",
+      "S02"
+    ],
+    "gx_metrics": {
+      "sloc": 13,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 2,
+      "named_var_bindings": 1
+    },
+    "gf_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "pic",
+    "topic": "10_Thuat_toan_nang_cao",
+    "title": "Power Iteration Clustering qua thư viện khác",
+    "goal": "Clustering trên graph similarity không âm với k=2.",
+    "gx": "// GraphX không có g.powerIterationClustering; dùng Spark MLlib riêng.\n def gxViaMLlibPIC(g: GX) = {\n   val similarities = g.edges.map(e => (e.srcId,e.dstId,e.attr))\n   new org.apache.spark.mllib.clustering.PowerIterationClustering()\n     .setK(2).setMaxIterations(10).run(similarities).assignments\n }\n",
+    "gf": "// GraphFrames cung cấp convenience wrapper tới Spark ML PIC.\n def gfPIC(g: GraphFrame): DataFrame =\n   g.powerIterationClustering(k = 2,maxIter = 10,weightCol = Some(\"amount\"))\n",
+    "gx_status": "Không builtin GraphX; gọi Spark MLlib bên ngoài",
+    "gf_status": "GraphFrames wrapper tới Spark ML",
+    "contract": "Cần cùng similarity graph, cấu hình và chuẩn hóa cluster IDs; không dùng số tiền tùy ý như similarity có ý nghĩa.",
+    "notes": "Đây là dùng thư viện Spark khác, không tự implement PIC bằng GraphX. GraphFrames wrapper không chứng minh thuật toán là một native graph operator của GraphFrames.",
+    "sources": [
+      "S04",
+      "S24"
+    ],
+    "gx_metrics": {
+      "sloc": 5,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "svd",
+    "topic": "10_Thuat_toan_nang_cao",
+    "title": "SVD++ có ở cả hai API",
+    "goal": "Factorization của bipartite user-item ratings, không phải bài toán connectivity.",
+    "gx": "// GraphX: direct SVDPlusPlus module, cấu hình minh họa rõ ràng.\n def gxSVD(g: GX) = {\n   val conf = new org.apache.spark.graphx.lib.SVDPlusPlus.Conf(\n     10,5,0.0,5.0,0.007,0.007,0.005,0.015)\n   org.apache.spark.graphx.lib.SVDPlusPlus.run(g.edges,conf)\n }\n",
+    "gf": "// GraphFrames: wrapper tới bundled GraphX SVDPlusPlus.\n def gfSVD(g: GraphFrame) = {\n   val ratings = GraphFrame(g.vertices,g.edges.withColumnRenamed(\"amount\",\"weight\"))\n   val algorithm = ratings.svdPlusPlus.rank(10).maxIter(5)\n     .minValue(0.0).maxValue(5.0).gamma1(0.007).gamma2(0.007)\n     .gamma6(0.005).gamma7(0.015)\n   val factors = algorithm.run()\n   (factors,algorithm.loss)\n }\n",
+    "gx_status": "Spark GraphX builtin experimental",
+    "gf_status": "GraphFrames wrapper experimental",
+    "contract": "Input phải là bipartite ratings graph đúng miền 0..5 của ví dụ; không gọi trực tiếp toy money graph để diễn giải recommendation.",
+    "notes": "Không ghi GF thiếu SVD++. Outputs factor schemas và fork implementation khác; cùng hyperparameters không tự chứng minh bitwise model equality. API experimental cần pin version.",
+    "sources": [
+      "S03",
+      "S25"
+    ],
+    "gx_metrics": {
+      "sloc": 5,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 8,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 3,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "cycles",
+    "topic": "10_Thuat_toan_nang_cao",
+    "title": "Directed cycles có giới hạn",
+    "goal": "Minh họa khác biệt giữa tìm vòng topology tổng quát và motif transfer cố định ba hop.",
+    "gx": "// GraphX: bounded simple-cycle enumeration bằng edge-RDD joins.\n def gxCyclesBounded(g: GX, maxLength: Int): RDD[Vector[Long]] = {\n   require(maxLength >= 2)\n   val edges = g.edges.map(e => (e.srcId,e.dstId)).distinct()\n   var paths = g.vertices.map(x => Vector(x._1))\n   var cycles = g.vertices.sparkContext.emptyRDD[Vector[Long]]\n   for (_ <- 1 to maxLength) {\n     val expanded = paths.map(p => (p.last,p)).join(edges)\n       .map { case (_, (p,d)) => (p,d) }\n     val closed = expanded.filter { case (p,d) =>\n       p.size >= 2 && d == p.head && p.head == p.min }\n       .map { case (p,d) => p :+ d }\n     cycles = cycles.union(closed)\n     paths = expanded.filter { case (p,d) => !p.contains(d) }\n       .map { case (p,d) => p :+ d }\n   }\n   cycles.distinct()\n }\n",
+    "gf": "// GraphFrames: convenience API, đọc iteration bound của phiên bản.\n def gfCycles(g: GraphFrame): DataFrame =\n   g.detectingCycles.setUseLocalCheckpoints(true).run()\n",
+    "gx_status": "Custom bounded enumeration",
+    "gf_status": "Native detectingCycles",
+    "contract": "Cùng ý tưởng simple directed cycles; phải chốt độ dài và canonical sequence trước khi đối chiếu output.",
+    "notes": "Không khẳng định minimal GF call bao phủ vòng mọi độ dài: pinned source tạo Pregel với default maxIter. GX loại parallel edges ở đây; khác workload transaction multiplicity trong notebook motif.",
+    "sources": [
+      "S04",
+      "S23"
+    ],
+    "gx_metrics": {
+      "sloc": 17,
+      "explicit_join_calls": 1,
+      "named_val_bindings": 3,
+      "named_var_bindings": 2
+    },
+    "gf_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "hyperanf",
+    "topic": "10_Thuat_toan_nang_cao",
+    "title": "Exact reachability thay cho sketch xấp xỉ",
+    "goal": "Nhìn ra sự khác nhau giữa tự truyền tập IDs và builtin HLL sketches.",
+    "gx": "// GraphX: exact set propagation, chỉ toy/reference vì state có thể rất lớn.\n def gxExactHopNeighborhood(g: GX, hops: Int): RDD[(Long,Int)] = {\n   require(hops >= 0)\n   var state = g.mapVertices((id,_) => Set(id))\n   for (_ <- 1 to hops) {\n     val messages = state.aggregateMessages[Set[VertexId]](\n       ctx => ctx.sendToSrc(ctx.dstAttr), (a,b) => a union b)\n     state = state.outerJoinVertices(messages) {\n       case (_,_,msg) => msg.getOrElse(Set.empty[VertexId]) }\n   }\n   state.vertices.map { case (id,reachable) => (id,reachable.size) }\n }\n",
+    "gf": "// GraphFrames: HLL sketch riêng cho đúng từng hop, không tự cumulative.\n def gfHopSketch(g: GraphFrame): DataFrame = {\n   val sketches = g.hyperANF.setNHops(3).setLgNomEntries(12)\n     .setUseLocalCheckpoints(true).run()\n   sketches.select(col(\"id\"),\n     hll_sketch_estimate(col(\"hop_3\")).as(\"estimated_hop_3_size\"))\n }\n",
+    "gx_status": "Custom exact-set reference; không có HyperANF builtin",
+    "gf_status": "Native HyperANF-style sketch pipeline",
+    "contract": "So mục tiêu outgoing exactly-k-hop reachable cardinality; exact set và approximate sketch không cùng thuật toán/độ chính xác.",
+    "notes": "Không lấy local exact-set code làm scalable HyperANF equivalent. Muốn approximate equivalent phải truyền HLL state và dùng cùng error settings. Cumulative <=k cần union sketches trước khi estimate.",
+    "sources": [
+      "S02",
+      "S22"
+    ],
+    "gx_metrics": {
+      "sloc": 11,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 1
+    },
+    "gf_metrics": {
+      "sloc": 6,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "embedding",
+    "topic": "10_Thuat_toan_nang_cao",
+    "title": "Random walks và Word2Vec pipeline",
+    "goal": "Biểu diễn node bằng random-walk token sequences rồi huấn luyện embedding.",
+    "gx": "// GraphX: toy driver walks + Spark ML Word2Vec; không native pipeline.\n def gxToyEmbedding(g: GX, spark: SparkSession): DataFrame = {\n   import spark.implicits._\n   require(g.vertices.count() <= 1000L, \"Toy reference only\")\n   val neighbors = g.collectNeighborIds(EdgeDirection.Out).collect().toMap\n   val walks = neighbors.keys.toSeq.sorted.flatMap { start =>\n     (0 until 2).map { rep =>\n       val random = new scala.util.Random(42L + start + rep)\n       var current = start\n       Vector.tabulate(10) { _ =>\n         val token = current.toString\n         val next = neighbors.getOrElse(current,Array.empty[Long])\n         current = if (next.isEmpty || random.nextDouble() < 0.1) start\n           else next(random.nextInt(next.length))\n         token\n       }\n     }\n   }\n   val corpus = spark.sparkContext.parallelize(walks).toDF(\"tokens\")\n   new org.apache.spark.ml.feature.Word2Vec().setInputCol(\"tokens\")\n     .setOutputCol(\"vector\").setVectorSize(16).setMinCount(0).setSeed(42L)\n     .fit(corpus).getVectors\n }\n",
+    "gf": "// GraphFrames: config random walk + model, có temporary batch I/O nếu gọi.\n def gfEmbedding(g: GraphFrame, freshTemporaryPrefix: String): DataFrame = {\n   val walks = new org.graphframes.rw.RandomWalkWithRestart()\n     .setRestartProbability(0.1).setTemporaryPrefix(freshTemporaryPrefix)\n     .setNumWalksPerNode(2).setNumBatches(1).setBatchSize(10)\n     .setUseEdgeDirection(true).setGlobalSeed(42L)\n   g.randomWalksBasedEmbedding.setRandomWalks(walks)\n     .setSequenceModel(Left(new org.apache.spark.ml.feature.Word2Vec()\n       .setVectorSize(16).setMinCount(0).setSeed(42L)))\n     .setAggregateNeighbors(false).setUseEdgeDirections(true).run()\n }\n",
+    "gx_status": "Custom local reference + Spark ML; không builtin GraphX",
+    "gf_status": "GraphFrames pipeline + Spark ML model",
+    "contract": "Cùng pipeline mục tiêu, không đòi sequences, vector basis hoặc isolate/sink policies giống hệt.",
+    "notes": "GX ví dụ collect chỉ cho toy graph; GF có batching và temporary writes. Random sampling, walk restart, isolate handling và training policy phải đồng nhất trước khi benchmark thật. Đây không phải Node2Vec implementation tương đương mặc định.",
+    "sources": [
+      "S04",
+      "S26",
+      "S27"
+    ],
+    "gx_metrics": {
+      "sloc": 22,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 6,
+      "named_var_bindings": 1
+    },
+    "gf_metrics": {
+      "sloc": 10,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "common_tables",
+    "topic": "11_Dung_do_thi_va_execution",
+    "title": "Dựng từ hai bảng đầu vào dùng chung",
+    "goal": "Bắt đầu từ cùng vertices và edges DataFrame có Long IDs, giữ nguyên mọi hàng cạnh.",
+    "gx": "// GraphX: đổi Row sang typed RDD rồi dựng cấu trúc graph.\n// Preconditions: id/src/dst Long nonnull; name String; age Int; amount Double.\ndef gxFromTables(vertices: DataFrame, edges: DataFrame): GX = {\n  val vs = vertices.select(\"id\",\"name\",\"age\").rdd.map { r =>\n    (r.getLong(0),(r.getString(1),r.getInt(2))) }\n  val es = edges.select(\"src\",\"dst\",\"amount\").rdd.map { r =>\n    Edge(r.getLong(0),r.getLong(1),r.getDouble(2)) }\n  Graph(vs,es,(\"unknown\",0))\n}\n",
+    "gf": "// GraphFrames: dùng các bảng trực tiếp; projection chọn cùng thuộc tính.\n// Cùng preconditions và input contract với phía GraphX.\ndef gfFromTables(vertices: DataFrame, edges: DataFrame): GraphFrame =\n  GraphFrame(vertices.select(\"id\",\"name\",\"age\"),\n    edges.select(\"src\",\"dst\",\"amount\"))\n",
+    "gx_status": "DataFrame -> typed RDD -> Graph",
+    "gf_status": "DataFrame -> GraphFrame",
+    "contract": "Input đã kiểm unique/non-null/type và endpoints; giữ isolates, parallel edges và self-loops.",
+    "notes": "Không cast âm thầm hay distinct edges. Mapping String->Long phải làm chung trước nếu muốn so cùng identity. GraphX callback chọn thuộc tính theo vị trí/kiểu; GraphFrames dùng tên cột. Cả hai vẫn là dữ liệu phân tán, không phải adjacency map ở driver. Định nghĩa hàm này chưa thực thi một Spark job.",
+    "sources": [
+      "S01",
+      "S02",
+      "S04",
+      "S05",
+      "S35"
+    ],
+    "gx_metrics": {
+      "sloc": 7,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 2,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 3,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "input_audit",
+    "topic": "11_Dung_do_thi_va_execution",
+    "title": "Kiểm tính hợp lệ trước khi dùng graph",
+    "goal": "Phát hiện duplicate vertex IDs và endpoints thiếu; GraphX kiểm raw input trước constructor.",
+    "gx": "// GraphX: kiểm raw RDD, vì graph constructor có thể thêm default vertices.\n// Long IDs của RDD đã được kiểm nonnull/type trước khi chuyển từ Row.\ndef gxValidateInput(vs: RDD[(VertexId,(String,Int))],\n    es: RDD[Edge[Double]]): Unit = {\n  val ids = vs.keys\n  require(ids.count() == ids.distinct().count(), \"Duplicate vertex ID\")\n  val endpoints = es.flatMap(e => Iterator(e.srcId,e.dstId)).distinct()\n  require(endpoints.subtract(ids).isEmpty(), \"Dangling endpoint\")\n}\n",
+    "gf": "// GraphFrames: constructor không tự gọi validate().\n// Kiểm type/null rõ ràng rồi gọi validation API của phiên bản đã chốt.\ndef gfValidateInput(g: GraphFrame): Unit = {\n  val idType = g.vertices.schema(\"id\").dataType\n  require(idType == org.apache.spark.sql.types.LongType)\n  require(g.edges.schema(\"src\").dataType == idType &&\n    g.edges.schema(\"dst\").dataType == idType)\n  require(g.vertices.filter(col(\"id\").isNull).isEmpty)\n  require(g.edges.filter(col(\"src\").isNull || col(\"dst\").isNull).isEmpty)\n  g.validate()\n}\n",
+    "gx_status": "Custom audit trên raw RDD",
+    "gf_status": "validate() builtin + kiểm type/null",
+    "contract": "Cùng phát hiện duplicate ID và dangling endpoints, cho phép vertex isolate và cạnh song song.",
+    "notes": "validate có actions và có quản lý persist/unpersist trong source v0.12.3; không phải constructor miễn phí. Không đặt audit trong timer thuật toán. Không chỉ kiểm GraphX sau dựng graph: endpoint thiếu có thể đã được bổ sung default attribute, còn duplicate input có thể đã bị hợp nhất. Helper chỉ kiểm topology/ID, chưa kiểm name/age/amount hợp lệ nghiệp vụ.",
+    "sources": [
+      "S01",
+      "S02",
+      "S04",
+      "S33"
+    ],
+    "gx_metrics": {
+      "sloc": 7,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 2,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 9,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "edge_only",
+    "topic": "11_Dung_do_thi_va_execution",
+    "title": "Dựng graph khi chỉ có bảng edges",
+    "goal": "Suy tập vertex IDs từ endpoints khi không có bảng vertices riêng.",
+    "gx": "// GraphX: fromEdges suy vertices, gán Unit làm thuộc tính mặc định.\ndef gxOnlyEdges(edges: DataFrame): Graph[Unit,Double] = {\n  val es = edges.select(\"src\",\"dst\",\"amount\").rdd.map(r =>\n    Edge(r.getLong(0),r.getLong(1),r.getDouble(2)))\n  Graph.fromEdges(es, ())\n}\n",
+    "gf": "// GraphFrames: fromEdges suy union(src,dst).distinct() thành id.\n// v0.12.3 persist vertices; caller cần unpersist khi dùng xong.\ndef gfOnlyEdges(edges: DataFrame): GraphFrame =\n  GraphFrame.fromEdges(edges.select(\"src\",\"dst\",\"amount\"))\n",
+    "gx_status": "Graph.fromEdges builtin",
+    "gf_status": "GraphFrame.fromEdges builtin",
+    "contract": "Tập vertices chỉ là union endpoints; so ID và edge bag, không đòi vertex attributes giống schema.",
+    "notes": "Account không có giao dịch không xuất hiện khi chỉ suy từ edges. Muốn giữ isolates và name/age phải cấp vertices tường minh. Đây là lựa chọn mô hình dữ liệu, không phải tối ưu miễn phí. GraphFrames fromEdges có distinct và persist, còn GraphFrame(v,e) chỉ kiểm các tên cột bắt buộc ở constructor.",
+    "sources": [
+      "S01",
+      "S02",
+      "S04",
+      "S05"
+    ],
+    "gx_metrics": {
+      "sloc": 5,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 2,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 0,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "transaction_multigraph",
+    "topic": "11_Dung_do_thi_va_execution",
+    "title": "Cạnh song song self loop và vertex isolate",
+    "goal": "Giữ nguyên bốn giao dịch đồ chơi, gồm hai cạnh 1->2, một self-loop 2->2 và isolate 4.",
+    "gx": "// GraphX: không groupEdges nếu mỗi hàng là một giao dịch riêng.\ndef gxTransactions(sc: SparkContext): GX = {\n  val vs = sc.parallelize(Seq((1L,(\"A\",30)),(2L,(\"B\",30)),\n    (3L,(\"C\",30)),(4L,(\"Isolate\",30))))\n  val es = sc.parallelize(Seq(Edge(1L,2L,10.0),Edge(1L,2L,20.0),\n    Edge(2L,2L,5.0),Edge(2L,3L,7.0)))\n  Graph(vs,es,(\"unknown\",0))\n}\n",
+    "gf": "// GraphFrames: giữ edge rows, không distinct theo src/dst.\ndef gfTransactions(spark: SparkSession): GraphFrame = {\n  import spark.implicits._\n  val vs = Seq((1L,\"A\",30),(2L,\"B\",30),(3L,\"C\",30),\n    (4L,\"Isolate\",30)).toDF(\"id\",\"name\",\"age\")\n  val es = Seq((1L,2L,10.0),(1L,2L,20.0),(2L,2L,5.0),\n    (2L,3L,7.0)).toDF(\"src\",\"dst\",\"amount\")\n  GraphFrame(vs,es)\n}\n",
+    "gx_status": "Property multigraph",
+    "gf_status": "Bag of edge rows biểu diễn multigraph",
+    "contract": "V=4 E=4 theo định nghĩa toy; số này được tính tay để giải thích, không phải output đã chạy.",
+    "notes": "Kỳ vọng tính tay sau zero-fill: id1 (in,out,total)=(0,2,2); id2=(3,2,5); id3=(1,0,1); id4=(0,0,0). Self-loop cộng 1 vào in và 1 vào out. Total degree đếm đầu mút cạnh, không đếm unique counterparties hoặc tổng amount. Khi cần trace giao dịch thật, giữ transaction ID trong edge attributes/cột.",
+    "sources": [
+      "S01",
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "gx_metrics": {
+      "sloc": 7,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 2,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 8,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 2,
+      "named_var_bindings": 0
+    }
+  },
+  {
+    "key": "materialize_values",
+    "topic": "11_Dung_do_thi_va_execution",
+    "title": "Từ lazy computation tới action đọc kết quả",
+    "goal": "Tổng amount tới từng destination, rồi sum các giá trị đó về driver để tiêu thụ output.",
+    "gx": "// GraphX: tạo message pipeline, in lineage rồi action sum.\ndef gxConsumeIncoming(g: GX): Double = {\n  val incoming = g.aggregateMessages[Double](\n    ctx => ctx.sendToDst(ctx.attr), _ + _,\n    new org.apache.spark.graphx.TripletFields(false,false,true))\n  println(incoming.toDebugString)\n  incoming.map { case (_,amount) => amount }.sum()\n}\n",
+    "gf": "// GraphFrames: logical expressions -> physical plan -> action.\ndef gfConsumeIncoming(g: GraphFrame): Double = {\n  import org.graphframes.lib.{AggregateMessages => AM}\n  val incoming = g.aggregateMessages\n    .sendToDst(AM.edge(\"amount\"))\n    .agg(sum(AM.msg).as(\"incoming_amount\"))\n  incoming.explain(\"formatted\")\n  incoming.agg(coalesce(sum(\"incoming_amount\"),lit(0.0)).as(\"total\"))\n    .first().getDouble(0)\n}\n",
+    "gx_status": "RDD lineage và action",
+    "gf_status": "SQL physical plan và action",
+    "contract": "Cùng edge amount hữu hạn không-null; tổng theo Double có thể khác thứ tự cộng. Không đo thời gian.",
+    "notes": "sum tiêu thụ amount thay vì chỉ đếm số hàng; count có thể không buộc đánh giá mọi output attribute. Giá trị tổng chỉ là sanity check, không chứng minh kết quả từng ID giống nhau. explain không thực thi toàn bộ workload; AQE có thể đổi plan khi chạy. TripletFields không yêu cầu src/dst attributes khi message chỉ dùng edge amount. Cơ chế tối ưu không phải số benchmark.",
+    "sources": [
+      "S02",
+      "S04",
+      "S08",
+      "S31",
+      "S32",
+      "S34",
+      "S35"
+    ],
+    "gx_metrics": {
+      "sloc": 7,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    },
+    "gf_metrics": {
+      "sloc": 9,
+      "explicit_join_calls": 0,
+      "named_val_bindings": 1,
+      "named_var_bindings": 0
+    }
+  }
+]

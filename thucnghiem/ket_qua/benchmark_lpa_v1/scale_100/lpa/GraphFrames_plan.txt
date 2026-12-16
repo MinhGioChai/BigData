@@ -1,0 +1,21 @@
+InMemoryTableScan [vertex_id#4175L, label#4016L]
+   +- InMemoryRelation [vertex_id#4175L, label#4016L], StorageLevel(disk, memory, deserialized, 1 replicas)
+         +- *(1) Project [id#4014L AS vertex_id#4175L, label#4016L]
+            +- InMemoryTableScan [id#4014L, label#4016L]
+                  +- InMemoryRelation [id#4014L, account_id#4015, label#4016L], StorageLevel(disk, memory, 1 replicas)
+                        +- *(5) Project [attr#4009.id AS id#4014L, attr#4009.account_id AS account_id#4015, graphx_attr#3998.label AS label#4016L]
+                           +- *(5) SortMergeJoin [new_id#4010L], [new_id#3995L], Inner
+                              :- *(2) Sort [new_id#4010L ASC NULLS FIRST], false, 0
+                              :  +- Exchange hashpartitioning(new_id#4010L, 4), ENSURE_REQUIREMENTS, [plan_id=1189]
+                              :     +- *(1) Project [id#0L AS new_id#4010L, struct(id, id#0L, account_id, account_id#1) AS attr#4009]
+                              :        +- *(1) Filter isnotnull(id#0L)
+                              :           +- InMemoryTableScan [account_id#1, id#0L], [isnotnull(id#0L)]
+                              :                 +- InMemoryRelation [id#0L, account_id#1], StorageLevel(disk, memory, deserialized, 1 replicas)
+                              :                       +- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=12]
+                              :                          +- *(1) ColumnarToRow
+                              :                             +- FileScan parquet [id#0L,account_id#1] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/projects/aml-graph-benchmark/data/derived/vertices.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:bigint,account_id:string>
+                              +- *(4) Sort [new_id#3995L ASC NULLS FIRST], false, 0
+                                 +- Exchange hashpartitioning(new_id#3995L, 4), ENSURE_REQUIREMENTS, [plan_id=1198]
+                                    +- *(3) Project [struct(label, _2#3994._1) AS graphx_attr#3998, _1#3993L AS new_id#3995L]
+                                       +- *(3) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#3993L, if (isnull(invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()))) null else named_struct(_1, invoke(knownnotnull(invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()))._1())) AS _2#3994]
+                                          +- Scan[obj#3990]

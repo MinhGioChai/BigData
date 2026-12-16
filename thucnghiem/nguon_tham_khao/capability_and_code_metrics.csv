@@ -1,0 +1,40 @@
+﻿example,notebook,feature,GraphX_status,GraphFrames_status,GX_SLOC,GF_SLOC,GX_explicit_joins,GF_explicit_joins,sources
+construction,00_Khoi_tao_va_kien_truc,Khởi tạo graph từ cùng dữ liệu,API trực tiếp,API trực tiếp,7,8,0,0,S01;S02;S04;S05
+string_ids,00_Khoi_tao_va_kien_truc,String ID và mapping Long,Cần mapping trước khi gọi GraphX,API trực tiếp với String ID,9,6,0,0,S01;S04;S05;S18
+degree,01_Degree_Thuoc_tinh_Triplets,Degree đầy đủ kể cả số 0,API trực tiếp + chuẩn hóa,API trực tiếp + chuẩn hóa,12,9,1,1,S01;S03;S04;S06
+map_vertices,01_Degree_Thuoc_tinh_Triplets,Cập nhật thuộc tính vertex,mapVertices trực tiếp,DataFrame withColumn thay chức năng,2,4,0,0,S02;S04;S06
+map_edges,01_Degree_Thuoc_tinh_Triplets,Cập nhật thuộc tính edge,mapEdges trực tiếp,DataFrame withColumn thay chức năng,2,2,0,0,S02;S04
+triplets,01_Degree_Thuoc_tinh_Triplets,Triplets và mapTriplets,triplets và mapTriplets trực tiếp,triplets trực tiếp + select thay mapTriplets,2,6,0,0,S01;S02;S04
+neighbors,01_Degree_Thuoc_tinh_Triplets,Lấy hàng xóm có thuộc tính,collectNeighbors trực tiếp,Viết lại bằng DataFrame join/groupBy,2,6,0,1,S03;S04
+subgraph,02_Cau_truc_va_ham_thieu_ten,Lọc subgraph,subgraph trực tiếp,filterVertices và filterEdges trực tiếp,3,2,0,0,S02;S04;S06
+reverse,02_Cau_truc_va_ham_thieu_ten,Đảo chiều graph,reverse trực tiếp,asReversed trực tiếp,1,1,0,0,S02;S04;S19
+group_edges,02_Cau_truc_va_ham_thieu_ten,Gộp cạnh song song,groupEdges trực tiếp sau partitionBy,Viết lại bằng groupBy/agg,2,5,0,0,S02;S04
+mask,02_Cau_truc_va_ham_thieu_ten,Giao cấu trúc graph bằng mask,mask trực tiếp,Viết lại bằng DataFrame semi joins,1,8,0,4,S02;S04
+join_vertices,02_Cau_truc_va_ham_thieu_ten,Join bảng bổ sung vào vertex,joinVertices trực tiếp,DataFrame join thay chức năng,2,6,0,1,S02;S04;S08
+aggregate,03_AggregateMessages,Tổng amount vào mỗi vertex,aggregateMessages trực tiếp,aggregateMessages trực tiếp,2,5,0,0,S01;S02;S08
+pregel,04_Pregel_va_lap,Pregel tìm weighted shortest distance,Pregel callback API,Pregel relational Column API,10,12,0,0,S01;S09;S10;S30
+pagerank,05_Thuat_toan_builtin,Built-in PageRank,API builtin Spark GraphX,API builtin wrapper bundled GraphX,1,2,0,0,S03;S12
+cc,05_Thuat_toan_builtin,Connected Components,Builtin GraphX,Builtin native hoặc chọn graphx backend,1,3,0,0,S03;S13
+scc,05_Thuat_toan_builtin,Strongly Connected Components,Builtin GraphX,Builtin wrapper bundled GraphX,1,2,0,0,S03;S17
+lpa,05_Thuat_toan_builtin,Label Propagation,Builtin GraphX lib,Builtin native hoặc bundled graphx,2,2,0,0,S03;S14
+triangles,05_Thuat_toan_builtin,Triangle count khác directed motif,Builtin GraphX,Builtin native exact hoặc approximate theo version,2,2,0,0,S01;S16
+landmarks,05_Thuat_toan_builtin,Khoảng cách tới landmarks,Builtin ShortestPaths,Builtin có backend lựa chọn,2,2,0,0,S03;S15
+motif,06_Motif_DSL_va_RDD_Joins,Motif ba node,Không có motif DSL; RDD implementation,find DSL trực tiếp,11,7,2,0,S02;S07
+bfs,07_BFS_va_duong_di,Mọi đường ngắn nhất giữa hai ID,Custom BFS bằng edge RDD,bfs trực tiếp,18,3,1,0,S03;S11
+all_paths,07_BFS_va_duong_di,Mọi simple path có giới hạn,Custom bounded path enumeration,allPaths trực tiếp,14,4,1,0,S04;S19
+partition,08_Phan_vung_Cache_Execution,Phân vùng representation,PartitionStrategy trực tiếp,"DataFrame repartition thay knob, không cùng layout",2,3,0,0,S01;S02;S29
+cache,08_Phan_vung_Cache_Execution,Cache và materialization,cache/persist/unpersist trực tiếp,cache/persist/unpersist trực tiếp,5,5,0,0,S02;S04;S08;S09
+plans,08_Phan_vung_Cache_Execution,Xem lineage và physical plan,RDD lineage + Spark UI,DataFrame explain + Spark UI,2,2,0,0,S01;S04;S28
+conversion,09_ID_Conversion_va_namespace,Chuyển đổi và namespace fork,Adapter explicit sang Spark GraphX,Conversion trực tiếp sang bundled GraphX,6,1,0,0,S04;S18
+kcore,10_Thuat_toan_nang_cao,K-core khi một bên thiếu builtin,Custom degree peeling cho fixed k,Native kCore decomposition rồi filter,18,7,0,0,S02;S20
+mis,10_Thuat_toan_nang_cao,Maximal Independent Set,"Custom greedy local reference, chỉ toy graph",Native randomized MIS,13,2,0,0,S21;S02
+pic,10_Thuat_toan_nang_cao,Power Iteration Clustering qua thư viện khác,Không builtin GraphX; gọi Spark MLlib bên ngoài,GraphFrames wrapper tới Spark ML,5,2,0,0,S04;S24
+svd,10_Thuat_toan_nang_cao,SVD++ có ở cả hai API,Spark GraphX builtin experimental,GraphFrames wrapper experimental,5,8,0,0,S03;S25
+cycles,10_Thuat_toan_nang_cao,Directed cycles có giới hạn,Custom bounded enumeration,Native detectingCycles,17,2,1,0,S04;S23
+hyperanf,10_Thuat_toan_nang_cao,Exact reachability thay cho sketch xấp xỉ,Custom exact-set reference; không có HyperANF builtin,Native HyperANF-style sketch pipeline,11,6,0,0,S02;S22
+embedding,10_Thuat_toan_nang_cao,Random walks và Word2Vec pipeline,Custom local reference + Spark ML; không builtin GraphX,GraphFrames pipeline + Spark ML model,22,10,0,0,S04;S26;S27
+common_tables,11_Dung_do_thi_va_execution,Dựng từ hai bảng đầu vào dùng chung,DataFrame -> typed RDD -> Graph,DataFrame -> GraphFrame,7,3,0,0,S01;S02;S04;S05;S35
+input_audit,11_Dung_do_thi_va_execution,Kiểm tính hợp lệ trước khi dùng graph,Custom audit trên raw RDD,validate() builtin + kiểm type/null,7,9,0,0,S01;S02;S04;S33
+edge_only,11_Dung_do_thi_va_execution,Dựng graph khi chỉ có bảng edges,Graph.fromEdges builtin,GraphFrame.fromEdges builtin,5,2,0,0,S01;S02;S04;S05
+transaction_multigraph,11_Dung_do_thi_va_execution,Cạnh song song self loop và vertex isolate,Property multigraph,Bag of edge rows biểu diễn multigraph,7,8,0,0,S01;S03;S04;S06
+materialize_values,11_Dung_do_thi_va_execution,Từ lazy computation tới action đọc kết quả,RDD lineage và action,SQL physical plan và action,7,9,0,0,S02;S04;S08;S31;S32;S34;S35

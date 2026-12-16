@@ -92,3 +92,7 @@ g_agg = GraphFrame(v, spark.read.parquet("data/processed/edges_agg.parquet"))  #
 | Weakly connected components | 21,785; giant component = 88.0 % of vertices, 99.8 % of laundering accounts |
 | Distinct 3-cycles with every hop > 10 k USD | 16, of which 14 are fully laundering |
 | CYCLE ground-truth patterns that are 3-hop (with all hops > 10 k) | 9 (6) of 54 |
+
+## Thực nghiệm Scala GraphX và GraphFrames
+
+Xem [thucnghiem/README.md](thucnghiem/README.md) để đối chiếu API Scala, kết quả đầu ra/correctness và runtime trên IBM AML. Thư mục có notebook giải thích, mã workload và các CSV/JSON/plan của study đã lưu. Phạm vi timer, backend thuật toán và trạng thái notebook được ghi rõ trong tài liệu.
