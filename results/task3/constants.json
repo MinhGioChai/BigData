@@ -1,0 +1,14 @@
+{
+  "N": 4487124,
+  "n_laund": 5166,
+  "n_cycle_edges": 287,
+  "n_cycle_patterns": 54,
+  "n_cycle_patterns_ts_distinct": 54,
+  "n_cycle_patterns_strict_time_valid": 49,
+  "n_cycle_patterns_eligible_k2_12": 49,
+  "n_vertices": 422734,
+  "n_vertices_pruned": 35615,
+  "account_base_rate": 0.015037825204502121,
+  "edge_base_rate": 0.0011512942365755883,
+  "cycle_base_rate": 6.396079092086601e-05
+}
