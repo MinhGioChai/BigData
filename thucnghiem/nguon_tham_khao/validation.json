@@ -1,0 +1,30 @@
+{
+  "notebook_structure": "PASS",
+  "notebooks": 12,
+  "paired_examples": 39,
+  "kernel_execution": "NOT_EXECUTED",
+  "spark_jobs": "NOT_EXECUTED",
+  "scala_typecheck": "PASS",
+  "new_benchmarks": 0,
+  "existing_runtime_analysis": "sources/runtime_analysis.json",
+  "scala_compiler": "2.13.18 existing runtime",
+  "scala_file_sha256": {
+    "00_Khoi_tao_va_kien_truc.scala": "1397ad306b7d33e795fb4aeeca8bb9a5c2681ff9d11362dc3d4eb74edc2ed179",
+    "01_Degree_Thuoc_tinh_Triplets.scala": "47f422f26d8ceca827652635b99cc251766211fd4464c9c6df1aa777fbb4cbd7",
+    "02_Cau_truc_va_ham_thieu_ten.scala": "05f30cd68c660cf59f94eca286102bf5b38ae43246022166eafdbf77eaad16e3",
+    "03_AggregateMessages.scala": "be7829f1291606343a2a811fe92b2128d1150a1c53c777d5f4d242ff3b0dc619",
+    "04_Pregel_va_lap.scala": "60cdfd3fe886a8d62367d4ef83567add1d8a10aaa5b1b3e0ca7a00602046a95f",
+    "05_Thuat_toan_builtin.scala": "2ce9beb3991c4dc6bbb8dd46dada03070af75e396fb5ef7fa14ff72c0f64cc3b",
+    "06_Motif_DSL_va_RDD_Joins.scala": "16d8d78ab85f049130c0894cedf04b6843b24ac7abcd01128c20242dbbb2b9cd",
+    "07_BFS_va_duong_di.scala": "81ee9056823f28d10a568b7e9889b3596ff59d6e425a7a4cb001e26b7b8848b8",
+    "08_Phan_vung_Cache_Execution.scala": "5caf1bd95dcb2bb6b8a8cd959e380527f61f6e3cb6f6a8866b5e266168c5e459",
+    "09_ID_Conversion_va_namespace.scala": "b5643b06cd393df288b6c0dadfc9786df0d6dcd8622c56a3865907b21f864c02",
+    "10_Thuat_toan_nang_cao.scala": "daa64b9b0dfed74cb85baa16b8542237e47a23e92d122813581f88859a70cef2",
+    "11_Dung_do_thi_va_execution.scala": "619c29174f0e4265e3eabe7c8b879ae012e44989e343b064dad5457620f96ddc"
+  },
+  "extra_existing_dependencies_for_optional_ml_examples": [
+    "C:/tools/spark/jars/spark-mllib_2.13-4.2.0.jar",
+    "C:/tools/spark/jars/spark-mllib-local_2.13-4.2.0.jar"
+  ],
+  "typecheck_reuse": "All companion Scala source hashes unchanged; markdown-only update"
+}

@@ -1,0 +1,27 @@
+InMemoryTableScan [vertex_id#208453L, degree#208454L]
+   +- InMemoryRelation [vertex_id#208453L, degree#208454L], StorageLevel(disk, memory, deserialized, 1 replicas)
+         +- *(4) Project [id#0L AS vertex_id#208453L, coalesce(cast(degree#208450 as bigint), 0) AS degree#208454L]
+            +- *(4) SortMergeJoin [id#0L], [id#208449L], LeftOuter
+               :- *(1) Sort [id#0L ASC NULLS FIRST], false, 0
+               :  +- Exchange hashpartitioning(id#0L, 4), ENSURE_REQUIREMENTS, [plan_id=219411]
+               :     +- InMemoryTableScan [id#0L]
+               :           +- InMemoryRelation [id#0L, account_id#1], StorageLevel(disk, memory, deserialized, 1 replicas)
+               :                 +- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=12]
+               :                    +- *(1) ColumnarToRow
+               :                       +- FileScan parquet [id#0L,account_id#1] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/projects/aml-graph-benchmark/data/derived/vertices.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:bigint,account_id:string>
+               +- *(3) Sort [id#208449L ASC NULLS FIRST], false, 0
+                  +- *(3) HashAggregate(keys=[id#208449L], functions=[count(1)], output=[id#208449L, degree#208450])
+                     +- Exchange hashpartitioning(id#208449L, 4), ENSURE_REQUIREMENTS, [plan_id=219425]
+                        +- *(2) HashAggregate(keys=[id#208449L], functions=[partial_count(1)], output=[id#208449L, count#208561L])
+                           +- *(2) Filter isnotnull(id#208449L)
+                              +- *(2) Generate explode(array(src#82L, dst#83L)), false, [id#208449L]
+                                 +- InMemoryTableScan [src#82L, dst#83L]
+                                       +- InMemoryRelation [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                             +- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=213958]
+                                                +- *(1) Project [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91]
+                                                   +- *(1) Filter (isnotnull(_bucket#95L) AND (_bucket#95L < 1000000))
+                                                      +- InMemoryTableScan [_bucket#95L, amount#84, dst#83L, is_laundering#91, src#82L, timestamp#85], [isnotnull(_bucket#95L), (_bucket#95L < 1000000)]
+                                                            +- InMemoryRelation [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91, _bucket#95L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                                                  +- *(1) Project [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91, pmod(xxhash64(20261022, struct(amount, amount#84, amount_paid, amount_paid#86, amount_received, amount_received#88, dst, dst#83L, is_laundering, is_laundering#91, pattern_id, pattern_id#92, pattern_type, pattern_type#93, payment_currency, payment_currency#87, payment_format, payment_format#90, receiving_currency, receiving_currency#89, src, src#82L, timestamp, timestamp#85), 42), 1000000) AS _bucket#95L]
+                                                                     +- *(1) ColumnarToRow
+                                                                        +- FileScan parquet [src#82L,dst#83L,amount#84,timestamp#85,amount_paid#86,payment_currency#87,amount_received#88,receiving_currency#89,payment_format#90,is_laundering#91,pattern_id#92,pattern_type#93] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/projects/aml-graph-benchmark/data/derived/edges.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<src:bigint,dst:bigint,amount:double,timestamp:timestamp_ntz,amount_paid:double,payment_cur...

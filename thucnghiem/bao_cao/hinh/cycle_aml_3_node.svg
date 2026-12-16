@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="484.41082pt" height="497.219063pt" viewBox="0 0 484.41082 497.219063" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T10:49:39.152850</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 497.219063 
+L 484.41082 497.219063 
+L 484.41082 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 202.829413 191.244917 
+Q 170.200383 237.685375 143.555035 284.223955 
+" clip-path="url(#pddaa92aede)" style="fill: none; stroke: #2563eb; stroke-width: 2.8; stroke-linecap: round"/>
+    <path d="M 151.745908 278.773304 
+L 143.555035 284.223955 
+L 144.109038 274.400866 
+z
+" clip-path="url(#pddaa92aede)" style="fill: #2563eb; stroke: #2563eb; stroke-width: 2.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 176.561951 350.00982 
+Q 242.204933 353.287762 304.721315 350.165995 
+" clip-path="url(#pddaa92aede)" style="fill: none; stroke: #2563eb; stroke-width: 2.8; stroke-linecap: round"/>
+    <path d="M 295.712825 346.210353 
+L 304.721315 350.165995 
+L 296.151707 354.999402 
+z
+" clip-path="url(#pddaa92aede)" style="fill: #2563eb; stroke: #2563eb; stroke-width: 2.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 342.410825 286.939978 
+Q 314.210002 237.684692 283.38063 193.805723 
+" clip-path="url(#pddaa92aede)" style="fill: none; stroke: #2563eb; stroke-width: 2.8; stroke-linecap: round"/>
+    <path d="M 284.839439 203.535671 
+L 283.38063 193.805723 
+L 292.039873 198.476644 
+z
+" clip-path="url(#pddaa92aede)" style="fill: #2563eb; stroke: #2563eb; stroke-width: 2.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 242.20541 192.780131 
+C 256.660544 192.780131 270.525579 187.037045 280.746902 176.815722 
+C 290.968226 166.594398 296.711311 152.729363 296.711311 138.274229 
+C 296.711311 123.819095 290.968226 109.95406 280.746902 99.732736 
+C 270.525579 89.511413 256.660544 83.768327 242.20541 83.768327 
+C 227.750276 83.768327 213.885241 89.511413 203.663917 99.732736 
+C 193.442594 109.95406 187.699508 123.819095 187.699508 138.274229 
+C 187.699508 152.729363 193.442594 166.594398 203.663917 176.815722 
+C 213.885241 187.037045 227.750276 192.780131 242.20541 192.780131 
+z
+" clip-path="url(#pddaa92aede)" style="fill: #eef5ff; stroke: #2563eb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 110.75 399.581934 
+C 125.205134 399.581934 139.070169 393.838848 149.291493 383.617525 
+C 159.512816 373.396202 165.255902 359.531166 165.255902 345.076032 
+C 165.255902 330.620898 159.512816 316.755863 149.291493 306.53454 
+C 139.070169 296.313216 125.205134 290.570131 110.75 290.570131 
+C 96.294866 290.570131 82.429831 296.313216 72.208507 306.53454 
+C 61.987184 316.755863 56.244098 330.620898 56.244098 345.076032 
+C 56.244098 359.531166 61.987184 373.396202 72.208507 383.617525 
+C 82.429831 393.838848 96.294866 399.581934 110.75 399.581934 
+z
+" clip-path="url(#pddaa92aede)" style="fill: #eef5ff; stroke: #2563eb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 373.66082 399.581934 
+C 388.115954 399.581934 401.980989 393.838848 412.202312 383.617525 
+C 422.423636 373.396202 428.166721 359.531166 428.166721 345.076032 
+C 428.166721 330.620898 422.423636 316.755863 412.202312 306.53454 
+C 401.980989 296.313216 388.115954 290.570131 373.66082 290.570131 
+C 359.205686 290.570131 345.34065 296.313216 335.119327 306.53454 
+C 324.898004 316.755863 319.154918 330.620898 319.154918 345.076032 
+C 319.154918 359.531166 324.898004 373.396202 335.119327 383.617525 
+C 345.34065 393.838848 359.205686 399.581934 373.66082 399.581934 
+z
+" clip-path="url(#pddaa92aede)" style="fill: #eef5ff; stroke: #2563eb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17212b" x="242.20541" y="113.833163" transform="rotate(-0 242.20541 113.833163)">A</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17212b" x="242.20541" y="141.506536" transform="rotate(-0 242.20541 141.506536)">119_811C597B0</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17212b" x="242.20541" y="169.530951" transform="rotate(-0 242.20541 169.530951)">Partnership</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17212b" x="110.75" y="320.634967" transform="rotate(-0 110.75 320.634967)">B</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17212b" x="110.75" y="348.30834" transform="rotate(-0 110.75 348.30834)">48309_811C599A0</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17212b" x="110.75" y="376.332754" transform="rotate(-0 110.75 376.332754)">Sole Proprietorship</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17212b" x="373.66082" y="320.634967" transform="rotate(-0 373.66082 320.634967)">C</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17212b" x="373.66082" y="348.30834" transform="rotate(-0 373.66082 348.30834)">150240_812D22980</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17212b" x="373.66082" y="376.332754" transform="rotate(-0 373.66082 376.332754)">Corporation</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #17212b" x="242.20541" y="26.087344" transform="rotate(-0 242.20541 26.087344)">Một vòng giao dịch A → B → C → A trong kết quả AML</text>
+   </g>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #4b5563" transform="translate(89.755254 459.364781)">Nguồn: results/task3_cycles.csv, phân tích GraphFrames của nhóm.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #4b5563" transform="translate(42.186035 470.977312)">motif_rows=36; fully_laundering=1; time_ordered=1. Mũi tên biểu diễn hướng giao dịch.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #4b5563" transform="translate(55.065175 482.387344)">Hình minh họa topology; không gán số tiền từng cạnh từ giá trị tổng hợp của vòng.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pddaa92aede">
+   <rect x="12.96" y="42.087344" width="458.49082" height="391.16"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,187 @@
+{
+  "S01": {
+    "title": "Spark GraphX programming guide 4.2.0",
+    "url": "https://spark.apache.org/docs/4.2.0/graphx-programming-guide.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S02": {
+    "title": "Spark Graph API 4.2.0",
+    "url": "https://spark.apache.org/docs/4.2.0/api/scala/org/apache/spark/graphx/Graph.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S03": {
+    "title": "Spark GraphOps API 4.2.0",
+    "url": "https://spark.apache.org/docs/4.2.0/api/scala/org/apache/spark/graphx/GraphOps.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S04": {
+    "title": "GraphFrames GraphFrame source v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/GraphFrame.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S05": {
+    "title": "GraphFrames creating graphs",
+    "url": "https://graphframes.io/04-user-guide/01-creating-graphframes.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S06": {
+    "title": "GraphFrames basic operations",
+    "url": "https://graphframes.io/04-user-guide/02-basic-operations.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S07": {
+    "title": "GraphFrames motif DSL",
+    "url": "https://graphframes.io/04-user-guide/04-motif-finding.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S08": {
+    "title": "GraphFrames message passing",
+    "url": "https://graphframes.io/04-user-guide/09-aggregate-messages.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S09": {
+    "title": "GraphFrames Pregel",
+    "url": "https://graphframes.io/04-user-guide/10-pregel.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S10": {
+    "title": "GraphFrames Pregel source v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/Pregel.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S11": {
+    "title": "GraphFrames BFS source v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/BFS.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S12": {
+    "title": "GraphFrames PageRank v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/PageRank.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S13": {
+    "title": "GraphFrames CC v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/ConnectedComponents.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S14": {
+    "title": "GraphFrames LPA v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/LabelPropagation.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S15": {
+    "title": "GraphFrames ShortestPaths v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/ShortestPaths.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S16": {
+    "title": "GraphFrames TriangleCount v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/TriangleCount.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S17": {
+    "title": "GraphFrames SCC v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/StronglyConnectedComponents.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S18": {
+    "title": "GraphFrames graph conversions",
+    "url": "https://graphframes.io/04-user-guide/12-graphx-conversion.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S19": {
+    "title": "GraphFrames Scala API",
+    "url": "https://graphframes.io/api/scaladoc/org/graphframes/GraphFrame.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S20": {
+    "title": "GraphFrames KCore v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/KCore.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S21": {
+    "title": "GraphFrames MIS v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/MaximalIndependentSet.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S22": {
+    "title": "GraphFrames HyperANF v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/HyperANF.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S23": {
+    "title": "GraphFrames cycles v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/DetectingCycles.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S24": {
+    "title": "Spark ML PowerIterationClustering 4.2.0",
+    "url": "https://spark.apache.org/docs/4.2.0/api/scala/org/apache/spark/ml/clustering/PowerIterationClustering.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S25": {
+    "title": "GraphFrames SVDPlusPlus v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/SVDPlusPlus.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S26": {
+    "title": "GraphFrames random walk embeddings v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/embeddings/RandomWalkEmbeddings.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S27": {
+    "title": "GraphFrames random walks v0.12.3",
+    "url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/rw/RandomWalkBase.scala",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S28": {
+    "title": "GraphFrames internal architecture",
+    "url": "https://graphframes.io/01-about/02-architecture.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S29": {
+    "title": "Spark PartitionStrategy API 4.2.0",
+    "url": "https://spark.apache.org/docs/4.2.0/api/scala/org/apache/spark/graphx/PartitionStrategy.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S30": {
+    "title": "Spark Pregel API 4.2.0",
+    "url": "https://spark.apache.org/docs/4.2.0/api/scala/org/apache/spark/graphx/Pregel$.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S31": {
+    "title": "Spark SQL performance tuning 4.2.0",
+    "url": "https://spark.apache.org/docs/4.2.0/sql-performance-tuning.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S32": {
+    "title": "Spark RDD programming guide 4.2.0",
+    "url": "https://spark.apache.org/docs/4.2.0/rdd-programming-guide.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S33": {
+    "title": "Spark VertexRDD API 4.2.0",
+    "url": "https://spark.apache.org/docs/4.2.0/api/scala/org/apache/spark/graphx/VertexRDD.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S34": {
+    "title": "Spark TripletFields API 4.2.0",
+    "url": "https://spark.apache.org/docs/4.2.0/api/scala/org/apache/spark/graphx/TripletFields.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S35": {
+    "title": "Spark SQL and DataFrames guide 4.2.0",
+    "url": "https://spark.apache.org/docs/4.2.0/sql-programming-guide.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S36": {
+    "title": "GraphFrames reserved columns",
+    "url": "https://graphframes.io/04-user-guide/14-special-columns.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  },
+  "S37": {
+    "title": "Spark monitoring and instrumentation 4.2.0",
+    "url": "https://spark.apache.org/docs/4.2.0/monitoring.html",
+    "accessed_during": "2026-10-26 to 2026-10-27"
+  }
+}

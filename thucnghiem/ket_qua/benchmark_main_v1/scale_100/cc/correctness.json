@@ -1,0 +1,11 @@
+{
+  "largest_component_vertices": 372089,
+  "canonical_membership_differences": 0,
+  "graphframes_backend": "GraphFrames_two_phase_local_checkpoints_interval_2_broadcast_1000000",
+  "components": 21785,
+  "status": "PASS",
+  "edges": 647939,
+  "vertices": 422734,
+  "task": "cc",
+  "scale_percent": 100
+}

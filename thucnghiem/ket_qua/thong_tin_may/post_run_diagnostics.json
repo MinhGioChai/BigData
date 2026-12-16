@@ -1,0 +1,6 @@
+{
+  "MainLogErrorCount": 1,
+  "ControlLogErrorCount": 0,
+  "MainTimedFailures": 0,
+  "Interpretation": "One asynchronous RDD cleanup diagnostic in main; no timed trial failed; independent and fresh-JVM CC comparison passed. No root-cause fix claimed."
+}

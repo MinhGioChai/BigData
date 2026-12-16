@@ -1,0 +1,68 @@
+InMemoryTableScan [a#243908L, b#243909L, c#243910L, transaction_triplets#243914L]
+   +- InMemoryRelation [a#243908L, b#243909L, c#243910L, transaction_triplets#243914L], StorageLevel(disk, memory, deserialized, 1 replicas)
+         +- *(12) HashAggregate(keys=[a#243908L, b#243909L, c#243910L], functions=[count(1)], output=[a#243908L, b#243909L, c#243910L, transaction_triplets#243914L])
+            +- *(12) HashAggregate(keys=[a#243908L, b#243909L, c#243910L], functions=[partial_count(1)], output=[a#243908L, b#243909L, c#243910L, count#244260L])
+               +- *(12) Project [_extract_id#244143L AS a#243908L, _extract_id#244142L AS b#243909L, _extract_id#244137L AS c#243910L]
+                  +- *(12) SortMergeJoin [_extract_id#244137L, _extract_id#244143L], [_extract_src#244129L, _extract_dst#244130L], Inner
+                     :- *(9) Sort [_extract_id#244137L ASC NULLS FIRST, _extract_id#244143L ASC NULLS FIRST], false, 0
+                     :  +- Exchange hashpartitioning(_extract_id#244137L, _extract_id#244143L, 4), ENSURE_REQUIREMENTS, [plan_id=261686]
+                     :     +- *(8) Project [_extract_id#244143L, _extract_id#244142L, _extract_id#244137L]
+                     :        +- *(8) BroadcastHashJoin [_extract_dst#244145L], [_extract_id#244137L], Inner, BuildRight, ((_extract_id#244143L < _extract_id#244137L) AND NOT (_extract_id#244142L = _extract_id#244137L)), false, false
+                     :           :- *(8) Project [_extract_id#244143L, _extract_id#244142L, _extract_dst#244145L]
+                     :           :  +- *(8) SortMergeJoin [_extract_id#244142L], [_extract_src#244146L], Inner, (_extract_id#244143L < _extract_dst#244145L)
+                     :           :     :- *(4) Sort [_extract_id#244142L ASC NULLS FIRST], false, 0
+                     :           :     :  +- Exchange hashpartitioning(_extract_id#244142L, 4), ENSURE_REQUIREMENTS, [plan_id=261638]
+                     :           :     :     +- *(3) Project [_extract_id#244143L, _extract_id#244142L]
+                     :           :     :        +- *(3) BroadcastHashJoin [_extract_dst#244150L], [_extract_id#244142L], Inner, BuildRight, (_extract_id#244143L < _extract_id#244142L), false, false
+                     :           :     :           :- *(3) Project [_extract_dst#244150L, _extract_id#244143L]
+                     :           :     :           :  +- *(3) BroadcastHashJoin [_extract_src#244151L], [_extract_id#244143L], Inner, BuildRight, (_extract_id#244143L < _extract_dst#244150L), false, false
+                     :           :     :           :     :- *(3) Project [dst#83L AS _extract_dst#244150L, src#82L AS _extract_src#244151L]
+                     :           :     :           :     :  +- *(3) Filter ((((isnotnull(amount#84) AND isnotnull(src#82L)) AND isnotnull(dst#83L)) AND (amount#84 > 10000.0)) AND NOT (src#82L = dst#83L))
+                     :           :     :           :     :     +- InMemoryTableScan [amount#84, dst#83L, src#82L], [isnotnull(amount#84), isnotnull(src#82L), isnotnull(dst#83L), (amount#84 > 10000.0), NOT (src#82L = dst#83L)]
+                     :           :     :           :     :           +- InMemoryRelation [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91], StorageLevel(disk, memory, deserialized, 1 replicas)
+                     :           :     :           :     :                 +- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=213958]
+                     :           :     :           :     :                    +- *(1) Project [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91]
+                     :           :     :           :     :                       +- *(1) Filter (isnotnull(_bucket#95L) AND (_bucket#95L < 1000000))
+                     :           :     :           :     :                          +- InMemoryTableScan [_bucket#95L, amount#84, dst#83L, is_laundering#91, src#82L, timestamp#85], [isnotnull(_bucket#95L), (_bucket#95L < 1000000)]
+                     :           :     :           :     :                                +- InMemoryRelation [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91, _bucket#95L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                     :           :     :           :     :                                      +- *(1) Project [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91, pmod(xxhash64(20261022, struct(amount, amount#84, amount_paid, amount_paid#86, amount_received, amount_received#88, dst, dst#83L, is_laundering, is_laundering#91, pattern_id, pattern_id#92, pattern_type, pattern_type#93, payment_currency, payment_currency#87, payment_format, payment_format#90, receiving_currency, receiving_currency#89, src, src#82L, timestamp, timestamp#85), 42), 1000000) AS _bucket#95L]
+                     :           :     :           :     :                                         +- *(1) ColumnarToRow
+                     :           :     :           :     :                                            +- FileScan parquet [src#82L,dst#83L,amount#84,timestamp#85,amount_paid#86,payment_currency#87,amount_received#88,receiving_currency#89,payment_format#90,is_laundering#91,pattern_id#92,pattern_type#93] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/projects/aml-graph-benchmark/data/derived/edges.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<src:bigint,dst:bigint,amount:double,timestamp:timestamp_ntz,amount_paid:double,payment_cur...
+                     :           :     :           :     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=261560]
+                     :           :     :           :        +- *(1) Project [id#0L AS _extract_id#244143L]
+                     :           :     :           :           +- *(1) Filter isnotnull(id#0L)
+                     :           :     :           :              +- InMemoryTableScan [id#0L], [isnotnull(id#0L)]
+                     :           :     :           :                    +- InMemoryRelation [id#0L, account_id#1], StorageLevel(disk, memory, deserialized, 1 replicas)
+                     :           :     :           :                          +- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=12]
+                     :           :     :           :                             +- *(1) ColumnarToRow
+                     :           :     :           :                                +- FileScan parquet [id#0L,account_id#1] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/projects/aml-graph-benchmark/data/derived/vertices.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:bigint,account_id:string>
+                     :           :     :           +- ReusedExchange [_extract_id#244142L], BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=261560]
+                     :           :     +- *(6) Sort [_extract_src#244146L ASC NULLS FIRST], false, 0
+                     :           :        +- Exchange hashpartitioning(_extract_src#244146L, 4), ENSURE_REQUIREMENTS, [plan_id=261582]
+                     :           :           +- *(5) Project [dst#243852L AS _extract_dst#244145L, src#243851L AS _extract_src#244146L]
+                     :           :              +- *(5) Filter ((((isnotnull(amount#243853) AND isnotnull(src#243851L)) AND isnotnull(dst#243852L)) AND (amount#243853 > 10000.0)) AND NOT (src#243851L = dst#243852L))
+                     :           :                 +- InMemoryTableScan [amount#243853, dst#243852L, src#243851L], [isnotnull(amount#243853), isnotnull(src#243851L), isnotnull(dst#243852L), (amount#243853 > 10000.0), NOT (src#243851L = dst#243852L)]
+                     :           :                       +- InMemoryRelation [src#243851L, dst#243852L, amount#243853, timestamp#243854, is_laundering#243860], StorageLevel(disk, memory, deserialized, 1 replicas)
+                     :           :                             +- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=213958]
+                     :           :                                +- *(1) Project [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91]
+                     :           :                                   +- *(1) Filter (isnotnull(_bucket#95L) AND (_bucket#95L < 1000000))
+                     :           :                                      +- InMemoryTableScan [_bucket#95L, amount#84, dst#83L, is_laundering#91, src#82L, timestamp#85], [isnotnull(_bucket#95L), (_bucket#95L < 1000000)]
+                     :           :                                            +- InMemoryRelation [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91, _bucket#95L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                     :           :                                                  +- *(1) Project [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91, pmod(xxhash64(20261022, struct(amount, amount#84, amount_paid, amount_paid#86, amount_received, amount_received#88, dst, dst#83L, is_laundering, is_laundering#91, pattern_id, pattern_id#92, pattern_type, pattern_type#93, payment_currency, payment_currency#87, payment_format, payment_format#90, receiving_currency, receiving_currency#89, src, src#82L, timestamp, timestamp#85), 42), 1000000) AS _bucket#95L]
+                     :           :                                                     +- *(1) ColumnarToRow
+                     :           :                                                        +- FileScan parquet [src#82L,dst#83L,amount#84,timestamp#85,amount_paid#86,payment_currency#87,amount_received#88,receiving_currency#89,payment_format#90,is_laundering#91,pattern_id#92,pattern_type#93] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/projects/aml-graph-benchmark/data/derived/edges.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<src:bigint,dst:bigint,amount:double,timestamp:timestamp_ntz,amount_paid:double,payment_cur...
+                     :           +- ReusedExchange [_extract_id#244137L], BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=261560]
+                     +- *(11) Sort [_extract_src#244129L ASC NULLS FIRST, _extract_dst#244130L ASC NULLS FIRST], false, 0
+                        +- Exchange hashpartitioning(_extract_src#244129L, _extract_dst#244130L, 4), ENSURE_REQUIREMENTS, [plan_id=261607]
+                           +- *(10) Project [src#243888L AS _extract_src#244129L, dst#243889L AS _extract_dst#244130L]
+                              +- *(10) Filter ((((isnotnull(amount#243890) AND isnotnull(src#243888L)) AND isnotnull(dst#243889L)) AND (amount#243890 > 10000.0)) AND NOT (src#243888L = dst#243889L))
+                                 +- InMemoryTableScan [amount#243890, dst#243889L, src#243888L], [isnotnull(amount#243890), isnotnull(src#243888L), isnotnull(dst#243889L), (amount#243890 > 10000.0), NOT (src#243888L = dst#243889L)]
+                                       +- InMemoryRelation [src#243888L, dst#243889L, amount#243890, timestamp#243891, is_laundering#243897], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                             +- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=213958]
+                                                +- *(1) Project [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91]
+                                                   +- *(1) Filter (isnotnull(_bucket#95L) AND (_bucket#95L < 1000000))
+                                                      +- InMemoryTableScan [_bucket#95L, amount#84, dst#83L, is_laundering#91, src#82L, timestamp#85], [isnotnull(_bucket#95L), (_bucket#95L < 1000000)]
+                                                            +- InMemoryRelation [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91, _bucket#95L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                                                  +- *(1) Project [src#82L, dst#83L, amount#84, timestamp#85, is_laundering#91, pmod(xxhash64(20261022, struct(amount, amount#84, amount_paid, amount_paid#86, amount_received, amount_received#88, dst, dst#83L, is_laundering, is_laundering#91, pattern_id, pattern_id#92, pattern_type, pattern_type#93, payment_currency, payment_currency#87, payment_format, payment_format#90, receiving_currency, receiving_currency#89, src, src#82L, timestamp, timestamp#85), 42), 1000000) AS _bucket#95L]
+                                                                     +- *(1) ColumnarToRow
+                                                                        +- FileScan parquet [src#82L,dst#83L,amount#84,timestamp#85,amount_paid#86,payment_currency#87,amount_received#88,receiving_currency#89,payment_format#90,is_laundering#91,pattern_id#92,pattern_type#93] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/projects/aml-graph-benchmark/data/derived/edges.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<src:bigint,dst:bigint,amount:double,timestamp:timestamp_ntz,amount_paid:double,payment_cur...

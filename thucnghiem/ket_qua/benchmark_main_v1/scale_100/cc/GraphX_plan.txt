@@ -1,0 +1,5 @@
+InMemoryTableScan [vertex_id#238816L, component#238817L]
+   +- InMemoryRelation [vertex_id#238816L, component#238817L], StorageLevel(disk, memory, deserialized, 1 replicas)
+         +- *(1) Project [_1#238809L AS vertex_id#238816L, _2#238810L AS component#238817L]
+            +- *(1) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#238809L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()) AS _2#238810L]
+               +- Scan[obj#238806]

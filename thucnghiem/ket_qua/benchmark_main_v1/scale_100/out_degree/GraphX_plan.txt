@@ -1,0 +1,16 @@
+InMemoryTableScan [vertex_id#204937L, out_degree#204938L]
+   +- InMemoryRelation [vertex_id#204937L, out_degree#204938L], StorageLevel(disk, memory, deserialized, 1 replicas)
+         +- *(4) Project [id#0L AS vertex_id#204937L, coalesce(out_degree#204936L, 0) AS out_degree#204938L]
+            +- *(4) SortMergeJoin [id#0L], [id#204935L], LeftOuter
+               :- *(1) Sort [id#0L ASC NULLS FIRST], false, 0
+               :  +- Exchange hashpartitioning(id#0L, 4), ENSURE_REQUIREMENTS, [plan_id=217149]
+               :     +- InMemoryTableScan [id#0L]
+               :           +- InMemoryRelation [id#0L, account_id#1], StorageLevel(disk, memory, deserialized, 1 replicas)
+               :                 +- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=12]
+               :                    +- *(1) ColumnarToRow
+               :                       +- FileScan parquet [id#0L,account_id#1] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/projects/aml-graph-benchmark/data/derived/vertices.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:bigint,account_id:string>
+               +- *(3) Sort [id#204935L ASC NULLS FIRST], false, 0
+                  +- Exchange hashpartitioning(id#204935L, 4), ENSURE_REQUIREMENTS, [plan_id=217163]
+                     +- *(2) Project [_1#204928L AS id#204935L, _2#204929L AS out_degree#204936L]
+                        +- *(2) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#204928L, invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()) AS _2#204929L]
+                           +- Scan[obj#204925]

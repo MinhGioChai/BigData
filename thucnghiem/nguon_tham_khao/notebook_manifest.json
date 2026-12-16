@@ -1,0 +1,86 @@
+[
+  {
+    "notebook": "notebooks/00_Khoi_tao_va_kien_truc.ipynb",
+    "title": "Khởi tạo kiểu dữ liệu và kiến trúc",
+    "scala": "code/00_Khoi_tao_va_kien_truc.scala",
+    "examples": 2,
+    "sha256": "b5bf2467b39c03e112515c0c70f1ceecb541294f3d2930d9ccbd7368ddad9120"
+  },
+  {
+    "notebook": "notebooks/01_Degree_Thuoc_tinh_Triplets.ipynb",
+    "title": "Degree thuộc tính triplets và hàng xóm",
+    "scala": "code/01_Degree_Thuoc_tinh_Triplets.scala",
+    "examples": 5,
+    "sha256": "421ce9ac8924e390f7c11035aaf494a6550774f8afad1672c4762afd0b2e560c"
+  },
+  {
+    "notebook": "notebooks/02_Cau_truc_va_ham_thieu_ten.ipynb",
+    "title": "Structural operators và cách viết thay thế",
+    "scala": "code/02_Cau_truc_va_ham_thieu_ten.scala",
+    "examples": 5,
+    "sha256": "940f8fc86fc0db51eb209a8bc3813d849a33606480e60d8bf43c33d386eee2ab"
+  },
+  {
+    "notebook": "notebooks/03_AggregateMessages.ipynb",
+    "title": "Message passing cùng bài toán",
+    "scala": "code/03_AggregateMessages.scala",
+    "examples": 1,
+    "sha256": "54509193ec88249fecd1aba220ed2c663f98dddde0a7fec473670ff0254149e4"
+  },
+  {
+    "notebook": "notebooks/04_Pregel_va_lap.ipynb",
+    "title": "Pregel và custom iterative computation",
+    "scala": "code/04_Pregel_va_lap.scala",
+    "examples": 1,
+    "sha256": "55bf7bfdc1b8588259a1227773d1307a4073599248aef4dfc610cd92674d366a"
+  },
+  {
+    "notebook": "notebooks/05_Thuat_toan_builtin.ipynb",
+    "title": "Built-in algorithms và backend",
+    "scala": "code/05_Thuat_toan_builtin.scala",
+    "examples": 6,
+    "sha256": "193777111dc5720399cc291978b618fefd7712687ac170db743919d4c2d82a88"
+  },
+  {
+    "notebook": "notebooks/06_Motif_DSL_va_RDD_Joins.ipynb",
+    "title": "Motif DSL và manual RDD joins",
+    "scala": "code/06_Motif_DSL_va_RDD_Joins.scala",
+    "examples": 1,
+    "sha256": "c74f96327440a90c500281182360774a5e0c6f9fb049a406033b9a448e0be823"
+  },
+  {
+    "notebook": "notebooks/07_BFS_va_duong_di.ipynb",
+    "title": "BFS shortest distance và path semantics",
+    "scala": "code/07_BFS_va_duong_di.scala",
+    "examples": 2,
+    "sha256": "10cea07d72b6466e158db8bca0402e621b6cad24eb7c64188ca35f61150b74e4"
+  },
+  {
+    "notebook": "notebooks/08_Phan_vung_Cache_Execution.ipynb",
+    "title": "Partition cache execution và optimizer",
+    "scala": "code/08_Phan_vung_Cache_Execution.scala",
+    "examples": 3,
+    "sha256": "40606a2c7e742f683ebcdc3d7821f1aa1d8bb11b394dff7222b63e33e0242b19"
+  },
+  {
+    "notebook": "notebooks/09_ID_Conversion_va_namespace.ipynb",
+    "title": "Chuyển đổi ID và GraphX namespace",
+    "scala": "code/09_ID_Conversion_va_namespace.scala",
+    "examples": 1,
+    "sha256": "5dbc6fe76797b559fdbb032983fe89b28b0d97a4eb1dc55a20de26f6fdb82a21"
+  },
+  {
+    "notebook": "notebooks/10_Thuat_toan_nang_cao.ipynb",
+    "title": "K-core MIS PIC và các thuật toán nâng cao",
+    "scala": "code/10_Thuat_toan_nang_cao.scala",
+    "examples": 7,
+    "sha256": "cda6b863ad6e17daa5f3e5a14facdc3cc80ea134e14e051aa3f4c44ac85f54e7"
+  },
+  {
+    "notebook": "notebooks/11_Dung_do_thi_va_execution.ipynb",
+    "title": "Dựng đồ thị từ bảng chung và hiểu execution",
+    "scala": "code/11_Dung_do_thi_va_execution.scala",
+    "examples": 5,
+    "sha256": "b8d8c6be091bf4b94d4a13aeda9498e3966a53fd597f0e94f4b8faef61b057d1"
+  }
+]

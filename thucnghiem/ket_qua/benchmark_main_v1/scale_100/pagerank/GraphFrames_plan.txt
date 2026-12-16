@@ -1,0 +1,21 @@
+InMemoryTableScan [vertex_id#214846L, pagerank#214538]
+   +- InMemoryRelation [vertex_id#214846L, pagerank#214538], StorageLevel(disk, memory, deserialized, 1 replicas)
+         +- *(1) Project [id#214536L AS vertex_id#214846L, pagerank#214538]
+            +- InMemoryTableScan [id#214536L, pagerank#214538]
+                  +- InMemoryRelation [id#214536L, account_id#214537, pagerank#214538], StorageLevel(disk, memory, deserialized, 1 replicas)
+                        +- *(5) Project [attr#214531.id AS id#214536L, attr#214531.account_id AS account_id#214537, graphx_attr#214513.pagerank AS pagerank#214538]
+                           +- *(5) SortMergeJoin [new_id#214532L], [new_id#214510L], Inner
+                              :- *(2) Sort [new_id#214532L ASC NULLS FIRST], false, 0
+                              :  +- Exchange hashpartitioning(new_id#214532L, 4), ENSURE_REQUIREMENTS, [plan_id=222436]
+                              :     +- *(1) Project [id#0L AS new_id#214532L, struct(id, id#0L, account_id, account_id#1) AS attr#214531]
+                              :        +- *(1) Filter isnotnull(id#0L)
+                              :           +- InMemoryTableScan [account_id#1, id#0L], [isnotnull(id#0L)]
+                              :                 +- InMemoryRelation [id#0L, account_id#1], StorageLevel(disk, memory, deserialized, 1 replicas)
+                              :                       +- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=12]
+                              :                          +- *(1) ColumnarToRow
+                              :                             +- FileScan parquet [id#0L,account_id#1] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/projects/aml-graph-benchmark/data/derived/vertices.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:bigint,account_id:string>
+                              +- *(4) Sort [new_id#214510L ASC NULLS FIRST], false, 0
+                                 +- Exchange hashpartitioning(new_id#214510L, 4), ENSURE_REQUIREMENTS, [plan_id=222445]
+                                    +- *(3) Project [struct(pagerank, _2#214509._1) AS graphx_attr#214513, _1#214508L AS new_id#214510L]
+                                       +- *(3) SerializeFromObject [invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._1()) AS _1#214508L, if (isnull(invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()))) null else named_struct(_1, invoke(knownnotnull(invoke(knownnotnull(assertnotnull(input[0, scala.Tuple2, true]))._2()))._1())) AS _2#214509]
+                                          +- Scan[obj#214505]

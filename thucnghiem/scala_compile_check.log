@@ -1,0 +1,4 @@
+Scala compiler 2.13.18 from existing Coursier cache
+Result: PASS
+7 wrapper objects contain all Scala notebook code cells.
+Compile only: no object, Jupyter kernel, Spark job, or benchmark executed.

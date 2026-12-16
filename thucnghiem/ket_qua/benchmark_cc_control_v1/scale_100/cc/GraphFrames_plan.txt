@@ -1,0 +1,202 @@
+InMemoryTableScan [vertex_id#24315L, component#24047L]
+   +- InMemoryRelation [vertex_id#24315L, component#24047L], StorageLevel(disk, memory, deserialized, 1 replicas)
+         +- *(1) Project [id#24050L AS vertex_id#24315L, component#24047L]
+            +- InMemoryTableScan [component#24047L, id#24050L]
+                  +- InMemoryRelation [id#24050L, account_id#24051, component#24047L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                        +- *(40) Project [attr#18991.id AS id#24050L, attr#18991.account_id AS account_id#24051, CASE WHEN isnull(src#23991L) THEN id#0L ELSE src#23991L END AS component#24047L]
+                           +- *(40) SortMergeJoin [id#0L], [dst#23994L], LeftOuter
+                              :- *(2) Sort [id#0L ASC NULLS FIRST], false, 0
+                              :  +- Exchange hashpartitioning(id#0L, 4), ENSURE_REQUIREMENTS, [plan_id=34531]
+                              :     +- *(1) Project [id#0L, struct(id, id#0L, account_id, account_id#1) AS attr#18991]
+                              :        +- InMemoryTableScan [account_id#1, id#0L]
+                              :              +- InMemoryRelation [id#0L, account_id#1], StorageLevel(disk, memory, deserialized, 1 replicas)
+                              :                    +- Exchange RoundRobinPartitioning(4), REPARTITION_BY_NUM, [plan_id=12]
+                              :                       +- *(1) ColumnarToRow
+                              :                          +- FileScan parquet [id#0L,account_id#1] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/C:/projects/aml-graph-benchmark/data/derived/vertices.parquet], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<id:bigint,account_id:string>
+                              +- *(39) Sort [dst#23994L ASC NULLS FIRST], false, 0
+                                 +- Exchange hashpartitioning(dst#23994L, 4), ENSURE_REQUIREMENTS, [plan_id=34677]
+                                    +- *(38) HashAggregate(keys=[src#23991L, dst#23994L], functions=[], output=[src#23991L, dst#23994L])
+                                       +- Exchange hashpartitioning(src#23991L, dst#23994L, 4), ENSURE_REQUIREMENTS, [plan_id=34673]
+                                          +- *(37) HashAggregate(keys=[src#23991L, dst#23994L], functions=[], output=[src#23991L, dst#23994L])
+                                             +- Union
+                                                :- *(7) Project [src#23991L, dst#23994L]
+                                                :  +- *(7) SortMergeJoin [dst#23992L], [src#23993L], Inner
+                                                :     :- *(4) Sort [dst#23992L ASC NULLS FIRST], false, 0
+                                                :     :  +- *(4) Project [CASE WHEN isnull(src#23706L) THEN id#21664L ELSE src#23706L END AS src#23991L, id#21664L AS dst#23992L]
+                                                :     :     +- *(4) BroadcastHashJoin [id#21664L], [dst#23491L], LeftOuter, BuildRight, false, false
+                                                :     :        :- *(4) Filter isnotnull(id#21664L)
+                                                :     :        :  +- InMemoryTableScan [id#21664L], [isnotnull(id#21664L)]
+                                                :     :        :        +- InMemoryRelation [id#21664L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                                :     :        :              +- *(5) HashAggregate(keys=[id#21664L], functions=[], output=[id#21664L])
+                                                :     :        :                 +- Exchange hashpartitioning(id#21664L, 4), ENSURE_REQUIREMENTS, [plan_id=27188]
+                                                :     :        :                    +- *(4) HashAggregate(keys=[id#21664L], functions=[], output=[id#21664L])
+                                                :     :        :                       +- Union
+                                                :     :        :                          :- *(1) Project [src#20940L AS id#21664L]
+                                                :     :        :                          :  +- InMemoryTableScan [src#20940L]
+                                                :     :        :                          :        +- InMemoryRelation [src#20940L, dst#20379L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                                :     :        :                          :              +- *(1) Scan ExistingRDD[src#20940L,dst#20379L]
+                                                :     :        :                          +- *(3) Project [dst#21666L AS id#21663L]
+                                                :     :        :                             +- *(3) Filter (cnt#21659L > 1)
+                                                :     :        :                                +- *(3) HashAggregate(keys=[dst#21666L], functions=[count(1)], output=[dst#21666L, cnt#21659L])
+                                                :     :        :                                   +- Exchange hashpartitioning(dst#21666L, 4), ENSURE_REQUIREMENTS, [plan_id=27178]
+                                                :     :        :                                      +- *(2) HashAggregate(keys=[dst#21666L], functions=[partial_count(1)], output=[dst#21666L, count#21708L])
+                                                :     :        :                                         +- *(2) Project [dst#21666L]
+                                                :     :        :                                            +- *(2) Scan ExistingRDD[src#21665L,dst#21666L]
+                                                :     :        +- BroadcastExchange HashedRelationBroadcastMode(List(input[1, bigint, false]),false), [plan_id=34541]
+                                                :     :           +- *(3) Filter isnotnull(dst#23491L)
+                                                :     :              +- InMemoryTableScan [src#23706L, dst#23491L], [isnotnull(dst#23491L)]
+                                                :     :                    +- InMemoryRelation [src#23706L, dst#23491L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                                :     :                          +- *(15) HashAggregate(keys=[src#23706L, dst#23491L], functions=[], output=[src#23706L, dst#23491L])
+                                                :     :                             +- Exchange hashpartitioning(src#23706L, dst#23491L, 4), ENSURE_REQUIREMENTS, [plan_id=33949]
+                                                :     :                                +- *(14) HashAggregate(keys=[src#23706L, dst#23491L], functions=[], output=[src#23706L, dst#23491L])
+                                                :     :                                   +- Union
+                                                :     :                                      :- *(7) Project [min_nbr#23545L AS src#23706L, dst#23491L]
+                                                :     :                                      :  +- *(7) BroadcastHashJoin [src#23490L], [src#23704L], Inner, BuildLeft, NOT (min_nbr#23545L = dst#23491L), false, false
+                                                :     :                                      :     :- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=33896]
+                                                :     :                                      :     :  +- *(1) Filter (isnotnull(dst#23491L) AND isnotnull(src#23490L))
+                                                :     :                                      :     :     +- InMemoryTableScan [src#23490L, dst#23491L], [isnotnull(dst#23491L), isnotnull(src#23490L)]
+                                                :     :                                      :     :           +- InMemoryRelation [src#23490L, dst#23491L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                                :     :                                      :     :                 +- *(4) HashAggregate(keys=[src#23490L, dst#23491L], functions=[], output=[src#23490L, dst#23491L])
+                                                :     :                                      :     :                    +- Exchange hashpartitioning(src#23490L, dst#23491L, 4), ENSURE_REQUIREMENTS, [plan_id=33652]
+                                                :     :                                      :     :                       +- *(3) HashAggregate(keys=[src#23490L, dst#23491L], functions=[], output=[src#23490L, dst#23491L])
+                                                :     :                                      :     :                          +- *(3) Project [dst#22540L AS src#23490L, min_nbr#23261L AS dst#23491L]
+                                                :     :                                      :     :                             +- *(3) BroadcastHashJoin [src#22910L], [src#23251L], Inner, BuildLeft, false, false
+                                                :     :                                      :     :                                :- BroadcastExchange HashedRelationBroadcastMode(List(input[0, bigint, false]),false), [plan_id=33641]
+                                                :     :                                      :     :                                :  +- *(1) Filter isnotnull(src#22910L)
+                                                :     :                                      :     :                                :     +- InMemoryTableScan [src#22910L, dst#22540L], [isnotnull(src#22910L)]
+                                                :     :                                      :     :                                :           +- InMemoryRelation [src#22910L, dst#22540L], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                                :     :                                      :     :                                :                 +- *(1) Scan ExistingRDD[src#22910L,dst#22540L]
+                                                :     :                                      :     :                                +- *(3) Project [src#23251L, CASE WHEN (src#23251L < min_nbr#23255L) THEN src#23251L ELSE min_nbr#23255L END AS min_nbr#23261L]
+                                                :     :                                      :     :                                   +- *(3) HashAggregate(keys=[src#23251L], functions=[min(dst#23252L)], output=[src#23251L, min_nbr#23255L])
+                                                :     :                                      :     :                                      +- Exchange hashpartitioning(src#23251L, 4), ENSURE_REQUIREMENTS, [plan_id=33644]
+                                                :     :                                      :     :                                         +- *(2) HashAggregate(keys=[src#23251L], functions=[partial_min(dst#23252L)], output=[src#23251L, min#23294L])
+                                                :     :                                      :     :                                            +- *(2) Project [_edge#23250.src AS src#23251L, _edge#23250.dst AS dst#23252L]
+                                                :     :                                      :     :                                               +- *(2) Filter isnotnull(_edge#23250.src)
+                                                :     :                                      :     :                                                  +- *(2) Generate explode(array(struct(src, src#23488L, dst, dst#23489L), struct(src, dst#23489L, dst, src#23488L))), false, [_edge#23250]
+                                                :     :                                      :     :                                                     +- *(2) Scan ExistingRDD[src#23488L,dst#23489L]
+                                                :     :                                      :     +- *(7) Filter isnotnull(min_nbr#23545L)
+                                                :     :                                      :        +- *(7) HashAggregate(keys=[src#23704L], functions=[min(dst#23705L)], output=[src#23704L, min_nbr#23545L])
+                                                :     :                                      :           +- Exchange hashpartitioning(src#23704L, 4), ENSURE_REQUIREMENTS, [plan_id=33916]
+                                                :     :                                      :              +- *(6) HashAggregate(keys=[src#23704L], functions=[partial_min(dst#23705L)], output=[src#23704L, min#23764L])
+                                                :     :                                      :                 +- *(6) Project [dst#23695L AS src#23704L, min_nbr#23703L AS dst#23705L]
+                                                :     :                                      :                    +- *(6) SortMergeJoin [src#23694L], [src#23699L], Inner
+                                                :     :                                      :                       :- *(3) Sort [src#23694L ASC NULLS FIRST], false, 0
+                                                :     :                                      :                       :  +- Exchange hashpartitioning(src#23694L, 4), ENSURE_REQUIREMENTS, [plan_id=33899]
+                                                :     :                                      :                       :     +- *(2) Filter isnotnull(src#23694L)
+                                                :     :                                      :                       :        +- *(2) Scan ExistingRDD[src#23694L,dst#23695L]
+                                                :     :                                      :                       +- *(5) Sort [src#23699L ASC NULLS FIRST], false, 0
+                                                :     :                                      :                          +- *(5) Project [src#23699L, CASE WHEN (src#23699L < min_nbr#23701L) THEN src#23699L ELSE min_nbr#23701L END AS min_nbr#23703L]
+                                                :     :                                      :                             +- *(5) HashAggregate(keys=[src#23699L], functions=[min(dst#23700L)], output=[src#23699L, min_nbr#23701L])
+                                                :     :                                      :                                +- Exchange hashpartitioning(src#23699L, 4), ENSURE_REQUIREMENTS, [plan_id=33905]
+                                                :     :                                      :                                   +- *(4) HashAggregate(keys=[src#23699L], functions=[partial_min(dst#23700L)], output=[src#23699L, min#23766L])
+                                                :     :                                      :                                      +- *(4) Project [_edge#23698.src AS src#23699L, _edge#23698.dst AS dst#23700L]
+                                                :     :                                      :                                         +- *(4) Filter isnotnull(_edge#23698.src)
+                                                :     :                                      :                                            +- *(4) Generate explode(array(struct(src, src#23696L, dst, dst#23697L), struct(src, dst#23697L, dst, src#23696L))), false, [_edge#23698]
+                                                :     :                                      :                                               +- *(4) Scan ExistingRDD[src#23696L,dst#23697L]
+                                                :     :                                      +- *(13) HashAggregate(keys=[src#23719L], functions=[min(dst#23720L)], output=[src#23707L, dst#23708L])
+                                                :     :                                         +- Exchange hashpartitioning(src#23719L, 4), ENSURE_REQUIREMENTS, [plan_id=33941]
+                                                :     :                                            +- *(12) HashAggregate(keys=[src#23719L], functions=[partial_min(dst#23720L)], output=[src#23719L, min#23768L])
+                                                :     :                                               +- *(12) Project [dst#23710L AS src#23719L, min_nbr#23718L AS dst#23720L]
+                                                :     :                                                  +- *(12) SortMergeJoin [src#23709L], [src#23714L], Inner
+                                                :     :                                                     :- *(9) Sort [src#23709L ASC NULLS FIRST], false, 0
+                                                :     :                                                     :  +- Exchange hashpartitioning(src#23709L, 4), ENSURE_REQUIREMENTS, [plan_id=33924]
+                                                :     :                                                     :     +- *(8) Filter isnotnull(src#23709L)
+                                                :     :                                                     :        +- *(8) Scan ExistingRDD[src#23709L,dst#23710L]
+                                                :     :                                                     +- *(11) Sort [src#23714L ASC NULLS FIRST], false, 0
+                                                :     :                                                        +- *(11) Project [src#23714L, CASE WHEN (src#23714L < min_nbr#23716L) THEN src#23714L ELSE min_nbr#23716L END AS min_nbr#23718L]
+                                                :     :                                                           +- *(11) HashAggregate(keys=[src#23714L], functions=[min(dst#23715L)], output=[src#23714L, min_nbr#23716L])
+                                                :     :                                                              +- Exchange hashpartitioning(src#23714L, 4), ENSURE_REQUIREMENTS, [plan_id=33930]
+                                                :     :                                                                 +- *(10) HashAggregate(keys=[src#23714L], functions=[partial_min(dst#23715L)], output=[src#23714L, min#23770L])
+                                                :     :                                                                    +- *(10) Project [_edge#23713.src AS src#23714L, _edge#23713.dst AS dst#23715L]
+                                                :     :                                                                       +- *(10) Filter isnotnull(_edge#23713.src)
+                                                :     :                                                                          +- *(10) Generate explode(array(struct(src, src#23711L, dst, dst#23712L), struct(src, dst#23712L, dst, src#23711L))), false, [_edge#23713]
+                                                :     :                                                                             +- *(10) Scan ExistingRDD[src#23711L,dst#23712L]
+                                                :     +- *(6) Sort [src#23993L ASC NULLS FIRST], false, 0
+                                                :        +- Exchange hashpartitioning(src#23993L, 4), ENSURE_REQUIREMENTS, [plan_id=34549]
+                                                :           +- *(5) Filter (isnotnull(src#23993L) AND isnotnull(dst#23994L))
+                                                :              +- *(5) Scan ExistingRDD[src#23993L,dst#23994L]
+                                                +- *(36) Project [CASE WHEN isnull(src#24028L) THEN id#23997L ELSE src#24028L END AS src#24045L, id#23997L AS dst#24046L]
+                                                   +- *(36) SortMergeJoin [id#23997L], [dst#24013L], LeftOuter
+                                                      :- *(12) Sort [id#23997L ASC NULLS FIRST], false, 0
+                                                      :  +- *(12) HashAggregate(keys=[id#23997L], functions=[], output=[id#23997L])
+                                                      :     +- Exchange hashpartitioning(id#23997L, 4), ENSURE_REQUIREMENTS, [plan_id=34569]
+                                                      :        +- *(11) HashAggregate(keys=[id#23997L], functions=[], output=[id#23997L])
+                                                      :           +- Union
+                                                      :              :- *(8) Project [src#23995L AS id#23997L]
+                                                      :              :  +- *(8) Filter isnotnull(src#23995L)
+                                                      :              :     +- *(8) Scan ExistingRDD[src#23995L,dst#23996L]
+                                                      :              +- *(10) Project [dst#23999L AS id#24001L]
+                                                      :                 +- *(10) Filter (cnt#24000L > 1)
+                                                      :                    +- *(10) HashAggregate(keys=[dst#23999L], functions=[count(1)], output=[dst#23999L, cnt#24000L])
+                                                      :                       +- Exchange hashpartitioning(dst#23999L, 4), ENSURE_REQUIREMENTS, [plan_id=34559]
+                                                      :                          +- *(9) HashAggregate(keys=[dst#23999L], functions=[partial_count(1)], output=[dst#23999L, count#21708L])
+                                                      :                             +- *(9) Project [dst#23999L]
+                                                      :                                +- *(9) Filter isnotnull(dst#23999L)
+                                                      :                                   +- *(9) Scan ExistingRDD[src#23998L,dst#23999L]
+                                                      +- *(35) Sort [dst#24013L ASC NULLS FIRST], false, 0
+                                                         +- Exchange hashpartitioning(dst#24013L, 4), ENSURE_REQUIREMENTS, [plan_id=34661]
+                                                            +- *(34) HashAggregate(keys=[src#24028L, dst#24013L], functions=[], output=[src#24028L, dst#24013L])
+                                                               +- Exchange hashpartitioning(src#24028L, dst#24013L, 4), ENSURE_REQUIREMENTS, [plan_id=34657]
+                                                                  +- *(33) HashAggregate(keys=[src#24028L, dst#24013L], functions=[], output=[src#24028L, dst#24013L])
+                                                                     +- Union
+                                                                        :- *(26) Project [min_nbr#24026L AS src#24028L, dst#24013L]
+                                                                        :  +- *(26) SortMergeJoin [src#24012L], [src#24024L], Inner, NOT (min_nbr#24026L = dst#24013L)
+                                                                        :     :- *(19) Sort [src#24012L ASC NULLS FIRST], false, 0
+                                                                        :     :  +- Exchange hashpartitioning(src#24012L, 4), ENSURE_REQUIREMENTS, [plan_id=34598]
+                                                                        :     :     +- *(18) HashAggregate(keys=[src#24012L, dst#24013L], functions=[], output=[src#24012L, dst#24013L])
+                                                                        :     :        +- Exchange hashpartitioning(src#24012L, dst#24013L, 4), ENSURE_REQUIREMENTS, [plan_id=34594]
+                                                                        :     :           +- *(17) HashAggregate(keys=[src#24012L, dst#24013L], functions=[], output=[src#24012L, dst#24013L])
+                                                                        :     :              +- *(17) Project [dst#24003L AS src#24012L, min_nbr#24011L AS dst#24013L]
+                                                                        :     :                 +- *(17) SortMergeJoin [src#24002L], [src#24007L], Inner
+                                                                        :     :                    :- *(14) Sort [src#24002L ASC NULLS FIRST], false, 0
+                                                                        :     :                    :  +- Exchange hashpartitioning(src#24002L, 4), ENSURE_REQUIREMENTS, [plan_id=34576]
+                                                                        :     :                    :     +- *(13) Filter isnotnull(src#24002L)
+                                                                        :     :                    :        +- *(13) Scan ExistingRDD[src#24002L,dst#24003L]
+                                                                        :     :                    +- *(16) Sort [src#24007L ASC NULLS FIRST], false, 0
+                                                                        :     :                       +- *(16) Project [src#24007L, CASE WHEN (src#24007L < min_nbr#24009L) THEN src#24007L ELSE min_nbr#24009L END AS min_nbr#24011L]
+                                                                        :     :                          +- *(16) Filter isnotnull(CASE WHEN (src#24007L < min_nbr#24009L) THEN src#24007L ELSE min_nbr#24009L END)
+                                                                        :     :                             +- *(16) HashAggregate(keys=[src#24007L], functions=[min(dst#24008L)], output=[src#24007L, min_nbr#24009L])
+                                                                        :     :                                +- Exchange hashpartitioning(src#24007L, 4), ENSURE_REQUIREMENTS, [plan_id=34582]
+                                                                        :     :                                   +- *(15) HashAggregate(keys=[src#24007L], functions=[partial_min(dst#24008L)], output=[src#24007L, min#24144L])
+                                                                        :     :                                      +- *(15) Project [_edge#24006.src AS src#24007L, _edge#24006.dst AS dst#24008L]
+                                                                        :     :                                         +- *(15) Filter isnotnull(_edge#24006.src)
+                                                                        :     :                                            +- *(15) Generate explode(array(struct(src, src#24004L, dst, dst#24005L), struct(src, dst#24005L, dst, src#24004L))), false, [_edge#24006]
+                                                                        :     :                                               +- *(15) Scan ExistingRDD[src#24004L,dst#24005L]
+                                                                        :     +- *(25) Sort [src#24024L ASC NULLS FIRST], false, 0
+                                                                        :        +- *(25) Filter isnotnull(min_nbr#24026L)
+                                                                        :           +- *(25) HashAggregate(keys=[src#24024L], functions=[min(dst#24025L)], output=[src#24024L, min_nbr#24026L])
+                                                                        :              +- Exchange hashpartitioning(src#24024L, 4), ENSURE_REQUIREMENTS, [plan_id=34621]
+                                                                        :                 +- *(24) HashAggregate(keys=[src#24024L], functions=[partial_min(dst#24025L)], output=[src#24024L, min#24146L])
+                                                                        :                    +- *(24) Project [dst#24015L AS src#24024L, min_nbr#24023L AS dst#24025L]
+                                                                        :                       +- *(24) SortMergeJoin [src#24014L], [src#24019L], Inner
+                                                                        :                          :- *(21) Sort [src#24014L ASC NULLS FIRST], false, 0
+                                                                        :                          :  +- Exchange hashpartitioning(src#24014L, 4), ENSURE_REQUIREMENTS, [plan_id=34604]
+                                                                        :                          :     +- *(20) Filter isnotnull(src#24014L)
+                                                                        :                          :        +- *(20) Scan ExistingRDD[src#24014L,dst#24015L]
+                                                                        :                          +- *(23) Sort [src#24019L ASC NULLS FIRST], false, 0
+                                                                        :                             +- *(23) Project [src#24019L, CASE WHEN (src#24019L < min_nbr#24021L) THEN src#24019L ELSE min_nbr#24021L END AS min_nbr#24023L]
+                                                                        :                                +- *(23) HashAggregate(keys=[src#24019L], functions=[min(dst#24020L)], output=[src#24019L, min_nbr#24021L])
+                                                                        :                                   +- Exchange hashpartitioning(src#24019L, 4), ENSURE_REQUIREMENTS, [plan_id=34610]
+                                                                        :                                      +- *(22) HashAggregate(keys=[src#24019L], functions=[partial_min(dst#24020L)], output=[src#24019L, min#24148L])
+                                                                        :                                         +- *(22) Project [_edge#24018.src AS src#24019L, _edge#24018.dst AS dst#24020L]
+                                                                        :                                            +- *(22) Filter isnotnull(_edge#24018.src)
+                                                                        :                                               +- *(22) Generate explode(array(struct(src, src#24016L, dst, dst#24017L), struct(src, dst#24017L, dst, src#24016L))), false, [_edge#24018]
+                                                                        :                                                  +- *(22) Scan ExistingRDD[src#24016L,dst#24017L]
+                                                                        +- *(32) HashAggregate(keys=[src#24039L], functions=[min(dst#24040L)], output=[src#24043L, dst#24044L])
+                                                                           +- Exchange hashpartitioning(src#24039L, 4), ENSURE_REQUIREMENTS, [plan_id=34649]
+                                                                              +- *(31) HashAggregate(keys=[src#24039L], functions=[partial_min(dst#24040L)], output=[src#24039L, min#24150L])
+                                                                                 +- *(31) Project [dst#24030L AS src#24039L, min_nbr#24038L AS dst#24040L]
+                                                                                    +- *(31) SortMergeJoin [src#24029L], [src#24034L], Inner
+                                                                                       :- *(28) Sort [src#24029L ASC NULLS FIRST], false, 0
+                                                                                       :  +- Exchange hashpartitioning(src#24029L, 4), ENSURE_REQUIREMENTS, [plan_id=34632]
+                                                                                       :     +- *(27) Filter isnotnull(src#24029L)
+                                                                                       :        +- *(27) Scan ExistingRDD[src#24029L,dst#24030L]
+                                                                                       +- *(30) Sort [src#24034L ASC NULLS FIRST], false, 0
+                                                                                          +- *(30) Project [src#24034L, CASE WHEN (src#24034L < min_nbr#24036L) THEN src#24034L ELSE min_nbr#24036L END AS min_nbr#24038L]
+                                                                                             +- *(30) HashAggregate(keys=[src#24034L], functions=[min(dst#24035L)], output=[src#24034L, min_nbr#24036L])
+                                                                                                +- Exchange hashpartitioning(src#24034L, 4), ENSURE_REQUIREMENTS, [plan_id=34638]
+                                                                                                   +- *(29) HashAggregate(keys=[src#24034L], functions=[partial_min(dst#24035L)], output=[src#24034L, min#24152L])
+                                                                                                      +- *(29) Project [_edge#24033.src AS src#24034L, _edge#24033.dst AS dst#24035L]
+                                                                                                         +- *(29) Filter isnotnull(_edge#24033.src)
+                                                                                                            +- *(29) Generate explode(array(struct(src, src#24031L, dst, dst#24032L), struct(src, dst#24032L, dst, src#24031L))), false, [_edge#24033]
+                                                                                                               +- *(29) Scan ExistingRDD[src#24031L,dst#24032L]

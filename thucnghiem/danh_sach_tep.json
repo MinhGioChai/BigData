@@ -1,0 +1,481 @@
+{
+  "source_archive_sha256": "fd07f91c8171b089a308bdf0e74f1b4c98ee9f5abaafaa7bac696dda2c26e297",
+  "files": [
+    {
+      "source": "sources/runtime_evidence/src/main/scala/algorithms/GraphFramesWorkloads.scala",
+      "output": "src/main/scala/algorithms/GraphFramesWorkloads.scala",
+      "kind": "benchmark_source_snapshots",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "src/main/scala/algorithms/GraphFramesWorkloads.scala"
+    },
+    {
+      "source": "sources/runtime_evidence/src/main/scala/algorithms/GraphXWorkloads.scala",
+      "output": "src/main/scala/algorithms/GraphXWorkloads.scala",
+      "kind": "benchmark_source_snapshots",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "src/main/scala/algorithms/GraphXWorkloads.scala"
+    },
+    {
+      "source": "sources/runtime_evidence/src/main/scala/algorithms/WorkloadOutput.scala",
+      "output": "src/main/scala/algorithms/WorkloadOutput.scala",
+      "kind": "benchmark_source_snapshots",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "src/main/scala/algorithms/WorkloadOutput.scala"
+    },
+    {
+      "source": "sources/runtime_evidence/src/main/scala/common/GraphLoader.scala",
+      "output": "src/main/scala/common/GraphLoader.scala",
+      "kind": "benchmark_source_snapshots",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "src/main/scala/common/GraphLoader.scala"
+    },
+    {
+      "source": "sources/runtime_evidence/src/main/scala/common/GraphProvenance.scala",
+      "output": "src/main/scala/common/GraphProvenance.scala",
+      "kind": "benchmark_source_snapshots",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "src/main/scala/common/GraphProvenance.scala"
+    },
+    {
+      "source": "sources/runtime_evidence/src/main/scala/common/RunConfig.scala",
+      "output": "src/main/scala/common/RunConfig.scala",
+      "kind": "benchmark_source_snapshots",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "src/main/scala/common/RunConfig.scala"
+    },
+    {
+      "source": "sources/runtime_evidence/src/main/scala/evaluation/BenchmarkStudy.scala",
+      "output": "src/main/scala/evaluation/BenchmarkStudy.scala",
+      "kind": "benchmark_source_snapshots",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "src/main/scala/evaluation/BenchmarkStudy.scala"
+    },
+    {
+      "source": "sources/runtime_evidence/src/main/scala/evaluation/ResearchIO.scala",
+      "output": "src/main/scala/evaluation/ResearchIO.scala",
+      "kind": "benchmark_source_snapshots",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "src/main/scala/evaluation/ResearchIO.scala"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_cc_control_v1/scale_100/cc/GraphFrames_plan.txt",
+      "output": "ket_qua/benchmark_cc_control_v1/scale_100/cc/GraphFrames_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_cc_control_v1/scale_100/cc/GraphFrames_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_cc_control_v1/scale_100/cc/GraphX_plan.txt",
+      "output": "ket_qua/benchmark_cc_control_v1/scale_100/cc/GraphX_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_cc_control_v1/scale_100/cc/GraphX_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_lpa_v1/scale_100/lpa/GraphFrames_plan.txt",
+      "output": "ket_qua/benchmark_lpa_v1/scale_100/lpa/GraphFrames_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_lpa_v1/scale_100/lpa/GraphFrames_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_lpa_v1/scale_100/lpa/GraphX_plan.txt",
+      "output": "ket_qua/benchmark_lpa_v1/scale_100/lpa/GraphX_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_lpa_v1/scale_100/lpa/GraphX_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/cc/GraphFrames_plan.txt",
+      "output": "ket_qua/benchmark_main_v1/scale_100/cc/GraphFrames_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/cc/GraphFrames_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/cc/GraphX_plan.txt",
+      "output": "ket_qua/benchmark_main_v1/scale_100/cc/GraphX_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/cc/GraphX_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/degree/GraphFrames_plan.txt",
+      "output": "ket_qua/benchmark_main_v1/scale_100/degree/GraphFrames_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/degree/GraphFrames_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/degree/GraphX_plan.txt",
+      "output": "ket_qua/benchmark_main_v1/scale_100/degree/GraphX_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/degree/GraphX_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/in_degree/GraphFrames_plan.txt",
+      "output": "ket_qua/benchmark_main_v1/scale_100/in_degree/GraphFrames_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/in_degree/GraphFrames_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/in_degree/GraphX_plan.txt",
+      "output": "ket_qua/benchmark_main_v1/scale_100/in_degree/GraphX_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/in_degree/GraphX_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/motif/GraphFrames_plan.txt",
+      "output": "ket_qua/benchmark_main_v1/scale_100/motif/GraphFrames_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/motif/GraphFrames_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/motif/GraphX_plan.txt",
+      "output": "ket_qua/benchmark_main_v1/scale_100/motif/GraphX_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/motif/GraphX_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/out_degree/GraphFrames_plan.txt",
+      "output": "ket_qua/benchmark_main_v1/scale_100/out_degree/GraphFrames_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/out_degree/GraphFrames_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/out_degree/GraphX_plan.txt",
+      "output": "ket_qua/benchmark_main_v1/scale_100/out_degree/GraphX_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/out_degree/GraphX_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/pagerank/GraphFrames_plan.txt",
+      "output": "ket_qua/benchmark_main_v1/scale_100/pagerank/GraphFrames_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/pagerank/GraphFrames_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/pagerank/GraphX_plan.txt",
+      "output": "ket_qua/benchmark_main_v1/scale_100/pagerank/GraphX_plan.txt",
+      "kind": "execution_plans",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/pagerank/GraphX_plan.txt"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark-main-v1.log",
+      "output": "ket_qua/benchmark-main-v1.log",
+      "kind": "logs",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark-main-v1.log"
+    },
+    {
+      "source": "sources/scala_typecheck.log",
+      "output": "nguon_tham_khao/scala_typecheck.log",
+      "kind": "logs",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "sources/scala_typecheck.log"
+    },
+    {
+      "source": "sources/BO_SUNG_20261027.md",
+      "output": "nguon_tham_khao/BO_SUNG_20261027.md",
+      "kind": "markdown_documents",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "sources/BO_SUNG_20261027.md"
+    },
+    {
+      "source": "sources/GIAI_THICH_RUNTIME.md",
+      "output": "nguon_tham_khao/GIAI_THICH_RUNTIME.md",
+      "kind": "markdown_documents",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "sources/GIAI_THICH_RUNTIME.md"
+    },
+    {
+      "source": "sources/graphframes_findings.md",
+      "output": "nguon_tham_khao/graphframes_findings.md",
+      "kind": "markdown_documents",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "sources/graphframes_findings.md"
+    },
+    {
+      "source": "sources/graphx_findings.md",
+      "output": "nguon_tham_khao/graphx_findings.md",
+      "kind": "markdown_documents",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "sources/graphx_findings.md"
+    },
+    {
+      "source": "sources/NGUON_CHINH_THUC.md",
+      "output": "nguon_tham_khao/NGUON_CHINH_THUC.md",
+      "kind": "markdown_documents",
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "sources/NGUON_CHINH_THUC.md"
+    },
+    {
+      "source": "sources/docx_quality.json",
+      "output": "nguon_tham_khao/docx_quality.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "sources/docx_quality.json"
+    },
+    {
+      "source": "sources/examples.json",
+      "output": "nguon_tham_khao/examples.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "sources/examples.json"
+    },
+    {
+      "source": "sources/gf_extra_algorithms.json",
+      "output": "nguon_tham_khao/gf_extra_algorithms.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "sources/gf_extra_algorithms.json"
+    },
+    {
+      "source": "sources/notebook_manifest.json",
+      "output": "nguon_tham_khao/notebook_manifest.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "sources/notebook_manifest.json"
+    },
+    {
+      "source": "sources/package_checksums.json",
+      "output": "nguon_tham_khao/package_checksums.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "sources/package_checksums.json"
+    },
+    {
+      "source": "sources/runtime_analysis.json",
+      "output": "nguon_tham_khao/runtime_analysis.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "sources/runtime_analysis.json"
+    },
+    {
+      "source": "sources/runtime_evidence/inventory.json",
+      "output": "ket_qua/kiem_ke_bang_chung_goc.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "inventory.json"
+    },
+    {
+      "source": "sources/runtime_evidence/reports/hardware_metadata.json",
+      "output": "ket_qua/thong_tin_may/hardware_metadata.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "reports/hardware_metadata.json"
+    },
+    {
+      "source": "sources/runtime_evidence/reports/post_run_diagnostics.json",
+      "output": "ket_qua/thong_tin_may/post_run_diagnostics.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "reports/post_run_diagnostics.json"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_cc_control_v1/comparison_with_main.json",
+      "output": "ket_qua/benchmark_cc_control_v1/comparison_with_main.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "results/benchmark_cc_control_v1/comparison_with_main.json"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_cc_control_v1/run_metadata.json",
+      "output": "ket_qua/benchmark_cc_control_v1/run_metadata.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "results/benchmark_cc_control_v1/run_metadata.json"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_cc_control_v1/scale_100/cc/correctness.json",
+      "output": "ket_qua/benchmark_cc_control_v1/scale_100/cc/correctness.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "results/benchmark_cc_control_v1/scale_100/cc/correctness.json"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_lpa_v1/run_metadata.json",
+      "output": "ket_qua/benchmark_lpa_v1/run_metadata.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "results/benchmark_lpa_v1/run_metadata.json"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_lpa_v1/scale_100/lpa/correctness.json",
+      "output": "ket_qua/benchmark_lpa_v1/scale_100/lpa/correctness.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "results/benchmark_lpa_v1/scale_100/lpa/correctness.json"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/run_metadata.json",
+      "output": "ket_qua/benchmark_main_v1/run_metadata.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "results/benchmark_main_v1/run_metadata.json"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/cc/correctness.json",
+      "output": "ket_qua/benchmark_main_v1/scale_100/cc/correctness.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/cc/correctness.json"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/degree/correctness.json",
+      "output": "ket_qua/benchmark_main_v1/scale_100/degree/correctness.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/degree/correctness.json"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/in_degree/correctness.json",
+      "output": "ket_qua/benchmark_main_v1/scale_100/in_degree/correctness.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/in_degree/correctness.json"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/motif/correctness.json",
+      "output": "ket_qua/benchmark_main_v1/scale_100/motif/correctness.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/motif/correctness.json"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/out_degree/correctness.json",
+      "output": "ket_qua/benchmark_main_v1/scale_100/out_degree/correctness.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/out_degree/correctness.json"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/pagerank/correctness.json",
+      "output": "ket_qua/benchmark_main_v1/scale_100/pagerank/correctness.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "results/benchmark_main_v1/scale_100/pagerank/correctness.json"
+    },
+    {
+      "source": "sources/sources.json",
+      "output": "nguon_tham_khao/sources.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "sources/sources.json"
+    },
+    {
+      "source": "sources/validation.json",
+      "output": "nguon_tham_khao/validation.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "sources/validation.json"
+    },
+    {
+      "source": "sources/visual_review.json",
+      "output": "nguon_tham_khao/visual_review.json",
+      "kind": "json",
+      "restored": "same parsed content; original formatting not asserted",
+      "original_recovery_path": "sources/visual_review.json"
+    },
+    {
+      "source": "sources/capability_and_code_metrics.csv",
+      "output": "nguon_tham_khao/capability_and_code_metrics.csv",
+      "kind": "csv",
+      "rows": 39,
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "sources/capability_and_code_metrics.csv"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_cc_control_v1/graph_sizes.csv",
+      "output": "ket_qua/benchmark_cc_control_v1/graph_sizes.csv",
+      "kind": "csv",
+      "rows": 2,
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_cc_control_v1/graph_sizes.csv"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_cc_control_v1/raw_trials.csv",
+      "output": "ket_qua/benchmark_cc_control_v1/raw_trials.csv",
+      "kind": "csv",
+      "rows": 8,
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_cc_control_v1/raw_trials.csv"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_cc_control_v1/summary.csv",
+      "output": "ket_qua/benchmark_cc_control_v1/summary.csv",
+      "kind": "csv",
+      "rows": 2,
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_cc_control_v1/summary.csv"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_lpa_v1/graph_sizes.csv",
+      "output": "ket_qua/benchmark_lpa_v1/graph_sizes.csv",
+      "kind": "csv",
+      "rows": 2,
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_lpa_v1/graph_sizes.csv"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_lpa_v1/raw_trials.csv",
+      "output": "ket_qua/benchmark_lpa_v1/raw_trials.csv",
+      "kind": "csv",
+      "rows": 8,
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_lpa_v1/raw_trials.csv"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_lpa_v1/summary.csv",
+      "output": "ket_qua/benchmark_lpa_v1/summary.csv",
+      "kind": "csv",
+      "rows": 2,
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_lpa_v1/summary.csv"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/graph_sizes.csv",
+      "output": "ket_qua/benchmark_main_v1/graph_sizes.csv",
+      "kind": "csv",
+      "rows": 10,
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/graph_sizes.csv"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/raw_trials.csv",
+      "output": "ket_qua/benchmark_main_v1/raw_trials.csv",
+      "kind": "csv",
+      "rows": 240,
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/raw_trials.csv"
+    },
+    {
+      "source": "sources/runtime_evidence/results/benchmark_main_v1/summary.csv",
+      "output": "ket_qua/benchmark_main_v1/summary.csv",
+      "kind": "csv",
+      "rows": 60,
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "results/benchmark_main_v1/summary.csv"
+    },
+    {
+      "source": "sources/runtime_full_scale.csv",
+      "output": "nguon_tham_khao/runtime_full_scale.csv",
+      "kind": "csv",
+      "rows": 7,
+      "original_byte_hash_matches": true,
+      "original_recovery_path": "sources/runtime_full_scale.csv"
+    }
+  ],
+  "new_spark_jobs": 0,
+  "data_parquet_recovered": false,
+  "current_root": "C:\\Users\\ADMIN\\Draft-for-BigData\\thucnghiem"
+}

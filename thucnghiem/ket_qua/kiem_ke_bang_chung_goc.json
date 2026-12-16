@@ -1,0 +1,194 @@
+{
+  "results/benchmark_main_v1/run_metadata.json": {
+    "sha256": "2780feca9d7e8e1bd2e31920f58ea2a1bb10d3cb53ace1fed4e5f079726e692d",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/run_metadata.json"
+  },
+  "results/benchmark_main_v1/raw_trials.csv": {
+    "sha256": "d9569534addfaae2ee5a1ff39a0771309180087018940744c55b759581c3f40c",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/raw_trials.csv"
+  },
+  "results/benchmark_main_v1/summary.csv": {
+    "sha256": "342747e4a997556074ab1b70a7b899bacec2e8ec7caa574bf1fbb3e5e4cb8c1a",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/summary.csv"
+  },
+  "results/benchmark_main_v1/graph_sizes.csv": {
+    "sha256": "5972e50aaa2813b9d4be46c5c2ba53b4f37f122c75c77d59500dab1ab7fba860",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/graph_sizes.csv"
+  },
+  "results/benchmark_main_v1/scale_100/cc/correctness.json": {
+    "sha256": "6a0e53c9432d5135f8a300d5a8506d293d8bf51003ea6fdda1d1d76890ea6720",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/cc/correctness.json"
+  },
+  "results/benchmark_main_v1/scale_100/cc/GraphFrames_plan.txt": {
+    "sha256": "c0812374fcaf23786ad9f29a54d755a4ea3a124e517c6563099d651ecf60979e",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/cc/GraphFrames_plan.txt"
+  },
+  "results/benchmark_main_v1/scale_100/cc/GraphX_plan.txt": {
+    "sha256": "705e0013371a4c0158c7f308a2f206d051919552d6495a1b0e3f78e5b9821dd0",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/cc/GraphX_plan.txt"
+  },
+  "results/benchmark_main_v1/scale_100/degree/correctness.json": {
+    "sha256": "d292292f10149648ead46b15f767f0dac85681c34380542041dd12a49b697090",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/degree/correctness.json"
+  },
+  "results/benchmark_main_v1/scale_100/degree/GraphFrames_plan.txt": {
+    "sha256": "d94e16b4bcb1ff2b1d93f94bf1221863da307413a7ec05236fc4502c0d99abe7",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/degree/GraphFrames_plan.txt"
+  },
+  "results/benchmark_main_v1/scale_100/degree/GraphX_plan.txt": {
+    "sha256": "deaaab0ced68b5d9c420800cb66c88512e14d39e5d5b9a57bb1ea1a9ded05fff",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/degree/GraphX_plan.txt"
+  },
+  "results/benchmark_main_v1/scale_100/in_degree/correctness.json": {
+    "sha256": "3b098e687fa392220bcbd0700e43366c7dacef3ce36cdff33d8e8a366eea95af",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/in_degree/correctness.json"
+  },
+  "results/benchmark_main_v1/scale_100/in_degree/GraphFrames_plan.txt": {
+    "sha256": "11b7985889f92a0a00d46effc67cd66a481ebd31798828afc7e9de8adbf0c4a1",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/in_degree/GraphFrames_plan.txt"
+  },
+  "results/benchmark_main_v1/scale_100/in_degree/GraphX_plan.txt": {
+    "sha256": "5b7695217985e3fc5b10e678bc1d408d4f93f33a507f35d23d13627142ab70b5",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/in_degree/GraphX_plan.txt"
+  },
+  "results/benchmark_main_v1/scale_100/motif/correctness.json": {
+    "sha256": "9e4ee9e4bee0d26f874bde07e295f8bdd1462d64e3839b1f1bb2cd354cfd7ab1",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/motif/correctness.json"
+  },
+  "results/benchmark_main_v1/scale_100/motif/GraphFrames_plan.txt": {
+    "sha256": "5af9aa386be769c5af0fba468ed48a3cd6b1da42fc440660d8ba801ebf8f48ae",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/motif/GraphFrames_plan.txt"
+  },
+  "results/benchmark_main_v1/scale_100/motif/GraphX_plan.txt": {
+    "sha256": "d162b39f1b612c5f1a8705c9a64a18f7d866b2e758bb7f6f05bbb8117284b40b",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/motif/GraphX_plan.txt"
+  },
+  "results/benchmark_main_v1/scale_100/out_degree/correctness.json": {
+    "sha256": "462cdab7bb7c09eceae94152174d339efa96f0f64c2f7fbd9873e720c5468c57",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/out_degree/correctness.json"
+  },
+  "results/benchmark_main_v1/scale_100/out_degree/GraphFrames_plan.txt": {
+    "sha256": "65d375c6114111f5007fb704600d96244f6f20ed0423dabce9d6508f1394c49d",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/out_degree/GraphFrames_plan.txt"
+  },
+  "results/benchmark_main_v1/scale_100/out_degree/GraphX_plan.txt": {
+    "sha256": "27a9936cbd2cac37f5c7b9fec1a857f16babff131609d18e3643fb2687138712",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/out_degree/GraphX_plan.txt"
+  },
+  "results/benchmark_main_v1/scale_100/pagerank/correctness.json": {
+    "sha256": "44cb538e313913d726e061644cc002eaf092098e38189eac385606b0c40fbb5c",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/pagerank/correctness.json"
+  },
+  "results/benchmark_main_v1/scale_100/pagerank/GraphFrames_plan.txt": {
+    "sha256": "b33666ac7a2d9f01c45da42bbb2334e0c4ba47d82ca7fea9a5a079138145ceb1",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/pagerank/GraphFrames_plan.txt"
+  },
+  "results/benchmark_main_v1/scale_100/pagerank/GraphX_plan.txt": {
+    "sha256": "9d4e58670050e8c258f25594222e3cd7b1b3dabac3f6b600db77d08fbfa2b105",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_main_v1/scale_100/pagerank/GraphX_plan.txt"
+  },
+  "results/benchmark_lpa_v1/run_metadata.json": {
+    "sha256": "95a538d914ef43558434def50713ea4b4e28cd08a4478c2cc57beba21cb0fd1f",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_lpa_v1/run_metadata.json"
+  },
+  "results/benchmark_lpa_v1/raw_trials.csv": {
+    "sha256": "6e67572d7fd95100beb59d058a3f0e87ba599a016d7db6d05cecbba10c97b2c7",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_lpa_v1/raw_trials.csv"
+  },
+  "results/benchmark_lpa_v1/summary.csv": {
+    "sha256": "7590ba3cb166a0bd6e883bcac981e0f7a032293831088a6248b782b90286076e",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_lpa_v1/summary.csv"
+  },
+  "results/benchmark_lpa_v1/graph_sizes.csv": {
+    "sha256": "bd72d42dfd6535625da2b68ab85221cd86b8eb41d674403ecdd04e4b11881b31",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_lpa_v1/graph_sizes.csv"
+  },
+  "results/benchmark_lpa_v1/scale_100/lpa/correctness.json": {
+    "sha256": "0aff55d40f4ace48c12a9c8a8690a128076b291169469c592c2edb92c58d69dc",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_lpa_v1/scale_100/lpa/correctness.json"
+  },
+  "results/benchmark_lpa_v1/scale_100/lpa/GraphFrames_plan.txt": {
+    "sha256": "8f8a4bf171101cad8c36cfee2bf491f40cb6ee329f6fc6871c77e14de95a3b6f",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_lpa_v1/scale_100/lpa/GraphFrames_plan.txt"
+  },
+  "results/benchmark_lpa_v1/scale_100/lpa/GraphX_plan.txt": {
+    "sha256": "626896a20b0bb9970aa2bcd379f65322c6e0ac9e22760e49f1e8f13692bd7069",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_lpa_v1/scale_100/lpa/GraphX_plan.txt"
+  },
+  "results/benchmark_cc_control_v1/run_metadata.json": {
+    "sha256": "fe09f1e0e761ba0d19faa3785047f8ae9fe8c01e370fcf1b5a83ac60f747ceb1",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_cc_control_v1/run_metadata.json"
+  },
+  "results/benchmark_cc_control_v1/raw_trials.csv": {
+    "sha256": "5c1202a52d05a22f51eeeea65051b94f6139ad3ee9441c4072ac590b777441ef",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_cc_control_v1/raw_trials.csv"
+  },
+  "results/benchmark_cc_control_v1/summary.csv": {
+    "sha256": "493b843c401f6ebe842235fd3c7306f185dbdc508aadbf42a10eb787a618fad7",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_cc_control_v1/summary.csv"
+  },
+  "results/benchmark_cc_control_v1/graph_sizes.csv": {
+    "sha256": "bd72d42dfd6535625da2b68ab85221cd86b8eb41d674403ecdd04e4b11881b31",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_cc_control_v1/graph_sizes.csv"
+  },
+  "results/benchmark_cc_control_v1/scale_100/cc/correctness.json": {
+    "sha256": "6a0e53c9432d5135f8a300d5a8506d293d8bf51003ea6fdda1d1d76890ea6720",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_cc_control_v1/scale_100/cc/correctness.json"
+  },
+  "results/benchmark_cc_control_v1/scale_100/cc/GraphFrames_plan.txt": {
+    "sha256": "04c602099fb61d0ebf46cbd6104f742f73252ab394de54623b86f76a54c1ce12",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_cc_control_v1/scale_100/cc/GraphFrames_plan.txt"
+  },
+  "results/benchmark_cc_control_v1/scale_100/cc/GraphX_plan.txt": {
+    "sha256": "d86ab7593d7de4f5cd9bfd16153a08b613c76984765012808c2db9d8cf7b6865",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_cc_control_v1/scale_100/cc/GraphX_plan.txt"
+  },
+  "src/main/scala/evaluation/BenchmarkStudy.scala": {
+    "sha256": "362a49071643babf389c7d9b50236cd1407c1a7746f6a024d91bf6d27d02571c",
+    "packaged_path": "sources/runtime_evidence/src/main/scala/evaluation/BenchmarkStudy.scala"
+  },
+  "src/main/scala/evaluation/ResearchIO.scala": {
+    "sha256": "2e9bc2b4d2af75cbefb5256a0c3b40d7847f1ec4f57cf5150844b73f52f0a1dc",
+    "packaged_path": "sources/runtime_evidence/src/main/scala/evaluation/ResearchIO.scala"
+  },
+  "src/main/scala/algorithms/GraphXWorkloads.scala": {
+    "sha256": "9f2087c38c366cc92753d401bad968f535aa91f2b99f352e59e058e2739005ff",
+    "packaged_path": "sources/runtime_evidence/src/main/scala/algorithms/GraphXWorkloads.scala"
+  },
+  "src/main/scala/algorithms/GraphFramesWorkloads.scala": {
+    "sha256": "638ad115d27e86480c2702a93b8ca29a4252696c20292696055f3ec08804c523",
+    "packaged_path": "sources/runtime_evidence/src/main/scala/algorithms/GraphFramesWorkloads.scala"
+  },
+  "src/main/scala/algorithms/WorkloadOutput.scala": {
+    "sha256": "68c33287a59ab3ef3e3a8c62694e5ebe3e98ff741647e27a626f4d3ce6985422",
+    "packaged_path": "sources/runtime_evidence/src/main/scala/algorithms/WorkloadOutput.scala"
+  },
+  "src/main/scala/common/GraphLoader.scala": {
+    "sha256": "52f84330dd8c98d328c5c9e614e50a92c4b0f116715db7dc0c9a7121e6118e43",
+    "packaged_path": "sources/runtime_evidence/src/main/scala/common/GraphLoader.scala"
+  },
+  "src/main/scala/common/RunConfig.scala": {
+    "sha256": "327ea6d76336f1c9766296e9bf446321255a55b2612a97da737ebe05183e5764",
+    "packaged_path": "sources/runtime_evidence/src/main/scala/common/RunConfig.scala"
+  },
+  "src/main/scala/common/GraphProvenance.scala": {
+    "sha256": "87794c35c75c1171d3f2b4930cd820c02cce9cf0694dc41164085fd98d646e9b",
+    "packaged_path": "sources/runtime_evidence/src/main/scala/common/GraphProvenance.scala"
+  },
+  "results/benchmark_cc_control_v1/comparison_with_main.json": {
+    "sha256": "b5f4e315f07582f34e29cea2be32680408b08f6fd70b1f974248202453a0252d",
+    "packaged_path": "sources/runtime_evidence/results/benchmark_cc_control_v1/comparison_with_main.json"
+  },
+  "reports/post_run_diagnostics.json": {
+    "sha256": "c3b37a3066ab184ff1d420cb6a73cbf8425e8605b04726e91e3aa7fa77543b73",
+    "packaged_path": "sources/runtime_evidence/reports/post_run_diagnostics.json"
+  },
+  "reports/hardware_metadata.json": {
+    "sha256": "0ed4dde4be7b062bd610763f2ca5e9e5d50ec2d89bc4e30ee8a7893834878132",
+    "packaged_path": "sources/runtime_evidence/reports/hardware_metadata.json"
+  },
+  "results/benchmark-main-v1.log": {
+    "sha256": "9766630391b13e7f07f2b551c4fef4de5f758becdb934f462944c7fdcbc6c26f",
+    "packaged_path": "sources/runtime_evidence/results/benchmark-main-v1.log"
+  }
+}

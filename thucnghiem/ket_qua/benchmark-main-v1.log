@@ -1,0 +1,350 @@
+[info] welcome to sbt 2.0.11 (Eclipse Adoptium Java 17.0.20.1)
+[info] loading project definition from C:\projects\aml-graph-benchmark\project
+[info] set current project to AML-Graph-Benchmark (in build file:/C:/projects/aml-graph-benchmark/)
+[info] Executing in batch mode. For better performance use sbt's shell
+[info] compiling 1 Scala source to C:\projects\aml-graph-benchmark\target\out\jvm\scala-2.13.18\aml-graph-benchmark\classes ...
+[warn] 4 deprecations; re-run with -deprecation for details
+[warn] one warning found
+[info] done compiling
+[success] elapsed time: 8 s, cache 77%, 7 disk cache hits, 2 onsite tasks
+[info] running (fork) evaluation.BenchmarkStudy --out results/benchmark_main_v1
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/10/22 21:48:35 INFO SparkContext: Running Spark version 4.2.0
+26/10/22 21:48:35 INFO SparkContext: OS info Windows 11, 10.0, amd64
+26/10/22 21:48:35 INFO SparkContext: Java version 17.0.20.1+1
+26/10/22 21:48:35 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://cwiki.apache.org/confluence/display/HADOOP2/WindowsProblems
+26/10/22 21:48:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/10/22 21:48:35 INFO ResourceUtils: ==============================================================
+26/10/22 21:48:35 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/10/22 21:48:35 INFO ResourceUtils: ==============================================================
+26/10/22 21:48:35 INFO SparkContext: Submitted application: AML reproducible API scalability study
+26/10/22 21:48:35 INFO SecurityManager: Changing view acls to: ADMIN
+26/10/22 21:48:35 INFO SecurityManager: Changing modify acls to: ADMIN
+26/10/22 21:48:35 INFO SecurityManager: Changing view acls groups to: ADMIN
+26/10/22 21:48:35 INFO SecurityManager: Changing modify acls groups to: ADMIN
+26/10/22 21:48:35 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ADMIN groups with view permissions: EMPTY; users with modify permissions: ADMIN; groups with modify permissions: EMPTY; RPC SSL disabled
+26/10/22 21:48:35 INFO Utils: Successfully started service 'sparkDriver' on port 56947.
+26/10/22 21:48:35 INFO SparkEnv: Registering MapOutputTracker
+26/10/22 21:48:35 INFO SparkEnv: Registering BlockManagerMaster
+26/10/22 21:48:35 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/10/22 21:48:35 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/10/22 21:48:35 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/10/22 21:48:35 INFO DiskBlockManager: Created local directory at C:\Users\ADMIN\AppData\Local\Temp\blockmgr-7af3b3ca-ee1a-43ce-b4d1-c5312f71793f
+26/10/22 21:48:35 INFO SparkEnv: Registering OutputCommitCoordinator
+26/10/22 21:48:35 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/10/22 21:48:35 INFO ResourceProfile: Limiting resource is cpu
+26/10/22 21:48:35 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/10/22 21:48:35 INFO SecurityManager: Changing view acls to: ADMIN
+26/10/22 21:48:35 INFO SecurityManager: Changing modify acls to: ADMIN
+26/10/22 21:48:35 INFO SecurityManager: Changing view acls groups to: ADMIN
+26/10/22 21:48:35 INFO SecurityManager: Changing modify acls groups to: ADMIN
+26/10/22 21:48:35 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ADMIN groups with view permissions: EMPTY; users with modify permissions: ADMIN; groups with modify permissions: EMPTY; RPC SSL disabled
+26/10/22 21:48:36 INFO Executor: Starting executor ID driver on host host.docker.internal
+26/10/22 21:48:36 INFO Executor: Running Spark version 4.2.0
+26/10/22 21:48:36 INFO Executor: OS info Windows 11, 10.0, amd64
+26/10/22 21:48:36 INFO Executor: Java version 17.0.20.1+1
+26/10/22 21:48:36 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/10/22 21:48:36 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4b4969ea for default.
+26/10/22 21:48:36 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 56948.
+26/10/22 21:48:36 INFO NettyBlockTransferService: Server created on 127.0.0.1:56948
+26/10/22 21:48:36 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/10/22 21:48:36 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 127.0.0.1, 56948, None)
+26/10/22 21:48:36 INFO BlockManagerMasterEndpoint: Registering block manager 127.0.0.1:56948 with 2.2 GiB RAM, BlockManagerId(driver, 127.0.0.1, 56948, None)
+26/10/22 21:48:36 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 127.0.0.1, 56948, None)
+26/10/22 21:48:36 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 127.0.0.1, 56948, None)
+STUDY scale=10 vertices=422734 transfers=449654 aggregate_pairs=64727
+TRIAL scale=10 task=in_degree framework=GraphX phase=warmup rep=-1 seconds=4.9964 PASS
+TRIAL scale=10 task=in_degree framework=GraphFrames phase=warmup rep=-1 seconds=0.9906 PASS
+TRIAL scale=10 task=in_degree framework=GraphFrames phase=timed rep=0 seconds=0.5483 PASS
+TRIAL scale=10 task=in_degree framework=GraphX phase=timed rep=0 seconds=1.6913 PASS
+TRIAL scale=10 task=in_degree framework=GraphX phase=timed rep=1 seconds=1.4703 PASS
+TRIAL scale=10 task=in_degree framework=GraphFrames phase=timed rep=1 seconds=0.3916 PASS
+TRIAL scale=10 task=in_degree framework=GraphFrames phase=timed rep=2 seconds=0.4466 PASS
+TRIAL scale=10 task=in_degree framework=GraphX phase=timed rep=2 seconds=1.4243 PASS
+CORRECTNESS scale=10 task=in_degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 449654)
+TRIAL scale=10 task=out_degree framework=GraphFrames phase=warmup rep=-1 seconds=0.5630 PASS
+TRIAL scale=10 task=out_degree framework=GraphX phase=warmup rep=-1 seconds=1.6295 PASS
+TRIAL scale=10 task=out_degree framework=GraphX phase=timed rep=0 seconds=1.3007 PASS
+TRIAL scale=10 task=out_degree framework=GraphFrames phase=timed rep=0 seconds=0.3469 PASS
+TRIAL scale=10 task=out_degree framework=GraphFrames phase=timed rep=1 seconds=0.3902 PASS
+TRIAL scale=10 task=out_degree framework=GraphX phase=timed rep=1 seconds=1.2161 PASS
+TRIAL scale=10 task=out_degree framework=GraphX phase=timed rep=2 seconds=1.2355 PASS
+TRIAL scale=10 task=out_degree framework=GraphFrames phase=timed rep=2 seconds=0.3617 PASS
+CORRECTNESS scale=10 task=out_degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 449654)
+TRIAL scale=10 task=degree framework=GraphX phase=warmup rep=-1 seconds=1.6311 PASS
+TRIAL scale=10 task=degree framework=GraphFrames phase=warmup rep=-1 seconds=0.8378 PASS
+TRIAL scale=10 task=degree framework=GraphFrames phase=timed rep=0 seconds=0.5727 PASS
+TRIAL scale=10 task=degree framework=GraphX phase=timed rep=0 seconds=1.3237 PASS
+TRIAL scale=10 task=degree framework=GraphX phase=timed rep=1 seconds=1.4219 PASS
+TRIAL scale=10 task=degree framework=GraphFrames phase=timed rep=1 seconds=0.5564 PASS
+TRIAL scale=10 task=degree framework=GraphFrames phase=timed rep=2 seconds=0.5078 PASS
+TRIAL scale=10 task=degree framework=GraphX phase=timed rep=2 seconds=1.4287 PASS
+CORRECTNESS scale=10 task=degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 899308)
+TRIAL scale=10 task=pagerank framework=GraphFrames phase=warmup rep=-1 seconds=6.1278 PASS
+TRIAL scale=10 task=pagerank framework=GraphX phase=warmup rep=-1 seconds=3.0508 PASS
+TRIAL scale=10 task=pagerank framework=GraphX phase=timed rep=0 seconds=2.3408 PASS
+TRIAL scale=10 task=pagerank framework=GraphFrames phase=timed rep=0 seconds=4.3021 PASS
+TRIAL scale=10 task=pagerank framework=GraphFrames phase=timed rep=1 seconds=4.1136 PASS
+TRIAL scale=10 task=pagerank framework=GraphX phase=timed rep=1 seconds=2.4453 PASS
+TRIAL scale=10 task=pagerank framework=GraphX phase=timed rep=2 seconds=2.3250 PASS
+TRIAL scale=10 task=pagerank framework=GraphFrames phase=timed rep=2 seconds=3.7920 PASS
+CORRECTNESS scale=10 task=pagerank PASS HashMap(absolute_tolerance -> 1.0E-9, vector_mismatches -> 0, status -> PASS, max_abs_error -> 0.0, spearman_average_ties_rounded_12dp -> 1.0, top100_overlap -> 1.0, top10_overlap -> 1.0, relative_tolerance -> 1.0E-8)
+TRIAL scale=10 task=cc framework=GraphX phase=warmup rep=-1 seconds=3.8910 PASS
+TRIAL scale=10 task=cc framework=GraphFrames phase=warmup rep=-1 seconds=30.3854 PASS
+TRIAL scale=10 task=cc framework=GraphFrames phase=timed rep=0 seconds=28.9941 PASS
+TRIAL scale=10 task=cc framework=GraphX phase=timed rep=0 seconds=2.9747 PASS
+TRIAL scale=10 task=cc framework=GraphX phase=timed rep=1 seconds=2.8525 PASS
+TRIAL scale=10 task=cc framework=GraphFrames phase=timed rep=1 seconds=29.9546 PASS
+TRIAL scale=10 task=cc framework=GraphFrames phase=timed rep=2 seconds=29.0728 PASS
+TRIAL scale=10 task=cc framework=GraphX phase=timed rep=2 seconds=3.1144 PASS
+CORRECTNESS scale=10 task=cc PASS Map(status -> PASS, canonical_membership_differences -> 0, components -> 358119, largest_component_vertices -> 2150)
+TRIAL scale=10 task=motif framework=GraphFrames phase=warmup rep=-1 seconds=1.0547 PASS
+TRIAL scale=10 task=motif framework=GraphX phase=warmup rep=-1 seconds=1.2822 PASS
+TRIAL scale=10 task=motif framework=GraphX phase=timed rep=0 seconds=0.8101 PASS
+TRIAL scale=10 task=motif framework=GraphFrames phase=timed rep=0 seconds=0.3749 PASS
+TRIAL scale=10 task=motif framework=GraphFrames phase=timed rep=1 seconds=0.3892 PASS
+TRIAL scale=10 task=motif framework=GraphX phase=timed rep=1 seconds=0.8332 PASS
+TRIAL scale=10 task=motif framework=GraphX phase=timed rep=2 seconds=0.7676 PASS
+TRIAL scale=10 task=motif framework=GraphFrames phase=timed rep=2 seconds=0.3813 PASS
+CORRECTNESS scale=10 task=motif PASS HashMap(distinct_directed_cycles -> 0, raw_triplets_all_three_rotations -> 0, transaction_triplets_rotations_merged -> 0, difference_rows -> 0, status -> PASS)
+STUDY scale=25 vertices=422734 transfers=1122786 aggregate_pairs=161761
+TRIAL scale=25 task=in_degree framework=GraphFrames phase=warmup rep=-1 seconds=0.9964 PASS
+TRIAL scale=25 task=in_degree framework=GraphX phase=warmup rep=-1 seconds=2.5551 PASS
+TRIAL scale=25 task=in_degree framework=GraphX phase=timed rep=0 seconds=2.3463 PASS
+TRIAL scale=25 task=in_degree framework=GraphFrames phase=timed rep=0 seconds=0.4770 PASS
+TRIAL scale=25 task=in_degree framework=GraphFrames phase=timed rep=1 seconds=0.4972 PASS
+TRIAL scale=25 task=in_degree framework=GraphX phase=timed rep=1 seconds=2.0177 PASS
+TRIAL scale=25 task=in_degree framework=GraphX phase=timed rep=2 seconds=2.0599 PASS
+TRIAL scale=25 task=in_degree framework=GraphFrames phase=timed rep=2 seconds=0.4971 PASS
+CORRECTNESS scale=25 task=in_degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 1122786)
+TRIAL scale=25 task=out_degree framework=GraphX phase=warmup rep=-1 seconds=2.3271 PASS
+TRIAL scale=25 task=out_degree framework=GraphFrames phase=warmup rep=-1 seconds=0.6556 PASS
+TRIAL scale=25 task=out_degree framework=GraphFrames phase=timed rep=0 seconds=0.4769 PASS
+TRIAL scale=25 task=out_degree framework=GraphX phase=timed rep=0 seconds=2.0274 PASS
+TRIAL scale=25 task=out_degree framework=GraphX phase=timed rep=1 seconds=2.0393 PASS
+TRIAL scale=25 task=out_degree framework=GraphFrames phase=timed rep=1 seconds=0.4289 PASS
+TRIAL scale=25 task=out_degree framework=GraphFrames phase=timed rep=2 seconds=0.4297 PASS
+TRIAL scale=25 task=out_degree framework=GraphX phase=timed rep=2 seconds=2.0381 PASS
+CORRECTNESS scale=25 task=out_degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 1122786)
+TRIAL scale=25 task=degree framework=GraphFrames phase=warmup rep=-1 seconds=0.8681 PASS
+TRIAL scale=25 task=degree framework=GraphX phase=warmup rep=-1 seconds=2.2529 PASS
+TRIAL scale=25 task=degree framework=GraphX phase=timed rep=0 seconds=2.1257 PASS
+TRIAL scale=25 task=degree framework=GraphFrames phase=timed rep=0 seconds=0.6911 PASS
+TRIAL scale=25 task=degree framework=GraphFrames phase=timed rep=1 seconds=0.6220 PASS
+TRIAL scale=25 task=degree framework=GraphX phase=timed rep=1 seconds=2.1478 PASS
+TRIAL scale=25 task=degree framework=GraphX phase=timed rep=2 seconds=2.0434 PASS
+TRIAL scale=25 task=degree framework=GraphFrames phase=timed rep=2 seconds=0.6333 PASS
+CORRECTNESS scale=25 task=degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 2245572)
+TRIAL scale=25 task=pagerank framework=GraphX phase=warmup rep=-1 seconds=2.4159 PASS
+TRIAL scale=25 task=pagerank framework=GraphFrames phase=warmup rep=-1 seconds=4.8437 PASS
+TRIAL scale=25 task=pagerank framework=GraphFrames phase=timed rep=0 seconds=3.7397 PASS
+TRIAL scale=25 task=pagerank framework=GraphX phase=timed rep=0 seconds=2.2169 PASS
+TRIAL scale=25 task=pagerank framework=GraphX phase=timed rep=1 seconds=1.9789 PASS
+TRIAL scale=25 task=pagerank framework=GraphFrames phase=timed rep=1 seconds=3.5952 PASS
+TRIAL scale=25 task=pagerank framework=GraphFrames phase=timed rep=2 seconds=3.6643 PASS
+TRIAL scale=25 task=pagerank framework=GraphX phase=timed rep=2 seconds=2.0849 PASS
+CORRECTNESS scale=25 task=pagerank PASS HashMap(absolute_tolerance -> 1.0E-9, vector_mismatches -> 0, status -> PASS, max_abs_error -> 0.0, spearman_average_ties_rounded_12dp -> 1.0, top100_overlap -> 1.0, top10_overlap -> 1.0, relative_tolerance -> 1.0E-8)
+TRIAL scale=25 task=cc framework=GraphFrames phase=warmup rep=-1 seconds=37.7034 PASS
+TRIAL scale=25 task=cc framework=GraphX phase=warmup rep=-1 seconds=7.0086 PASS
+TRIAL scale=25 task=cc framework=GraphX phase=timed rep=0 seconds=6.8642 PASS
+TRIAL scale=25 task=cc framework=GraphFrames phase=timed rep=0 seconds=38.0508 PASS
+TRIAL scale=25 task=cc framework=GraphFrames phase=timed rep=1 seconds=36.4771 PASS
+TRIAL scale=25 task=cc framework=GraphX phase=timed rep=1 seconds=7.2075 PASS
+TRIAL scale=25 task=cc framework=GraphX phase=timed rep=2 seconds=6.7487 PASS
+TRIAL scale=25 task=cc framework=GraphFrames phase=timed rep=2 seconds=37.1619 PASS
+CORRECTNESS scale=25 task=cc PASS Map(status -> PASS, canonical_membership_differences -> 0, components -> 263402, largest_component_vertices -> 61398)
+TRIAL scale=25 task=motif framework=GraphX phase=warmup rep=-1 seconds=2.0870 PASS
+TRIAL scale=25 task=motif framework=GraphFrames phase=warmup rep=-1 seconds=1.3344 PASS
+TRIAL scale=25 task=motif framework=GraphFrames phase=timed rep=0 seconds=0.6067 PASS
+TRIAL scale=25 task=motif framework=GraphX phase=timed rep=0 seconds=1.6796 PASS
+TRIAL scale=25 task=motif framework=GraphX phase=timed rep=1 seconds=1.5954 PASS
+TRIAL scale=25 task=motif framework=GraphFrames phase=timed rep=1 seconds=0.7174 PASS
+TRIAL scale=25 task=motif framework=GraphFrames phase=timed rep=2 seconds=0.5248 PASS
+TRIAL scale=25 task=motif framework=GraphX phase=timed rep=2 seconds=1.5307 PASS
+CORRECTNESS scale=25 task=motif PASS HashMap(distinct_directed_cycles -> 0, raw_triplets_all_three_rotations -> 0, transaction_triplets_rotations_merged -> 0, difference_rows -> 0, status -> PASS)
+STUDY scale=50 vertices=422734 transfers=2245022 aggregate_pairs=323841
+TRIAL scale=50 task=in_degree framework=GraphX phase=warmup rep=-1 seconds=4.2534 PASS
+TRIAL scale=50 task=in_degree framework=GraphFrames phase=warmup rep=-1 seconds=0.9704 PASS
+TRIAL scale=50 task=in_degree framework=GraphFrames phase=timed rep=0 seconds=0.5863 PASS
+TRIAL scale=50 task=in_degree framework=GraphX phase=timed rep=0 seconds=4.1097 PASS
+TRIAL scale=50 task=in_degree framework=GraphX phase=timed rep=1 seconds=3.7771 PASS
+TRIAL scale=50 task=in_degree framework=GraphFrames phase=timed rep=1 seconds=0.5754 PASS
+TRIAL scale=50 task=in_degree framework=GraphFrames phase=timed rep=2 seconds=0.5875 PASS
+TRIAL scale=50 task=in_degree framework=GraphX phase=timed rep=2 seconds=3.5091 PASS
+CORRECTNESS scale=50 task=in_degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 2245022)
+TRIAL scale=50 task=out_degree framework=GraphFrames phase=warmup rep=-1 seconds=0.6162 PASS
+TRIAL scale=50 task=out_degree framework=GraphX phase=warmup rep=-1 seconds=3.6667 PASS
+TRIAL scale=50 task=out_degree framework=GraphX phase=timed rep=0 seconds=3.4432 PASS
+TRIAL scale=50 task=out_degree framework=GraphFrames phase=timed rep=0 seconds=0.6352 PASS
+TRIAL scale=50 task=out_degree framework=GraphFrames phase=timed rep=1 seconds=0.5084 PASS
+TRIAL scale=50 task=out_degree framework=GraphX phase=timed rep=1 seconds=3.7107 PASS
+TRIAL scale=50 task=out_degree framework=GraphX phase=timed rep=2 seconds=3.4645 PASS
+TRIAL scale=50 task=out_degree framework=GraphFrames phase=timed rep=2 seconds=0.5281 PASS
+CORRECTNESS scale=50 task=out_degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 2245022)
+TRIAL scale=50 task=degree framework=GraphX phase=warmup rep=-1 seconds=3.7321 PASS
+TRIAL scale=50 task=degree framework=GraphFrames phase=warmup rep=-1 seconds=1.1859 PASS
+TRIAL scale=50 task=degree framework=GraphFrames phase=timed rep=0 seconds=0.8568 PASS
+TRIAL scale=50 task=degree framework=GraphX phase=timed rep=0 seconds=3.6156 PASS
+TRIAL scale=50 task=degree framework=GraphX phase=timed rep=1 seconds=3.7800 PASS
+TRIAL scale=50 task=degree framework=GraphFrames phase=timed rep=1 seconds=0.7946 PASS
+TRIAL scale=50 task=degree framework=GraphFrames phase=timed rep=2 seconds=0.8731 PASS
+TRIAL scale=50 task=degree framework=GraphX phase=timed rep=2 seconds=3.6791 PASS
+CORRECTNESS scale=50 task=degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 4490044)
+TRIAL scale=50 task=pagerank framework=GraphFrames phase=warmup rep=-1 seconds=5.6763 PASS
+TRIAL scale=50 task=pagerank framework=GraphX phase=warmup rep=-1 seconds=2.7699 PASS
+TRIAL scale=50 task=pagerank framework=GraphX phase=timed rep=0 seconds=2.5760 PASS
+TRIAL scale=50 task=pagerank framework=GraphFrames phase=timed rep=0 seconds=4.4237 PASS
+TRIAL scale=50 task=pagerank framework=GraphFrames phase=timed rep=1 seconds=4.4129 PASS
+TRIAL scale=50 task=pagerank framework=GraphX phase=timed rep=1 seconds=2.5383 PASS
+TRIAL scale=50 task=pagerank framework=GraphX phase=timed rep=2 seconds=2.5242 PASS
+TRIAL scale=50 task=pagerank framework=GraphFrames phase=timed rep=2 seconds=4.4099 PASS
+CORRECTNESS scale=50 task=pagerank PASS HashMap(absolute_tolerance -> 1.0E-9, vector_mismatches -> 0, status -> PASS, max_abs_error -> 2.8421709430404007E-14, spearman_average_ties_rounded_12dp -> 1.0, top100_overlap -> 1.0, top10_overlap -> 1.0, relative_tolerance -> 1.0E-8)
+TRIAL scale=50 task=cc framework=GraphX phase=warmup rep=-1 seconds=5.5394 PASS
+TRIAL scale=50 task=cc framework=GraphFrames phase=warmup rep=-1 seconds=42.8037 PASS
+TRIAL scale=50 task=cc framework=GraphFrames phase=timed rep=0 seconds=42.5381 PASS
+TRIAL scale=50 task=cc framework=GraphX phase=timed rep=0 seconds=5.4458 PASS
+TRIAL scale=50 task=cc framework=GraphX phase=timed rep=1 seconds=5.3208 PASS
+TRIAL scale=50 task=cc framework=GraphFrames phase=timed rep=1 seconds=42.2947 PASS
+TRIAL scale=50 task=cc framework=GraphFrames phase=timed rep=2 seconds=45.3198 PASS
+TRIAL scale=50 task=cc framework=GraphX phase=timed rep=2 seconds=6.0611 PASS
+CORRECTNESS scale=50 task=cc PASS Map(status -> PASS, canonical_membership_differences -> 0, components -> 144145, largest_component_vertices -> 227452)
+TRIAL scale=50 task=motif framework=GraphFrames phase=warmup rep=-1 seconds=1.5710 PASS
+TRIAL scale=50 task=motif framework=GraphX phase=warmup rep=-1 seconds=3.1358 PASS
+TRIAL scale=50 task=motif framework=GraphX phase=timed rep=0 seconds=3.0575 PASS
+TRIAL scale=50 task=motif framework=GraphFrames phase=timed rep=0 seconds=0.7925 PASS
+TRIAL scale=50 task=motif framework=GraphFrames phase=timed rep=1 seconds=0.7834 PASS
+TRIAL scale=50 task=motif framework=GraphX phase=timed rep=1 seconds=2.8145 PASS
+TRIAL scale=50 task=motif framework=GraphX phase=timed rep=2 seconds=2.8432 PASS
+TRIAL scale=50 task=motif framework=GraphFrames phase=timed rep=2 seconds=0.7517 PASS
+CORRECTNESS scale=50 task=motif PASS HashMap(distinct_directed_cycles -> 4, raw_triplets_all_three_rotations -> 75, transaction_triplets_rotations_merged -> 25, difference_rows -> 0, status -> PASS)
+STUDY scale=75 vertices=422734 transfers=3366425 aggregate_pairs=486318
+TRIAL scale=75 task=in_degree framework=GraphFrames phase=warmup rep=-1 seconds=1.1273 PASS
+TRIAL scale=75 task=in_degree framework=GraphX phase=warmup rep=-1 seconds=5.1700 PASS
+TRIAL scale=75 task=in_degree framework=GraphX phase=timed rep=0 seconds=4.9817 PASS
+TRIAL scale=75 task=in_degree framework=GraphFrames phase=timed rep=0 seconds=0.7391 PASS
+TRIAL scale=75 task=in_degree framework=GraphFrames phase=timed rep=1 seconds=0.6822 PASS
+TRIAL scale=75 task=in_degree framework=GraphX phase=timed rep=1 seconds=4.7793 PASS
+TRIAL scale=75 task=in_degree framework=GraphX phase=timed rep=2 seconds=4.9911 PASS
+TRIAL scale=75 task=in_degree framework=GraphFrames phase=timed rep=2 seconds=0.7634 PASS
+CORRECTNESS scale=75 task=in_degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 3366425)
+TRIAL scale=75 task=out_degree framework=GraphX phase=warmup rep=-1 seconds=5.0557 PASS
+TRIAL scale=75 task=out_degree framework=GraphFrames phase=warmup rep=-1 seconds=0.6691 PASS
+TRIAL scale=75 task=out_degree framework=GraphFrames phase=timed rep=0 seconds=0.6028 PASS
+TRIAL scale=75 task=out_degree framework=GraphX phase=timed rep=0 seconds=4.7356 PASS
+TRIAL scale=75 task=out_degree framework=GraphX phase=timed rep=1 seconds=5.0398 PASS
+TRIAL scale=75 task=out_degree framework=GraphFrames phase=timed rep=1 seconds=0.6950 PASS
+TRIAL scale=75 task=out_degree framework=GraphFrames phase=timed rep=2 seconds=0.6209 PASS
+TRIAL scale=75 task=out_degree framework=GraphX phase=timed rep=2 seconds=4.9009 PASS
+CORRECTNESS scale=75 task=out_degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 3366425)
+TRIAL scale=75 task=degree framework=GraphFrames phase=warmup rep=-1 seconds=1.4612 PASS
+TRIAL scale=75 task=degree framework=GraphX phase=warmup rep=-1 seconds=5.1740 PASS
+TRIAL scale=75 task=degree framework=GraphX phase=timed rep=0 seconds=5.4620 PASS
+TRIAL scale=75 task=degree framework=GraphFrames phase=timed rep=0 seconds=1.1513 PASS
+TRIAL scale=75 task=degree framework=GraphFrames phase=timed rep=1 seconds=1.2511 PASS
+TRIAL scale=75 task=degree framework=GraphX phase=timed rep=1 seconds=4.9462 PASS
+TRIAL scale=75 task=degree framework=GraphX phase=timed rep=2 seconds=4.7542 PASS
+TRIAL scale=75 task=degree framework=GraphFrames phase=timed rep=2 seconds=1.0565 PASS
+CORRECTNESS scale=75 task=degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 6732850)
+TRIAL scale=75 task=pagerank framework=GraphX phase=warmup rep=-1 seconds=3.6275 PASS
+TRIAL scale=75 task=pagerank framework=GraphFrames phase=warmup rep=-1 seconds=6.9547 PASS
+TRIAL scale=75 task=pagerank framework=GraphFrames phase=timed rep=0 seconds=6.1345 PASS
+TRIAL scale=75 task=pagerank framework=GraphX phase=timed rep=0 seconds=3.4417 PASS
+TRIAL scale=75 task=pagerank framework=GraphX phase=timed rep=1 seconds=3.2661 PASS
+TRIAL scale=75 task=pagerank framework=GraphFrames phase=timed rep=1 seconds=5.8035 PASS
+TRIAL scale=75 task=pagerank framework=GraphFrames phase=timed rep=2 seconds=5.8331 PASS
+TRIAL scale=75 task=pagerank framework=GraphX phase=timed rep=2 seconds=3.4795 PASS
+CORRECTNESS scale=75 task=pagerank PASS HashMap(absolute_tolerance -> 1.0E-9, vector_mismatches -> 0, status -> PASS, max_abs_error -> 2.8421709430404007E-14, spearman_average_ties_rounded_12dp -> 1.0, top100_overlap -> 1.0, top10_overlap -> 1.0, relative_tolerance -> 1.0E-8)
+TRIAL scale=75 task=cc framework=GraphFrames phase=warmup rep=-1 seconds=40.1716 PASS
+TRIAL scale=75 task=cc framework=GraphX phase=warmup rep=-1 seconds=4.5231 PASS
+TRIAL scale=75 task=cc framework=GraphX phase=timed rep=0 seconds=4.6749 PASS
+TRIAL scale=75 task=cc framework=GraphFrames phase=timed rep=0 seconds=40.2942 PASS
+TRIAL scale=75 task=cc framework=GraphFrames phase=timed rep=1 seconds=38.4147 PASS
+TRIAL scale=75 task=cc framework=GraphX phase=timed rep=1 seconds=4.3640 PASS
+TRIAL scale=75 task=cc framework=GraphX phase=timed rep=2 seconds=4.7025 PASS
+TRIAL scale=75 task=cc framework=GraphFrames phase=timed rep=2 seconds=38.8694 PASS
+CORRECTNESS scale=75 task=cc PASS Map(status -> PASS, canonical_membership_differences -> 0, components -> 70885, largest_component_vertices -> 317872)
+TRIAL scale=75 task=motif framework=GraphX phase=warmup rep=-1 seconds=3.9696 PASS
+TRIAL scale=75 task=motif framework=GraphFrames phase=warmup rep=-1 seconds=1.4521 PASS
+TRIAL scale=75 task=motif framework=GraphFrames phase=timed rep=0 seconds=0.9884 PASS
+TRIAL scale=75 task=motif framework=GraphX phase=timed rep=0 seconds=3.8982 PASS
+TRIAL scale=75 task=motif framework=GraphX phase=timed rep=1 seconds=4.4261 PASS
+TRIAL scale=75 task=motif framework=GraphFrames phase=timed rep=1 seconds=1.0704 PASS
+TRIAL scale=75 task=motif framework=GraphFrames phase=timed rep=2 seconds=1.0833 PASS
+TRIAL scale=75 task=motif framework=GraphX phase=timed rep=2 seconds=3.9830 PASS
+CORRECTNESS scale=75 task=motif PASS HashMap(distinct_directed_cycles -> 8, raw_triplets_all_three_rotations -> 246, transaction_triplets_rotations_merged -> 82, difference_rows -> 0, status -> PASS)
+STUDY scale=100 vertices=422734 transfers=4487124 aggregate_pairs=647939
+TRIAL scale=100 task=in_degree framework=GraphX phase=warmup rep=-1 seconds=6.2053 PASS
+TRIAL scale=100 task=in_degree framework=GraphFrames phase=warmup rep=-1 seconds=1.0807 PASS
+TRIAL scale=100 task=in_degree framework=GraphFrames phase=timed rep=0 seconds=0.8026 PASS
+TRIAL scale=100 task=in_degree framework=GraphX phase=timed rep=0 seconds=5.8341 PASS
+TRIAL scale=100 task=in_degree framework=GraphX phase=timed rep=1 seconds=6.1225 PASS
+TRIAL scale=100 task=in_degree framework=GraphFrames phase=timed rep=1 seconds=0.7878 PASS
+TRIAL scale=100 task=in_degree framework=GraphFrames phase=timed rep=2 seconds=0.6837 PASS
+TRIAL scale=100 task=in_degree framework=GraphX phase=timed rep=2 seconds=5.9326 PASS
+CORRECTNESS scale=100 task=in_degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 4487124)
+TRIAL scale=100 task=out_degree framework=GraphFrames phase=warmup rep=-1 seconds=1.0241 PASS
+TRIAL scale=100 task=out_degree framework=GraphX phase=warmup rep=-1 seconds=6.6330 PASS
+TRIAL scale=100 task=out_degree framework=GraphX phase=timed rep=0 seconds=6.0747 PASS
+TRIAL scale=100 task=out_degree framework=GraphFrames phase=timed rep=0 seconds=0.7602 PASS
+TRIAL scale=100 task=out_degree framework=GraphFrames phase=timed rep=1 seconds=0.6943 PASS
+TRIAL scale=100 task=out_degree framework=GraphX phase=timed rep=1 seconds=6.0943 PASS
+TRIAL scale=100 task=out_degree framework=GraphX phase=timed rep=2 seconds=5.6256 PASS
+TRIAL scale=100 task=out_degree framework=GraphFrames phase=timed rep=2 seconds=0.6074 PASS
+CORRECTNESS scale=100 task=out_degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 4487124)
+TRIAL scale=100 task=degree framework=GraphX phase=warmup rep=-1 seconds=5.9084 PASS
+TRIAL scale=100 task=degree framework=GraphFrames phase=warmup rep=-1 seconds=1.5128 PASS
+TRIAL scale=100 task=degree framework=GraphFrames phase=timed rep=0 seconds=1.1735 PASS
+TRIAL scale=100 task=degree framework=GraphX phase=timed rep=0 seconds=5.9575 PASS
+TRIAL scale=100 task=degree framework=GraphX phase=timed rep=1 seconds=5.9264 PASS
+TRIAL scale=100 task=degree framework=GraphFrames phase=timed rep=1 seconds=1.1574 PASS
+TRIAL scale=100 task=degree framework=GraphFrames phase=timed rep=2 seconds=1.1645 PASS
+TRIAL scale=100 task=degree framework=GraphX phase=timed rep=2 seconds=5.9510 PASS
+CORRECTNESS scale=100 task=degree PASS Map(status -> PASS, difference_rows -> 0, oracle_difference_rows -> 0, sum -> 8974248)
+TRIAL scale=100 task=pagerank framework=GraphFrames phase=warmup rep=-1 seconds=7.3177 PASS
+TRIAL scale=100 task=pagerank framework=GraphX phase=warmup rep=-1 seconds=3.8955 PASS
+TRIAL scale=100 task=pagerank framework=GraphX phase=timed rep=0 seconds=3.8697 PASS
+TRIAL scale=100 task=pagerank framework=GraphFrames phase=timed rep=0 seconds=6.9327 PASS
+TRIAL scale=100 task=pagerank framework=GraphFrames phase=timed rep=1 seconds=7.1827 PASS
+TRIAL scale=100 task=pagerank framework=GraphX phase=timed rep=1 seconds=4.2012 PASS
+TRIAL scale=100 task=pagerank framework=GraphX phase=timed rep=2 seconds=3.9960 PASS
+TRIAL scale=100 task=pagerank framework=GraphFrames phase=timed rep=2 seconds=7.6502 PASS
+CORRECTNESS scale=100 task=pagerank PASS HashMap(absolute_tolerance -> 1.0E-9, vector_mismatches -> 0, status -> PASS, max_abs_error -> 0.0, spearman_average_ties_rounded_12dp -> 1.0, top100_overlap -> 1.0, top10_overlap -> 1.0, relative_tolerance -> 1.0E-8)
+TRIAL scale=100 task=cc framework=GraphX phase=warmup rep=-1 seconds=6.8361 PASS
+TRIAL scale=100 task=cc framework=GraphFrames phase=warmup rep=-1 seconds=46.4252 PASS
+TRIAL scale=100 task=cc framework=GraphFrames phase=timed rep=0 seconds=44.9482 PASS
+26/10/22 22:12:54 ERROR BlockManagerStorageEndpoint: Error in removing RDD 53103
+org.apache.spark.SparkException: Block rdd_53103_1 does not exist
+	at org.apache.spark.errors.SparkCoreErrors$.blockDoesNotExistError(SparkCoreErrors.scala:309)
+	at org.apache.spark.storage.BlockInfoManager.blockInfo(BlockInfoManager.scala:303)
+	at org.apache.spark.storage.BlockInfoManager.removeBlock(BlockInfoManager.scala:611)
+	at org.apache.spark.storage.BlockManager.removeBlockInternal(BlockManager.scala:2190)
+	at org.apache.spark.storage.BlockManager.removeBlock(BlockManager.scala:2153)
+	at org.apache.spark.storage.BlockManager.$anonfun$removeRdd$2(BlockManager.scala:2092)
+	at org.apache.spark.storage.BlockManager.$anonfun$removeRdd$2$adapted(BlockManager.scala:2092)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.storage.BlockManager.removeRdd(BlockManager.scala:2092)
+	at org.apache.spark.storage.BlockManagerStorageEndpoint$$anonfun$receiveAndReply$1.$anonfun$applyOrElse$2(BlockManagerStorageEndpoint.scala:55)
+	at scala.runtime.java8.JFunction0$mcI$sp.apply(JFunction0$mcI$sp.scala:17)
+	at org.apache.spark.storage.BlockManagerStorageEndpoint.$anonfun$doAsync$1(BlockManagerStorageEndpoint.scala:111)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:691)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+TRIAL scale=100 task=cc framework=GraphX phase=timed rep=0 seconds=6.6841 PASS
+TRIAL scale=100 task=cc framework=GraphX phase=timed rep=1 seconds=6.5665 PASS
+TRIAL scale=100 task=cc framework=GraphFrames phase=timed rep=1 seconds=44.4918 PASS
+TRIAL scale=100 task=cc framework=GraphFrames phase=timed rep=2 seconds=44.2272 PASS
+TRIAL scale=100 task=cc framework=GraphX phase=timed rep=2 seconds=6.9273 PASS
+CORRECTNESS scale=100 task=cc PASS Map(status -> PASS, canonical_membership_differences -> 0, components -> 21785, largest_component_vertices -> 372089)
+TRIAL scale=100 task=motif framework=GraphFrames phase=warmup rep=-1 seconds=2.0979 PASS
+TRIAL scale=100 task=motif framework=GraphX phase=warmup rep=-1 seconds=6.0499 PASS
+TRIAL scale=100 task=motif framework=GraphX phase=timed rep=0 seconds=6.2808 PASS
+TRIAL scale=100 task=motif framework=GraphFrames phase=timed rep=0 seconds=1.4643 PASS
+TRIAL scale=100 task=motif framework=GraphFrames phase=timed rep=1 seconds=1.4841 PASS
+TRIAL scale=100 task=motif framework=GraphX phase=timed rep=1 seconds=6.2860 PASS
+TRIAL scale=100 task=motif framework=GraphX phase=timed rep=2 seconds=6.2072 PASS
+TRIAL scale=100 task=motif framework=GraphFrames phase=timed rep=2 seconds=1.4789 PASS
+CORRECTNESS scale=100 task=motif PASS HashMap(distinct_directed_cycles -> 16, raw_triplets_all_three_rotations -> 588, transaction_triplets_rotations_merged -> 196, difference_rows -> 0, status -> PASS)
+STUDY_FINISHED status=PASS path=C:\projects\aml-graph-benchmark\results\benchmark_main_v1
+[success] elapsed time: 1620 s (0:27:00.0), cache 64%, 11 disk cache hits, 6 onsite tasks

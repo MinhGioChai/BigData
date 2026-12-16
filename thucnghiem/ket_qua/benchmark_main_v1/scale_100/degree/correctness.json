@@ -1,0 +1,11 @@
+{
+  "graphframes_backend": "GraphFrames_DataFrame",
+  "oracle_difference_rows": 0,
+  "edges": 4487124,
+  "sum": 8974248,
+  "vertices": 422734,
+  "task": "degree",
+  "scale_percent": 100,
+  "difference_rows": 0,
+  "status": "PASS"
+}

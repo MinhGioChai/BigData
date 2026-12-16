@@ -1,0 +1,82 @@
+{
+  "review_date": "2026-10-26",
+  "version": "GraphFrames v0.12.3",
+  "status": "Signatures checked against pinned official source; illustrative calls not executed",
+  "features": [
+    {
+      "feature": "K-Core decomposition",
+      "scala_call": "val cores = g.kCore.setUseLocalCheckpoints(true).run()",
+      "backend": "Native GraphFrames Pregel / DataFrame with KCoreMerge expression",
+      "input_contract": "Undirected simple graph represented by one directed edge for each unordered pair. Do not supply both u->v and v->u: algorithm symmetrizes internally. Deduplicate first. Isolates return kcore=0.",
+      "output": "DataFrame id,kcore",
+      "spark_graphx_builtin": "No K-Core method in standard GraphX algorithm library; verify against chosen Spark version API inventory",
+      "alternative_concept": "Custom Pregel core-number algorithm or repeated degree peeling with subgraph. Producing only one k-core for fixed k is not the same output as full decomposition.",
+      "source_url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/KCore.scala"
+    },
+    {
+      "feature": "Cycle detection",
+      "scala_call": "val cycles = g.detectingCycles.setUseLocalCheckpoints(true).run()",
+      "backend": "Native GraphFrames Pregel sequence propagation, Rocha-Thatte style",
+      "input_contract": "Directed edges. Returns unique cycle sequences rather than per-transfer 3-cycle multiplicity. Not interchangeable with find DSL transaction motif counts.",
+      "output": "DataFrame found_cycles (array of vertex IDs closing at the first vertex)",
+      "spark_graphx_builtin": "No general directed all-cycle enumeration method in standard GraphX algorithm library",
+      "alternative_concept": "Custom Pregel propagating path sequences with canonical start ID and duplicate rules, or fixed-length RDD joins for a bounded pattern. TriangleCount is not equivalent.",
+      "caveat": "Do not promise unbounded all-length coverage from the minimal call without execution review: source builds Pregel without overriding its default maxIter=10 and DetectingCycles builder has no WithMaxIter mixin.",
+      "source_url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/DetectingCycles.scala"
+    },
+    {
+      "feature": "Maximal Independent Set",
+      "scala_call": "val mis = g.maximalIndependentSet.setUseLocalCheckpoints(true).run(42L)",
+      "backend": "Native DataFrame randomized iterative algorithm; source internally symmetrizes and deduplicates edges",
+      "input_contract": "Seed required in Scala run(seed: Long). Source says nondeterministic even with seed due distributed execution. Maximal is not maximum-cardinality.",
+      "output": "Pinned v0.12.3 source returns DataFrame id of selected vertices, not a boolean selected column",
+      "spark_graphx_builtin": "No MIS algorithm in standard GraphX library",
+      "alternative_concept": "Implement nomination, neighbor conflict resolution and removal via aggregateMessages/Pregel or iterative subgraph peeling; this is custom algorithm code, not one stock method.",
+      "source_url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/MaximalIndependentSet.scala"
+    },
+    {
+      "feature": "HyperANF-style neighborhood sketches",
+      "scala_call": "val sketches = g.hyperANF.setNHops(3).setLgNomEntries(12).setUseLocalCheckpoints(true).run()",
+      "backend": "Native DataFrame joins and Spark SQL HLL sketch aggregations",
+      "input_contract": "Directed outgoing reachability. IDs supported: Byte/Short/Int/Long/String. Returns exactly-k-hop sketches, not automatically cumulative <=k-hop neighborhoods.",
+      "output": "id,hop_0,hop_1,...,hop_N sketch columns; combine HLL sketches before estimating cumulative cardinalities",
+      "spark_graphx_builtin": "No HyperANF convenience method in standard GraphX library",
+      "alternative_concept": "Custom message passing carrying HLL sketches. Exact neighbor-set union is a different algorithm with different memory and accuracy; do not label it equivalent approximation.",
+      "source_url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/HyperANF.scala"
+    },
+    {
+      "feature": "Random-walk embeddings",
+      "scala_call": "import org.graphframes.rw.RandomWalkWithRestart\nimport org.apache.spark.ml.feature.Word2Vec\nval walks = new RandomWalkWithRestart().setTemporaryPrefix(\"tmp/random-walk-example\").setNumWalksPerNode(2).setNumBatches(1).setBatchSize(3).setGlobalSeed(42L)\nval embeddings = g.randomWalksBasedEmbedding.setRandomWalks(walks).setSequenceModel(Left(new Word2Vec().setVectorSize(16).setMinCount(0))).setAggregateNeighbors(false).setUseEdgeDirections(true).run()",
+      "backend": "Native GraphFrames random-walk DataFrame pipeline plus Spark ML Word2Vec, or GraphFrames Hash2Vec if selected",
+      "input_contract": "Must set both randomWalks and sequenceModel. RandomWalkBase.run requires temporaryPrefix and writes batches. Illustrative call only, do not execute in comparison notebook without opting in.",
+      "output": "DataFrame id,embedding; column details depend on optional neighbor aggregation",
+      "spark_graphx_builtin": "No end-to-end random-walk embedding pipeline method in GraphX standard library; Spark ML Word2Vec is available to either framework",
+      "alternative_concept": "Custom GraphX/RDD random walks -> token sequences -> the same Word2Vec estimator. Need sampling, restart, path length and direction semantics to match.",
+      "source_urls": [
+        "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/embeddings/RandomWalkEmbeddings.scala",
+        "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/rw/RandomWalkBase.scala",
+        "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/rw/RandomWalkWithRestart.scala"
+      ]
+    },
+    {
+      "feature": "Power Iteration Clustering",
+      "scala_call": "val clusters = g.powerIterationClustering(k = 2, maxIter = 10, weightCol = Some(\"weight\"))",
+      "backend": "Wrapper to org.apache.spark.ml.clustering.PowerIterationClustering; not a GraphX native graph operator",
+      "input_contract": "Weight column used as pairwise similarity; arbitrary transaction amount is not automatically a meaningful similarity. Omit weight via None for unit similarity.",
+      "output": "DataFrame id,cluster",
+      "spark_graphx_builtin": "No corresponding g.powerIterationClustering GraphX method; Spark ML / MLlib PIC exists separately and is usable with GraphX edge data",
+      "alternative_concept": "Map edge RDD to similarity tuples and call org.apache.spark.mllib.clustering.PowerIterationClustering, or convert to DataFrame and use the same Spark ML estimator. This is using another Spark library, not reimplementing PIC.",
+      "source_url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/GraphFrame.scala#L876"
+    },
+    {
+      "feature": "SVD++",
+      "scala_call": "val svd = g.svdPlusPlus.rank(10).maxIter(5)\nval factors = svd.run()\nval loss = svd.loss",
+      "backend": "Wrapper to org.apache.spark.graphframes.graphx.lib.SVDPlusPlus (bundled GraphX)",
+      "input_contract": "Edges need a numeric weight column. Bipartite rating/factorization semantics, not just a generic directed connectivity algorithm. Loss available only after run.",
+      "output": "Vertex factor DataFrame (column1..column4) and scalar loss from builder",
+      "spark_graphx_builtin": "Yes: org.apache.spark.graphx.lib.SVDPlusPlus.run(edgeRDD, conf); do not claim GraphFrames lacks SVD++",
+      "alternative_concept": "Direct native Spark GraphX SVDPlusPlus call has analogous algorithm API; GraphFrames wraps a separate bundled fork and converts result to columns.",
+      "source_url": "https://github.com/graphframes/graphframes/blob/v0.12.3/core/src/main/scala/org/graphframes/lib/SVDPlusPlus.scala"
+    }
+  ]
+}
