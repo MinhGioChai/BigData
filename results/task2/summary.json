@@ -1,0 +1,43 @@
+{
+  "iterations": [
+    5,
+    10,
+    20
+  ],
+  "reset_probability": 0.15,
+  "top_percents": [
+    10,
+    20
+  ],
+  "top_n_accounts": {
+    "10": 42274,
+    "20": 84547
+  },
+  "pagerank_cutoffs": {
+    "5": {
+      "10": 1.573222662808566,
+      "20": 1.1433985099060995
+    },
+    "10": {
+      "10": 1.5580252884233996,
+      "20": 1.148257900832619
+    },
+    "20": {
+      "10": 1.5581706437444964,
+      "20": 1.1483681207965086
+    }
+  },
+  "graph": {
+    "accounts": 422734,
+    "transactions": 4487124,
+    "laundering_accounts": 6357,
+    "laundering_account_rate": 0.015038
+  },
+  "result_files": {
+    "degree_stats": "degree_stats.csv",
+    "pagerank_runs": "pagerank_runs.csv",
+    "pagerank_risk_evidence": "pagerank_risk_evidence.csv",
+    "pagerank_pattern_detection": "pagerank_pattern_detection.csv"
+  },
+  "total_wall_seconds": 5077.95
+}

@@ -1,0 +1,4 @@
+measure,min,median,mean,p99,max
+transaction_in,0,3,10.61,49,1084
+transaction_out,0,2,10.61,93,168672
+transaction_degree,1,10,21.23,116,169756
