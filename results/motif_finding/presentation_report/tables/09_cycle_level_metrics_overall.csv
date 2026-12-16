@@ -1,0 +1,2 @@
+k,predicted_cycles,ground_truth_cycles,TP_cycles,matched_ground_truth_cycles,FP_cycles,FN_cycles,Precision,Recall,F1,TN
+Tổng,18945,49,49,49,18896,0,0.0025864344154130376,1.0,0.005159524060229547,Không xác định
