@@ -2,6 +2,7 @@
 
 Tài liệu thực nghiệm bằng Scala trên IBM AML HI-Small để so sánh **kết quả đầu ra, correctness, thời gian chạy và cách viết API** của GraphX và GraphFrames. Đây là phần thực nghiệm bổ sung trong cùng dự án.
 
+Bản tổng kết để trình bày: [Tổng kết thực nghiệm, biểu đồ runtime, so sánh API và minh họa cycle](bao_cao/TONG_KET_THUC_NGHIEM.md). Các bảng CSV và hình PNG/SVG đi kèm nằm trong bao_cao/.
 ## Nội dung
 
 - Degree, In-degree, Out-degree trên transaction graph.
@@ -21,6 +22,7 @@ Tài liệu thực nghiệm bằng Scala trên IBM AML HI-Small để so sánh *
 
 | Đường dẫn | Nội dung |
 | --- | --- |
+| bao_cao/ | Báo cáo tổng kết, bảng số liệu và biểu đồ từ kết quả đã lưu |
 | Các file `.ipynb` tại thư mục này | Notebook giải thích và đối chiếu Scala |
 | `src/main/scala/` | Mã nguồn workload, loader và harness benchmark |
 | `ket_qua/benchmark_main_v1/` | Main study: raw trials, summary, graph sizes, plans và correctness đã lưu |

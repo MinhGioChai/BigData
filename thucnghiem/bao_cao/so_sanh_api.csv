@@ -1,0 +1,11 @@
+﻿framework,task,SLOC,explicit_join_calls,val_bindings,source
+GraphX,degree,12,0,4,src/main/scala/algorithms/GraphXWorkloads.scala
+GraphX,pagerank,9,0,5,src/main/scala/algorithms/GraphXWorkloads.scala
+GraphX,cc,8,0,4,src/main/scala/algorithms/GraphXWorkloads.scala
+GraphX,motif,15,2,9,src/main/scala/algorithms/GraphXWorkloads.scala
+GraphX,lpa,9,0,3,src/main/scala/algorithms/GraphXWorkloads.scala
+GraphFrames,degree,9,0,2,src/main/scala/algorithms/GraphFramesWorkloads.scala
+GraphFrames,pagerank,7,0,4,src/main/scala/algorithms/GraphFramesWorkloads.scala
+GraphFrames,cc,10,0,3,src/main/scala/algorithms/GraphFramesWorkloads.scala
+GraphFrames,motif,9,0,3,src/main/scala/algorithms/GraphFramesWorkloads.scala
+GraphFrames,lpa,9,0,3,src/main/scala/algorithms/GraphFramesWorkloads.scala
