@@ -50,6 +50,16 @@ python graph_analysis.py --tasks 3 --threshold 10000
 python graph_analysis.py --tasks 4 --threshold 10000
 ```
 
+## Task 2: GraphFrames and GraphX comparison
+
+`src/task2_structural_metrics.py` compares the transaction graph (`edges.parquet`) with the counterparty graph (`edges_agg.parquet`). It reports degree metrics and unweighted PageRank for `maxIter` 5, 10, and 20. The Python script runs GraphFrames; its small Scala companion runs native GraphX so the two implementations can be compared.
+
+```bash
+python src/task2_structural_metrics.py --data data/processed --out results/task2
+```
+
+The command requires `spark-shell` for GraphX. Use `--skip-graphx` to run GraphFrames only. The local walkthrough is [notebooks/02_task2_structural_metrics.ipynb](notebooks/02_task2_structural_metrics.ipynb); the Kaggle version is [notebooks/02_task2_structural_metrics_kaggle.ipynb](notebooks/02_task2_structural_metrics_kaggle.ipynb). Both require the generated Parquet files; they intentionally do not rebuild the raw dataset.
+
 The default is `--tasks 1`. Task 1 writes its checks and schemas to `results/summary.json`; the created GraphFrames are `g` (one edge per retained non-self transfer) and `g_agg` (one edge per directed account pair). Task implementations 2-4 remain in the shared runner but are not invoked by the default Task 1 command.
 
 `pattern_transactions_matched` is counted before self-loop exclusion. Thus 3,209 pattern rows match deduplicated transactions, while 3,198 remain in `edges.parquet` and 11 are in `self_loops.parquet`. The laundering counts reconcile as 5,177 before exclusion = 5,166 graph edges + 11 self-loops.
